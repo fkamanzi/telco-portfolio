@@ -103,6 +103,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
 @media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.path{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){.figs .fig1:last-child:nth-child(odd){grid-column:1/-1}.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:12.5px;flex:none;max-width:45%}.chain div{grid-template-columns:2.6em minmax(0,1fr)}.chain div code{grid-column:2}}
 @media(prefers-reduced-motion:no-preference){section.on{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+.dlrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}.dlbtn{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;padding:11px 18px;border-radius:10px;text-decoration:none}.dlbtn:hover{opacity:.88}.dlrow .small a{color:inherit}
 </style>
 </head>
 <body>
@@ -111,6 +112,7 @@ footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
     <h1>SAANO Fabric</h1>
     <p class="lead">Vendor-neutral engines that find where a fault started, prove switch-off readiness and check every automated change before it lands. Every result links to the evidence it rests on.</p>
     <p class="small" id="datanote">Synthetic demonstration data: no operator network data is used.</p>
+    <p class="dlrow"><a class="dlbtn" href="SAANO_Fabric_Demo_Pack.zip" download>Download the offline pack</a><span class="small">zip, 188 KB &middot; Python 3.9 or later &middot; runs offline &middot; three runs on your own exports, then unlock on <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20unlock%20SAANO%20Fabric%20for%20my%20organisation." target="_blank" rel="noopener">WhatsApp</a> or at <a href="mailto:fkamanzi@gmail.com?subject=SAANO%20Fabric">fkamanzi@gmail.com</a></span></p>
   </div>
   <div class="figs" id="figs"></div>
 </div></header>
@@ -792,7 +794,7 @@ function evidence() {
   $("#v-evidence").innerHTML = `<h2>The evidence ledger is ${L.verified ? "intact" : "BROKEN"}: ${L.records} hash-chained records, each pointing at its source.</h2>
     <p class="lead">Every engine writes its findings, verdicts and MRV entries to an append-only ledger. Each record carries the hash of the one before it, so an edit or a deletion anywhere breaks verification.</p>
     <div class="chain">${L.tail.map(r => `<div><b>#${r.seq}</b><span class="small">${esc(hm(r.ts_utc))}</span><span>${esc(r.kind)}</span><code>${esc(r.hash.slice(0, 12))}</code></div>`).join("")}</div>
-    <div class="grid2" style="margin-top:18px"><div class="panel"><h3>Run it on your own exports</h3><pre>python -m saano_fabric run --data your_folder --out results</pre><p class="small">One sub-folder per engine: first_deviation, switch_off, agent_gate, campaign_gate, storm_governor, power_ledger, each with the CSV and JSON files the README lists. Engines without a folder are skipped.</p><p class="small">Trial edition: three runs on your own exports; the demo runs as often as you like. To unlock it for your network: Frutos Kamanzi, linkedin.com/in/frutos-kamanzi, fkamanzi@gmail.com.</p></div>
+    <div class="grid2" style="margin-top:18px"><div class="panel"><h3>Run it on your own exports</h3><pre>python -m saano_fabric run --data your_folder --out results</pre><p class="small">One sub-folder per engine: first_deviation, switch_off, agent_gate, campaign_gate, storm_governor, power_ledger, each with the CSV and JSON files the README lists. Engines without a folder are skipped.</p><p class="small">Trial edition: three runs on your own exports; the demo runs as often as you like. To unlock it for your network: Frutos Kamanzi, WhatsApp +250 788 312 423, fkamanzi@gmail.com.</p></div>
     <div class="panel"><h3>Printable reports from this run</h3><ul class="ev">${reports.map(r => `<li><code>${esc(r)}</code></li>`).join("")}</ul><p class="small">Generated beside this console in the output folder.</p></div></div>`;
 }
 
