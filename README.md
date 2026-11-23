@@ -55,4 +55,4 @@ Send one trace, alarm export or KPI file to **[fkamanzi@gmail.com](mailto:fkaman
 
 ⭐ **Star this repo** to be notified when a new tool lands.
 
-<sub>Prepared by Frutos Kamanzi - CEO Founder SAANO AI NETWORKS · [LinkedIn](https://www.linkedin.com/in/frutos-kamanzi)</sub>
+<sub>Prepared by Frutos Kamanzi - Founder SAANO AI NETWORKS · [LinkedIn](https://www.linkedin.com/in/frutos-kamanzi)</sub>
