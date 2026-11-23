@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VoLTE call setup failure: how to find the root cause end to end · SAANO AI Networks</title>
+<meta name="description" content="Follow the call along its path and find the first boundary where a request is refused or times out. Evidence, cause values and specs for each segment of a VoLTE call.">
+<meta name="author" content="Frutos Kamanzi">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://fkamanzi.github.io/telco-portfolio/answers/volte-call-setup-failure-root-cause/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SAANO AI Networks">
+<meta property="og:title" content="VoLTE call setup failure: how to find the root cause end to end · SAANO AI Networks">
+<meta property="og:description" content="Follow the call along its path and find the first boundary where a request is refused or times out. Evidence, cause values and specs for each segment of a VoLTE call.">
+<meta property="og:url" content="https://fkamanzi.github.io/telco-portfolio/answers/volte-call-setup-failure-root-cause/">
+<meta property="og:image" content="https://fkamanzi.github.io/telco-portfolio/preview-oct2026.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050D1A;--panel:#0A1628;--ink:#EAF2FF;--dim:#93ABCF;--line:#1B3358;--accent:#3FD0FF;--on:#03111F;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
+@media (prefers-color-scheme: light){:root{--bg:#EEF3FA;--panel:#FFFFFF;--ink:#0A1A33;--dim:#4B6487;--line:#CFDBEC;--accent:#0B78B5;--on:#FFFFFF;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;flex-wrap:wrap}
+.mark{color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.02em}.mark b{color:var(--accent)}
+nav a{color:var(--dim);text-decoration:none;margin-left:14px;font-size:14px}nav a:hover{color:var(--accent)}
+.crumbs{font:13px var(--mono);color:var(--dim);margin:22px 0 6px}.crumbs a{color:var(--dim)}
+h1{font-size:clamp(26px,4.6vw,38px);line-height:1.16;margin:6px 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.3;margin:34px 0 8px}
+.meta{font:13px var(--mono);color:var(--dim)}
+.answer{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px;margin:18px 0 6px}
+.answer .lbl{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.answer p{margin:6px 0 0;font-size:17.5px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+code{font:14px var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+li{margin:6px 0}.specs li{font-size:14.5px}a{color:var(--accent)}
+.author{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:30px 0 0}
+.author img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none}.author p{margin:0;font-size:14.5px}
+.cta{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:22px 0}
+.cta p{margin:0 0 6px}.btn{display:inline-block;background:var(--accent);color:var(--on);font-weight:700;text-decoration:none;border-radius:999px;padding:10px 16px;margin:8px 8px 0 0}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cards{display:grid;gap:12px;margin:18px 0}.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card h2{margin:0 0 6px;font-size:18.5px}.card p{margin:0;color:var(--dim);font-size:15px}.card:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 44px;color:var(--dim);font-size:13.5px}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://fkamanzi.github.io/telco-portfolio/answers/volte-call-setup-failure-root-cause/#article",
+   "headline": "VoLTE call setup failure: how to find the root cause end to end",
+   "description": "Follow the call along its path and find the first boundary where a request is refused or times out. Evidence, cause values and specs for each segment of a VoLTE call.",
+   "datePublished": "2026-11-23",
+   "dateModified": "2026-11-23",
+   "inLanguage": "en",
+   "mainEntityOfPage": "https://fkamanzi.github.io/telco-portfolio/answers/volte-call-setup-failure-root-cause/",
+   "author": {
+    "@id": "https://fkamanzi.github.io/telco-portfolio/#frutos"
+   },
+   "publisher": {
+    "@id": "https://fkamanzi.github.io/telco-portfolio/#saano"
+   },
+   "about": [
+    "VoLTE",
+    "IMS",
+    "EPC",
+    "SIP",
+    "Diameter",
+    "Root cause analysis"
+   ],
+   "isPartOf": {
+    "@id": "https://fkamanzi.github.io/telco-portfolio/answers/#hub"
+   },
+   "image": "https://fkamanzi.github.io/telco-portfolio/preview-oct2026.jpg"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://fkamanzi.github.io/telco-portfolio/answers/volte-call-setup-failure-root-cause/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "VoLTE call setup failure: how to find the root cause end to end",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Follow the call along its path and find the first boundary where a request is refused or times out. A VoLTE call crosses the phone and SIM, the eNodeB, the MME, the SGW and PGW, the PCRF and the IMS core (P-CSCF, S-CSCF, TAS). The first failure in time, nearest the caller, marks the faulty segment. Everything after it is a symptom."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does SIP 580 Precondition Failure mean in VoLTE?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The call could not meet its resource preconditions (RFC 3312). In VoLTE this usually means the voice bearer or its policy authorisation failed, so check the Rx and Gx exchange and the QCI 1 dedicated bearer setup for that call."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why test shared resources first when many sites fail?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "When failures rise across many cells in the same window, a shared resource such as the P-CSCF pool, DNS, the HSS, the PCRF, the Diameter routing layer or the transport aggregation explains all of them at once. Single-node causes are tested after the shared ones are ruled out."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SAANO AI Networks",
+     "item": "https://fkamanzi.github.io/telco-portfolio/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Field answers",
+     "item": "https://fkamanzi.github.io/telco-portfolio/answers/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "VoLTE call setup failures",
+     "item": "https://fkamanzi.github.io/telco-portfolio/answers/volte-call-setup-failure-root-cause/"
+    }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://fkamanzi.github.io/telco-portfolio/#saano",
+   "name": "SAANO AI Networks",
+   "url": "https://fkamanzi.github.io/telco-portfolio/"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://fkamanzi.github.io/telco-portfolio/#frutos",
+   "name": "Frutos Kamanzi",
+   "url": "https://fkamanzi.github.io/telco-portfolio/",
+   "jobTitle": "Founder and Managing Director, SAANO AI Networks",
+   "worksFor": {
+    "@id": "https://fkamanzi.github.io/telco-portfolio/#saano"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../../">SAANO <b>AI Networks</b></a>
+  <nav aria-label="Site"><a href="../../answers/">Answers</a><a href="../../tools/">Tools</a><a href="../../#work">Work with SAANO</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../../">SAANO AI Networks</a> › <a href="../../answers/">Field answers</a> › VoLTE call setup failures</p>
+<h1>VoLTE call setup failure: how to find the root cause end to end</h1>
+<p class="meta">By Frutos Kamanzi · SAANO AI Networks · Updated 23 November 2026</p>
+<div class="answer"><span class="lbl">Short answer</span><p>Follow the call along its path and find the first boundary where a request is refused or times out. A VoLTE call crosses the phone and SIM, the eNodeB, the MME, the SGW and PGW, the PCRF and the IMS core (P-CSCF, S-CSCF, TAS). The first failure in time, nearest the caller, marks the faulty segment. Everything after it is a symptom.</p></div>
+
+<h2>1. Pin the window and the scope</h2>
+<p>Write the first-seen time in UTC with the offset of every source, then list what is affected: cells, device models, subscriber groups (masked), and call types — originating or terminating, on-net or off-net, VoLTE to VoLTE or VoLTE to circuit-switched. Pull the same window one week earlier as the baseline. A 15-minute counter interval cannot order events inside itself, so use traces, not counters, to decide what failed first.</p>
+
+<h2>2. Rule out what changed</h2>
+<p>Read the change record and the active and cleared alarms for the window before anything else. A fault that starts at a software load, a parameter change or field work is tested against that change first.</p>
+
+<h2>3. Split the failures by where they stop</h2>
+<p>In VoLTE the voice media runs on a dedicated bearer with QCI 1 and the SIP signalling on the IMS bearer with QCI 5 (GSMA IR.92, 3GPP TS 23.203). Where the call stops tells you which segment to open:</p>
+<div class="tablewrap"><table>
+<tr><th>Where the call stops</th><th>What you see</th><th>First place to look</th></tr>
+<tr><td>IMS registration</td><td>No INVITE leaves the phone, or REGISTER keeps failing after the normal 401 challenge (for example 403 Forbidden)</td><td>P-CSCF and S-CSCF, the HSS over Cx, the IMS APN</td></tr>
+<tr><td>Voice bearer</td><td>SIP stalls before 183 or 180; the QCI 1 dedicated bearer is rejected</td><td>PCRF over Gx and Rx, PGW and SGW (GTPv2-C), MME, eNodeB admission (S1AP E-RAB setup)</td></tr>
+<tr><td>Preconditions</td><td><code>580 Precondition Failure</code> or <code>503 Service Unavailable</code></td><td>Rx authorisation and the dedicated bearer for that call</td></tr>
+<tr><td>Called party</td><td><code>480 Temporarily Unavailable</code> or <code>408 Request Timeout</code> on terminating calls</td><td>Paging, terminating routing through the S-CSCF and TAS, the terminating network</td></tr>
+<tr><td>Media negotiation</td><td><code>488 Not Acceptable Here</code></td><td>SDP offer and answer, codec configuration against IR.92</td></tr>
+</table></div>
+
+<h2>4. Read the cause value at each boundary</h2>
+<p>Each interface has its own cause space: SIP response codes (IETF RFC 3261, with 580 defined in RFC 3312), Diameter result codes on Gx and Rx (3GPP TS 29.212 and TS 29.214, base codes in RFC 6733), GTPv2-C cause values on the bearer procedures over S11 and S5 (TS 29.274), and E-RAB setup failures in S1AP (TS 36.413). Rank the causes by count per cell and per node across the window. One cell or one node points at a local fault; the same cause on every node points at something they share.</p>
+
+<h2>5. When many sites fail at once, test what they share</h2>
+<p>If failures rise across many cells or sites in the same window, test the shared resources before any single node: the P-CSCF pool, DNS, the HSS, the PCRF, the Diameter routing layer and the transport aggregation behind the sites.</p>
+
+<h2>6. Prove the cause, then verify the fix</h2>
+<p>A cause is proven only when changing that one thing removes the symptom. After the fix, check the symptom at 30 minutes, the counters against the baseline at 24 hours and stability at 7 days. Check the segments before and after the one you fixed, so the fault is removed, not moved.</p>
+
+<h2>What to collect before you start</h2>
+<ul>
+<li>Traces of failing calls: SIP on Gm and Mw, Diameter on Gx, Rx and Cx, GTPv2-C on S11 and S5/S8, S1AP.</li>
+<li>Counters for call setup and dedicated-bearer setup per cell and per node, for the incident window and the baseline week.</li>
+<li>Alarms (active and cleared) and the change record for the window.</li>
+<li>The software release of every node involved: counter and cause definitions change between releases.</li>
+</ul>
+
+<p>Try it on your own export: <a href="../../tools/cause-decoder/">Signalling Cause Decoder</a> decodes and ranks SIP, Q.850, Diameter, GTPv2 and 5GMM causes from your export. Samples run free in your browser; nothing is uploaded.</p>
+<h2>Questions engineers ask</h2>
+<h3>What does SIP 580 Precondition Failure mean in VoLTE?</h3><p>The call could not meet its resource preconditions (RFC 3312). In VoLTE this usually means the voice bearer or its policy authorisation failed, so check the Rx and Gx exchange and the QCI 1 dedicated bearer setup for that call.</p><h3>Why test shared resources first when many sites fail?</h3><p>When failures rise across many cells in the same window, a shared resource such as the P-CSCF pool, DNS, the HSS, the PCRF, the Diameter routing layer or the transport aggregation explains all of them at once. Single-node causes are tested after the shared ones are ruled out.</p>
+<h2>Standards and sources</h2>
+<ul class="specs"><li>GSMA IR.92, IMS Profile for Voice and SMS</li><li>3GPP TS 23.228 — IP Multimedia Subsystem, stage 2</li><li>3GPP TS 24.229 — SIP and SDP for the IMS, stage 3</li><li>3GPP TS 23.401 — EPC procedures, including dedicated bearer activation</li><li>3GPP TS 23.203 — Policy and charging control, QCI characteristics</li><li>3GPP TS 29.212 (Gx) and TS 29.214 (Rx)</li><li>3GPP TS 29.274 — GTPv2-C</li><li>3GPP TS 36.413 — S1AP</li><li>IETF RFC 3261 (SIP), RFC 3312 (preconditions), RFC 6733 (Diameter base)</li></ul>
+<div class="author"><img src="../../frutos.webp" alt="Frutos Kamanzi" width="58" height="58" loading="lazy">
+<p><b>Frutos Kamanzi</b>, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo, Ericsson, Airtel and ZTE; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026.</p></div>
+<div class="cta"><p><b>Send the evidence above to SAANO.</b> You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days.</p>
+<a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20have%20a%20VoLTE%20call%20setup%20failures%20problem%20and%20would%20like%20a%20written%20root%20cause.">Send it on WhatsApp</a><a class="btn ghost" href="mailto:fkamanzi@gmail.com?subject=Root%20cause%20request%3A%20VoLTE%20call%20setup%20failures">Email the files</a></div>
+</main>
+<footer><div class="wrap">© 2026 SAANO AI NETWORKS LTD · Kigali, Rwanda · Prepared by Frutos Kamanzi, CEO &amp; Founder, SAANO AI NETWORKS · <a href="https://wa.me/250788312423">WhatsApp +250 788 312 423</a> · <a href="mailto:fkamanzi@gmail.com">fkamanzi@gmail.com</a></div></footer>
+</body>
+</html>

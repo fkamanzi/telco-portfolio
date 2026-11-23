@@ -1,6 +1,6 @@
 <a href="https://fkamanzi.github.io/telco-portfolio/"><img src="https://raw.githubusercontent.com/fkamanzi/fkamanzi/main/hero.svg" alt="Evidence to root cause" width="100%"></a>
 
-# Telco Portfolio — 37 browser tools for operators and the sectors that run on them
+# SAANO · Telco Portfolio — 37 browser tools for operators and the sectors that run on them
 
 <p>
   <a href="https://fkamanzi.github.io/telco-portfolio/tools/"><img src="https://img.shields.io/badge/Open%20the%20tools-live-F5A623?style=for-the-badge&labelColor=0B1426" alt="Open the tools"></a>
@@ -8,6 +8,8 @@
   <img src="https://img.shields.io/badge/Runs%20in-your%20browser-3DDC97?style=for-the-badge&labelColor=0B1426" alt="Runs in your browser">
   <img src="https://img.shields.io/badge/Uploads-none-3DDC97?style=for-the-badge&labelColor=0B1426" alt="No uploads">
 </p>
+
+**SAANO** (SAANO AI NETWORKS LTD, Kigali, Rwanda) builds **Isaano**, an evidence-locked root-cause engine, and these tools. Founder: [Frutos Kamanzi](https://www.linkedin.com/in/frutos-kamanzi), 18+ years in Rwanda's mobile networks (MTN, Tigo, Ericsson, Airtel, ZTE). Field answers: [VoLTE, EPS fallback, 5G registration, 3G switch-off](https://fkamanzi.github.io/telco-portfolio/answers/).
 
 Drop an export, get the verdict and the money at stake. Each tool reads your file on your own machine — nothing is sent anywhere.
 

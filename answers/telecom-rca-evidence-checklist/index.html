@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What evidence a telecom root cause analysis needs, and why each item matters · SAANO AI Networks</title>
+<meta name="description" content="A root cause is proven from evidence covering the incident window and a normal baseline. The minimum evidence list, why each item matters and how to prepare it.">
+<meta name="author" content="Frutos Kamanzi">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://fkamanzi.github.io/telco-portfolio/answers/telecom-rca-evidence-checklist/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SAANO AI Networks">
+<meta property="og:title" content="What evidence a telecom root cause analysis needs, and why each item matters · SAANO AI Networks">
+<meta property="og:description" content="A root cause is proven from evidence covering the incident window and a normal baseline. The minimum evidence list, why each item matters and how to prepare it.">
+<meta property="og:url" content="https://fkamanzi.github.io/telco-portfolio/answers/telecom-rca-evidence-checklist/">
+<meta property="og:image" content="https://fkamanzi.github.io/telco-portfolio/preview-oct2026.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050D1A;--panel:#0A1628;--ink:#EAF2FF;--dim:#93ABCF;--line:#1B3358;--accent:#3FD0FF;--on:#03111F;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
+@media (prefers-color-scheme: light){:root{--bg:#EEF3FA;--panel:#FFFFFF;--ink:#0A1A33;--dim:#4B6487;--line:#CFDBEC;--accent:#0B78B5;--on:#FFFFFF;color-scheme:light}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;flex-wrap:wrap}
+.mark{color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.02em}.mark b{color:var(--accent)}
+nav a{color:var(--dim);text-decoration:none;margin-left:14px;font-size:14px}nav a:hover{color:var(--accent)}
+.crumbs{font:13px var(--mono);color:var(--dim);margin:22px 0 6px}.crumbs a{color:var(--dim)}
+h1{font-size:clamp(26px,4.6vw,38px);line-height:1.16;margin:6px 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.3;margin:34px 0 8px}
+.meta{font:13px var(--mono);color:var(--dim)}
+.answer{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 18px;margin:18px 0 6px}
+.answer .lbl{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.answer p{margin:6px 0 0;font-size:17.5px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+code{font:14px var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+li{margin:6px 0}.specs li{font-size:14.5px}a{color:var(--accent)}
+.author{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:30px 0 0}
+.author img{width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none}.author p{margin:0;font-size:14.5px}
+.cta{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:22px 0}
+.cta p{margin:0 0 6px}.btn{display:inline-block;background:var(--accent);color:var(--on);font-weight:700;text-decoration:none;border-radius:999px;padding:10px 16px;margin:8px 8px 0 0}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.cards{display:grid;gap:12px;margin:18px 0}.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.card h2{margin:0 0 6px;font-size:18.5px}.card p{margin:0;color:var(--dim);font-size:15px}.card:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 44px;color:var(--dim);font-size:13.5px}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://fkamanzi.github.io/telco-portfolio/answers/telecom-rca-evidence-checklist/#article",
+   "headline": "What evidence a telecom root cause analysis needs, and why each item matters",
+   "description": "A root cause is proven from evidence covering the incident window and a normal baseline. The minimum evidence list, why each item matters and how to prepare it.",
+   "datePublished": "2026-11-23",
+   "dateModified": "2026-11-23",
+   "inLanguage": "en",
+   "mainEntityOfPage": "https://fkamanzi.github.io/telco-portfolio/answers/telecom-rca-evidence-checklist/",
+   "author": {
+    "@id": "https://fkamanzi.github.io/telco-portfolio/#frutos"
+   },
+   "publisher": {
+    "@id": "https://fkamanzi.github.io/telco-portfolio/#saano"
+   },
+   "about": [
+    "Root cause analysis",
+    "Incident management",
+    "Telecom operations",
+    "KPI",
+    "Evidence"
+   ],
+   "isPartOf": {
+    "@id": "https://fkamanzi.github.io/telco-portfolio/answers/#hub"
+   },
+   "image": "https://fkamanzi.github.io/telco-portfolio/preview-oct2026.jpg"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://fkamanzi.github.io/telco-portfolio/answers/telecom-rca-evidence-checklist/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What evidence a telecom root cause analysis needs, and why each item matters",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A root cause can only be proven from evidence that covers the incident window and a normal baseline. The minimum is: the symptom with its first-seen time and time zone, the affected scope, active and cleared alarms, the change record, counters for the failing procedure with a baseline one week earlier, traces on the interfaces involved, and the software release of each node."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does a root cause analysis need a baseline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Without a normal period to compare against, you cannot show how large the deviation is or when it began. Pull the same window one week earlier for every counter you use."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why do time zones matter in an RCA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sources often log in different time zones and drift apart. Converting all of them to UTC, with offsets and clock skew noted, is the only way to decide which event came first."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "SAANO AI Networks",
+     "item": "https://fkamanzi.github.io/telco-portfolio/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Field answers",
+     "item": "https://fkamanzi.github.io/telco-portfolio/answers/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Evidence for a telecom RCA",
+     "item": "https://fkamanzi.github.io/telco-portfolio/answers/telecom-rca-evidence-checklist/"
+    }
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://fkamanzi.github.io/telco-portfolio/#saano",
+   "name": "SAANO AI Networks",
+   "url": "https://fkamanzi.github.io/telco-portfolio/"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://fkamanzi.github.io/telco-portfolio/#frutos",
+   "name": "Frutos Kamanzi",
+   "url": "https://fkamanzi.github.io/telco-portfolio/",
+   "jobTitle": "Founder and Managing Director, SAANO AI Networks",
+   "worksFor": {
+    "@id": "https://fkamanzi.github.io/telco-portfolio/#saano"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="../../">SAANO <b>AI Networks</b></a>
+  <nav aria-label="Site"><a href="../../answers/">Answers</a><a href="../../tools/">Tools</a><a href="../../#work">Work with SAANO</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumbs"><a href="../../">SAANO AI Networks</a> › <a href="../../answers/">Field answers</a> › Evidence for a telecom RCA</p>
+<h1>What evidence a telecom root cause analysis needs, and why each item matters</h1>
+<p class="meta">By Frutos Kamanzi · SAANO AI Networks · Updated 23 November 2026</p>
+<div class="answer"><span class="lbl">Short answer</span><p>A root cause can only be proven from evidence that covers the incident window and a normal baseline. The minimum is: the symptom with its first-seen time and time zone, the affected scope, active and cleared alarms, the change record, counters for the failing procedure with a baseline one week earlier, traces on the interfaces involved, and the software release of each node.</p></div>
+
+<h2>The minimum evidence, and why each item matters</h2>
+<div class="tablewrap"><table>
+<tr><th>Item</th><th>Why it matters</th><th>Example</th></tr>
+<tr><td>Symptom, first-seen time, time zone</td><td>Ordering needs one clock; what failed first is decided in UTC</td><td>VoLTE originating calls failing in one cluster from 14:05 local (UTC+2)</td></tr>
+<tr><td>Affected scope</td><td>Separates a local fault from a shared one</td><td>Cells, sites, device models, subscriber groups (masked), services</td></tr>
+<tr><td>Active and cleared alarms</td><td>Power, transport and node faults often come before the service symptom</td><td>A full alarm export for the window, not a screenshot</td></tr>
+<tr><td>Change record</td><td>A fault that starts at a change is tested against that change first</td><td>Method statements, parameter changes, software loads, field work</td></tr>
+<tr><td>Counters for the failing procedure, with a baseline</td><td>Shows the size and timing of the deviation against normal</td><td>The same window one week earlier</td></tr>
+<tr><td>Traces on the interfaces involved</td><td>Shows which node refused, and its cause value</td><td>SIP, Diameter, GTP, NGAP or S1AP, NAS</td></tr>
+<tr><td>Software release per node</td><td>Counter and cause definitions change between releases</td><td>The release string from each node</td></tr>
+<tr><td>Topology of the service path</td><td>Lets you test shared resources first</td><td>Transport aggregation, DNS, HSS or UDM, policy, signalling routers</td></tr>
+</table></div>
+
+<h2>Normalise time before you compare</h2>
+<p>Convert every source to UTC and write down its offset. Check the clock skew between sources. Note each source's granularity: a 15-minute counter interval cannot order events inside itself, so the order of events comes from traces and logs, not from counters.</p>
+
+<h2>Compute KPIs from named counters</h2>
+<p>Every KPI in a root cause report should name its counters and its formula source: 3GPP TS 32.410 for GSM and UMTS, TS 32.450 for E-UTRAN, TS 28.554 for 5G end-to-end KPIs, or the vendor's definition for the exact release.</p>
+
+<h2>Mask subscriber data before sharing</h2>
+<p>Mask IMSI or SUPI, MSISDN, IMEI and IP addresses in every file you share. Raw evidence can stay with the operator; a root cause does not need real identities.</p>
+
+<h2>When evidence is missing</h2>
+<p>Missing evidence is requested by name — which file, from which node, for which window — instead of being guessed. A short, exact request is faster than a long report built on assumptions.</p>
+
+<p>Try it on your own export: <a href="../../tools/cause-decoder/">Signalling Cause Decoder</a> turns the cause values in your traces into a ranked list with the first place to look. Samples run free in your browser; nothing is uploaded.</p>
+<h2>Questions engineers ask</h2>
+<h3>Why does a root cause analysis need a baseline?</h3><p>Without a normal period to compare against, you cannot show how large the deviation is or when it began. Pull the same window one week earlier for every counter you use.</p><h3>Why do time zones matter in an RCA?</h3><p>Sources often log in different time zones and drift apart. Converting all of them to UTC, with offsets and clock skew noted, is the only way to decide which event came first.</p>
+<h2>Standards and sources</h2>
+<ul class="specs"><li>3GPP TS 32.410 — KPIs for UMTS and GSM</li><li>3GPP TS 32.450 — KPIs for E-UTRAN: definitions</li><li>3GPP TS 28.554 — 5G end-to-end KPIs</li></ul>
+<div class="author"><img src="../../frutos.webp" alt="Frutos Kamanzi" width="58" height="58" loading="lazy">
+<p><b>Frutos Kamanzi</b>, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo, Ericsson, Airtel and ZTE; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026.</p></div>
+<div class="cta"><p><b>Send the evidence above to SAANO.</b> You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days.</p>
+<a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20have%20a%20Evidence%20for%20a%20telecom%20RCA%20problem%20and%20would%20like%20a%20written%20root%20cause.">Send it on WhatsApp</a><a class="btn ghost" href="mailto:fkamanzi@gmail.com?subject=Root%20cause%20request%3A%20Evidence%20for%20a%20telecom%20RCA">Email the files</a></div>
+</main>
+<footer><div class="wrap">© 2026 SAANO AI NETWORKS LTD · Kigali, Rwanda · Prepared by Frutos Kamanzi, CEO &amp; Founder, SAANO AI NETWORKS · <a href="https://wa.me/250788312423">WhatsApp +250 788 312 423</a> · <a href="mailto:fkamanzi@gmail.com">fkamanzi@gmail.com</a></div></footer>
+</body>
+</html>
