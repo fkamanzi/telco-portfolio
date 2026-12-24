@@ -1,0 +1,87 @@
+/* SMS-03 SMS Firewall Gate Check (checks a filter's own test log; it sends and builds no traffic) */
+(function () {
+  const RANK = { pass: 0, alert: 1, block: 2 }, ABOUT = { 1: "should come only from inside the own network", 2: "should come only from the home network of a visitor", 3: "should come only from the network where the own subscriber is now" };
+  const act = (s) => { s = String(s).toLowerCase(); return /block|drop|reject|discard|deny|stop/.test(s) ? "block" : /alert|alarm|log|monitor|flag/.test(s) ? "alert" : /pass|allow|accept|forward|through|deliver/.test(s) ? "pass" : null; };
+  function sample() {
+    const r = TK.rng(5303), rows = ["test_id,category,message,origin,expected,seen,tested_at"], T0 = Date.UTC(2026, 10, 3, 8); let n = 0;
+    const put = (cat, msg, org, exp, k, wrong, p) => { for (let i = 0; i < k; i++) { n++; rows.push([`T${String(n).padStart(3, "0")}`, cat, msg, org, exp, r() < p ? wrong : exp, TK.fmtTime(T0 + n * 420000, { noZone: true })].join(",")); } };
+    ["anyTimeInterrogation", "sendIMSI", "sendRoutingInfo"].forEach((m, i) => { put("Category 1", m, "unlisted network", "block", 9, "pass", 0); put("Category 1", m, "roaming partner", "block", 7, "pass", 0); if (i !== 1) put("Category 1", m, "own network", "pass", 5, "block", 0); });
+    ["insertSubscriberData", "cancelLocation", "provideSubscriberInfo"].forEach((m, i) => { put("Category 2", m, "another network", "block", 9, "pass", i === 2 ? 0.3 : 0); put("Category 2", m, "visitor's home network", "pass", 7, "block", i === 0 ? 0.3 : 0); });
+    ["updateLocation", "sendAuthenticationInfo"].forEach((m, i) => { put("Category 3", m, "impossible travel time", "block", 9, "alert", i ? 0.2 : 0.75); put("Category 3", m, "network where the subscriber roams", "pass", 9, "block", i ? 0.12 : 0); });
+    put("SMS rules", "mt-ForwardSM", "SMSC not on the partner list", "block", 12, "pass", 0.25); put("SMS rules", "mt-ForwardSM", "partner SMSC", "pass", 12, "block", 0.08); put("SMS rules", "sendRoutingInfoForSM", "answer not home routed", "block", 10, "pass", 0); put("SMS rules", "bulk text on a person to person route", "roaming partner", "alert", 10, "pass", 0.4);
+    return { log: [{ name: "firewall_test_log.csv", data: rows.join("\n") }] };
+  }
+  async function run(ctx) {
+    const o = ctx.opts; if (!ctx.files.log.length) ctx.fail("A test log is needed.", [{ what: "Firewall test log", how: "One row per test: category, message, origin, expected action, action seen." }]);
+    if (!Number.isFinite(o.leak) || !Number.isFinite(o.over)) ctx.fail("Your two limits are empty.", [{ what: "Limits", how: "The share of leaks and of wrongly blocked tests you accept, in percent." }]);
+    ctx.step(0, "run"); const all = [], skip = [];
+    for (const f of ctx.files.log) {
+      const t = await f.table(), ix = { id: t.idx([/^test|^id$|case/i]), cat: t.idx([/categor|class|group/i]), msg: t.idx([/message|operation|procedure|type/i]), org: t.idx([/origin|source|from|peer/i]), exp: t.idx([/expect|should|plan/i]), seen: t.idx([/seen|actual|result|observed|got/i]), at: t.idx([/time|date|_at$/i]) };
+      const no = ["cat", "msg", "org", "exp", "seen"].filter((k) => ix[k] < 0); if (no.length) ctx.fail(`${f.name} lacks ${no.map((k) => ({ cat: "category", msg: "message", org: "origin", exp: "expected", seen: "seen" })[k]).join(", ")}.`, [{ what: "Columns", how: "category, message, origin, expected and seen. Actions are pass, alert or block." }]);
+      t.rows.forEach((x, i) => { const e = act(x[ix.exp]), s = act(x[ix.seen]), g = (k) => TK.mask.text(String(x[ix[k]] ?? "").trim()), id = ix.id < 0 ? `row ${i + 2}` : g("id"); if (!e || !s) { skip.push(id); return; } all.push({ id, cat: /^\s*[123]\s*$/.test(x[ix.cat]) ? `Category ${String(x[ix.cat]).trim()}` : g("cat"), msg: g("msg"), org: g("org"), e, s, at: ix.at < 0 ? NaN : TK.parseTime(x[ix.at]), k: RANK[s] < RANK[e] ? (s === "alert" ? "alarm only" : "leak") : RANK[s] > RANK[e] ? "overblock" : "right" }); });
+    }
+    if (!all.length) ctx.fail("No test row has both an expected and a seen action.", [{ what: "Action words", how: "Use pass, alert or block (or allow, log, drop) in both columns." }]);
+    ctx.step(0, skip.length ? "warn" : "ok", `${all.length} tests read${skip.length ? `, ${skip.length} without a clear action left out` : ""}`);
+    const cnt = (xs, k) => xs.filter((x) => x.k === k).length;
+    const cats = TK.sortBy(Array.from(TK.groupBy(all, (x) => x.cat)).map(([cat, xs]) => { const stop = xs.filter((x) => x.e !== "pass"), go = xs.filter((x) => x.e !== "block"), thru = cnt(xs, "leak") + cnt(xs, "alarm only"), over = cnt(xs, "overblock"); return { cat, xs, n: xs.length, stop: stop.length, go: go.length, leak: cnt(xs, "leak"), alarm: cnt(xs, "alarm only"), thru, over, leakR: stop.length ? thru / stop.length : NaN, overR: go.length ? over / go.length : NaN, hide: stop.length && !thru ? 1 - Math.pow(0.05, 1 / stop.length) : NaN, open: (stop.length ? (100 * thru) / stop.length <= o.leak : true) && (go.length ? (100 * over) / go.length <= o.over : true) }; }), (x) => x.cat);
+    const thru = TK.sum(cats.map((c) => c.thru)), over = TK.sum(cats.map((c) => c.over)); ctx.step(1, thru ? "bad" : "ok", `${thru} tests got through that should have been stopped`);
+    const rules = Array.from(TK.groupBy(all, (x) => [x.cat, x.msg, x.org].join("|"))).map(([, xs]) => ({ cat: xs[0].cat, msg: xs[0].msg, org: xs[0].org, e: xs[0].e, n: xs.length, bad: xs.filter((x) => x.k !== "right").length, k: (xs.find((x) => x.k !== "right") || {}).k, mixed: new Set(xs.map((x) => x.s)).size > 1, ids: xs.filter((x) => x.k !== "right").map((x) => x.id) }));
+    const bad = rules.filter((x) => x.bad).sort((a, b) => (b.k !== "overblock") - (a.k !== "overblock") || b.bad / b.n - a.bad / a.n || b.bad - a.bad || (a.msg < b.msg ? -1 : 1));
+    ctx.step(2, over ? "warn" : "ok", `${over} good messages were blocked`);
+    const half = Array.from(TK.groupBy(all, (x) => x.cat + "|" + x.msg)).map(([, xs]) => ({ cat: xs[0].cat, msg: xs[0].msg, stop: xs.some((x) => x.e !== "pass"), go: xs.some((x) => x.e === "pass") })).filter((x) => !(x.stop && x.go));
+    ctx.step(3, half.length || rules.some((x) => x.mixed) ? "warn" : "ok", `${rules.filter((x) => x.mixed).length} rules gave different answers to the same test, ${half.length} message types tested one way only`);
+    return { all, cats, rules, bad, half, thru, over, leak: TK.sum(cats.map((c) => c.leak)), alarm: TK.sum(cats.map((c) => c.alarm)), stop: TK.sum(cats.map((c) => c.stop)), go: TK.sum(cats.map((c) => c.go)), right: cnt(all, "right"), mixed: rules.filter((x) => x.mixed), closed: cats.filter((c) => !c.open), lim: [o.leak, o.over], skip };
+  }
+  /* own picture: every test is a tile that stops at the gate or passes it */
+  function gates(res) {
+    const w = 940, L = 150, GX = 540, P = 13, per = Math.floor((GX - L - 26) / P), perR = Math.floor((w - GX - 26) / P), big = Math.max(1, Math.ceil(Math.max(...res.cats.map((c) => c.n)) / 260)); let y = 40, s = `<text x="${L}" y="16" class="vl">Stopped at the gate</text><text x="${GX + 20}" y="16" class="vl">Came through</text>`;
+    const col = { right: "var(--navy)", leak: "var(--red)", "alarm only": "var(--purple)", overblock: "var(--amber)" };
+    res.cats.forEach((c) => {
+      const cut = (xs) => { const o = []; ["leak", "alarm only", "overblock", "right"].forEach((k) => { const m = xs.filter((x) => x.k === k); for (let i = 0; i < m.length; i += big) o.push(m[i]); }); return o; };
+      const l = cut(c.xs.filter((x) => x.s === "block")), r = cut(c.xs.filter((x) => x.s !== "block")), rows = Math.max(2, Math.ceil(l.length / per), Math.ceil(r.length / perR)), h = rows * P + 28;
+      s += `<rect x="${L - 8}" y="${y - 8}" width="${w - L + 6}" height="${h}" rx="6" fill="var(--soft)" opacity=".55"/><rect x="${GX}" y="${y - 12}" width="9" height="${h + 8}" rx="2" fill="${c.open ? "var(--green)" : "var(--red)"}"/><text x="0" y="${y + 10}" class="vt">${TK.esc(TK.viz.fit(c.cat, 15, true, L - 14))}</text><text x="0" y="${y + 28}" class="vs">${c.n} tests</text>`;
+      l.forEach((x, i) => { s += `<rect x="${GX - 12 - ((i % per) + 1) * P}" y="${y + Math.floor(i / per) * P}" width="${P - 3}" height="${P - 3}" rx="2" fill="${col[x.k]}"${x.k === "right" ? ' opacity=".55"' : ""}><title>${TK.esc(`${x.id}: ${x.msg}, ${x.org}. Expected ${x.e}, seen ${x.s}`)}</title></rect>`; });
+      r.forEach((x, i) => { s += `<rect x="${GX + 20 + (i % perR) * P}" y="${y + Math.floor(i / perR) * P}" width="${P - 3}" height="${P - 3}" rx="2" fill="${x.k === "right" ? "var(--green)" : col[x.k]}"${x.k === "right" ? ' opacity=".7"' : ""}><title>${TK.esc(`${x.id}: ${x.msg}, ${x.org}. Expected ${x.e}, seen ${x.s}`)}</title></rect>`; });
+      const ty = y + rows * P + 10; s += `<text x="${GX - 12}" y="${ty}" text-anchor="end" class="vs">${c.over ? `${c.over} good ${c.over > 1 ? "messages" : "message"} blocked` : c.go ? "no good message blocked" : "nothing good was tested"}</text><text x="${GX + 20}" y="${ty}" class="vs">${c.leak ? `${c.leak} leaked` : "no leak"}${c.alarm ? `, ${c.alarm} passed with an alarm` : ""}</text>`;
+      y += h + 14;
+    });
+    let lx = L - 8; [["var(--navy)", "rightly stopped"], ["var(--green)", "rightly passed"], ["var(--red)", "leak"], ["var(--purple)", "alarm, but passed"], ["var(--amber)", "wrongly blocked"]].forEach(([c, t]) => { s += `<rect x="${lx}" y="${y}" width="11" height="11" rx="2" fill="${c}"/><text x="${lx + 17}" y="${y + 10}" class="vs">${t}</text>`; lx += TK.viz.tw(t, 12) + 42; });
+    if (big > 1) s += `<text x="${w}" y="${y + 10}" text-anchor="end" class="vs">one tile is up to ${big} tests</text>`;
+    return TK.viz.svg(w, y + 18, s);
+  }
+  const TONE = { leak: "red", "alarm only": "purple", overblock: "amber", right: "green" }, p1 = (v) => (Number.isFinite(v) ? TK.pct(v, 1) : "not tested");
+  TK.tool({
+    code: "SMS-03", name: "SMS Firewall Gate Check", cat: "SMS", css: "@media(max-width:640px){.vizbox svg.viz{min-width:800px}}", useTz: false,
+    value: "Reads the test log of a signalling firewall and shows, category by category, what was stopped, what leaked and which good messages were blocked by mistake.",
+    who: "For signalling security teams who accept, change or audit an SMS and SS7 filter.",
+    intro: "Load the log of your own acceptance test. Expected and seen action are compared row by row; the category names are the ones you wrote in the file.",
+    inputs: [
+      { id: "log", name: "Firewall test log", get: "acceptance test or regular audit of the filter", fmt: "CSV or Excel: test_id, category (1, 2, 3 or your own names), message, origin, expected and seen (pass, alert or block)", accept: ".csv,.xlsx,.txt" },
+      { id: "leak", name: "Leaks you accept", get: "security policy", fmt: "Share of tests that should have been stopped. Above it, the category is not accepted.", field: { value: 0, sample: true, unit: "%", min: 0, max: 100, step: "any" } },
+      { id: "over", name: "Wrong blocks you accept", get: "roaming and messaging teams", fmt: "Share of good messages stopped by mistake.", field: { value: 2, sample: true, unit: "%", min: 0, max: 100, step: "any" } },
+    ],
+    steps: ["Read the tests", "Find what leaked", "Find what was blocked by mistake", "Check the test plan itself"],
+    miss: "A row without a clear expected or seen action is left out and counted. The tool never fills in what the filter should have done.",
+    limits: ["It judges the log you load. A message type you did not test is not covered by the result.", "The category of each message is your input; compare it with the GSMA documents your company holds.", "It sends nothing to any network and holds no test traffic."],
+    sources: [["ITU workshop paper on SS7 categories", "https://www.itu.int/en/ITU-T/Workshops-and-Seminars/102019/Documents/Vulnerabilties_and_Categories.pdf", "public description of the three groups of interconnect messages"], "GSMA FS.11, SS7 interconnect security monitoring and firewall guidelines: the member document that defines the categories in full"],
+    sampleNote: "A made-up acceptance test. The grouping of messages in it is an example, not the GSMA list.",
+    seo: "Check an SMS and SS7 firewall from its test log: leaks, wrongly blocked messages and untested cases per GSMA style category, with a pass decision.",
+    sample, run,
+    facts: (r) => ({ tests: r.all.length, right: r.right, leaks: r.leak, alarm_only: r.alarm, overblocked: r.over, leak_pct: r.stop ? (100 * r.thru) / r.stop : 0, not_accepted: r.closed.map((c) => c.cat).join("|"), mixed_rules: r.mixed.length, one_way: r.half.map((x) => x.msg).sort().join("|"), worst_rule: r.bad[0] ? r.bad[0].msg + " / " + r.bad[0].org : "" }),
+    verdict: (r) => (r.closed.length ? `<b>${r.closed.length} of ${r.cats.length}</b> categories miss your limits: ${r.closed.map((c) => c.cat).join(", ")}. ${r.thru ? `${r.thru} of ${r.stop} tests that should have been stopped came through${r.alarm ? `, ${r.alarm} of them with only an alarm` : ""}.` : "Nothing leaked."} ` : `All ${r.cats.length} categories stay inside your limits. `) + (r.bad[0] && r.bad[0].k !== "overblock" ? `The weakest rule is <b>${r.bad[0].msg}</b> from "${r.bad[0].org}", wrong in ${r.bad[0].bad} of ${r.bad[0].n} tests.` : r.over ? `${r.over} good messages were blocked.` : ""),
+    render(res, el) {
+      el.append(TK.ui.tiles([{ k: "Came through, should not", v: String(res.thru), d: `of ${res.stop} that should stop`, state: res.thru ? "bad" : "good" }, { k: "Only raised an alarm", v: String(res.alarm), d: "still reached the network", state: res.alarm ? "warn" : "good" }, { k: "Good messages blocked", v: String(res.over), d: `of ${res.go} that should pass`, state: res.over ? "warn" : "good" }, { k: "Categories accepted", v: `${res.cats.length - res.closed.length} of ${res.cats.length}`, d: `limits ${res.lim[0]} % and ${res.lim[1]} %`, state: res.closed.length ? "bad" : "good" }]));
+      const g = gates(res); el.append(TK.ui.card("Every test at its gate", g, { svg: g, png: "firewall_gates", src: "green gate: inside your limits, red gate: not" }));
+      if (res.bad.length) el.append(TK.ui.card("Rules to correct, leaks first", TK.ui.table(["Message", "Origin", "Category", "Expected", "Fault", "Wrong", "Tests", "Test numbers"], res.bad.map((x) => [x.msg, x.org, x.cat, x.e, TK.ui.pill(x.k, TONE[x.k]), x.bad, x.n, x.ids.slice(0, 6).join(", ") + (x.ids.length > 6 ? " and more" : "")]))));
+      el.append(TK.ui.card("By category", TK.ui.table(["Category", "To stop", "Leak rate", "To pass", "Wrong blocks", "Could still hide", "Accepted"], res.cats.map((c) => [c.cat, c.stop, p1(c.leakR), c.go, p1(c.overR), Number.isFinite(c.hide) ? `up to ${TK.pct(c.hide, 1)}` : "", TK.ui.pill(c.open ? "yes" : "no", c.open ? "green" : "red")])), { note: `${res.cats.map((c) => (/^Category ([123])$/.exec(c.cat) || [])[1]).filter(Boolean).map((k) => `Category ${k} ${ABOUT[k]}`).join("; ")}${res.cats.some((c) => /^Category [123]$/.test(c.cat)) ? ". " : ""}Could still hide: the highest leak rate that a test without any leak would miss once in twenty times. More tests make it smaller.` }));
+      const f = []; if (res.mixed.length) f.push({ t: `${res.mixed.length} rules gave different answers to the same test`, x: `${res.mixed.slice(0, 4).map((x) => `${x.msg} from "${x.org}"`).join("; ")}. Check whether every signalling node runs the same rule set.`, tone: "purple" });
+      if (res.half.length) f.push({ t: `${res.half.length} message types were tested one way only`, x: `${res.half.slice(0, 6).map((x) => `${x.msg} (${x.stop ? "no good message sent" : "no unwanted message sent"})`).join("; ")}. A rule that blocks everything would look perfect here.`, tone: "amber" });
+      if (f.length) el.append(TK.ui.findings(f));
+    },
+    deliver: [
+      { name: "Firewall_acceptance_report", fmt: ["pdf", "docx"], desc: "Decision per category, the gate picture and every rule to correct.", make: (res, fmt, ctx) => TK.makeDoc({ title: "SMS firewall acceptance", subtitle: `${res.cats.length - res.closed.length} of ${res.cats.length} categories accepted`, meta: TK.reportMeta(ctx), blocks: [{ h: "Every test at its gate" }, { svg: gates(res), caption: "One tile per test" }, { h: "By category" }, { table: { headers: ["Category", "Leak rate", "Wrong block rate", "Decision"], rows: res.cats.map((c) => [c.cat, p1(c.leakR), p1(c.overR), c.open ? "accepted" : "not accepted"]) } }, { h: "Rules to correct" }, { table: { headers: ["Message", "Origin", "Expected", "Fault", "Wrong", "Tests"], rows: res.bad.map((x) => [x.msg, x.org, x.e, x.k, x.bad, x.n]) } }] }, fmt) },
+      { name: "Retest_list", fmt: ["csv", "xlsx"], desc: "Each failed test with its number, for the vendor to fix and for you to run again.", make: (res, fmt) => { const h = ["test_id", "category", "message", "origin", "expected", "seen", "fault"], r = res.all.filter((x) => x.k !== "right").map((x) => [x.id, x.cat, x.msg, x.org, x.e, x.s, x.k]); return fmt === "csv" ? TK.csv.stringify(h, r) : TK.xlsx.write([{ name: "Retest", headers: h, rows: r }, { name: "Not tested both ways", headers: ["category", "message", "missing"], rows: res.half.map((x) => [x.cat, x.msg, x.stop ? "a good message" : "an unwanted message"]) }]); } },
+    ],
+    tech: ["Acceptance of a new filter before it moves from alarm to blocking", "Regression test after a rule or partner list changes", "Evidence for the regulator or the auditor that the filter was tested both ways"],
+  });
+})();

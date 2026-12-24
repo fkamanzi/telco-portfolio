@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO SMS USSD KPI Coverage · SMS tools</title>
+<meta name="description" content="See which ETSI and ITU SMS quality parameters your test data can feed, get their values with confidence limits, and learn which columns are missing.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/sms-ussd-kpi-coverage/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/sms-ussd-kpi-coverage/"><meta property="og:title" content="SAANO SMS USSD KPI Coverage"><meta property="og:description" content="See which ETSI and ITU SMS quality parameters your test data can feed, get their values with confidence limits, and learn which columns are missing."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#6B4FA0;--ad:#C6AEFF}@media(max-width:640px){.vizbox svg.viz{min-width:820px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO SMS USSD KPI Coverage","url":"https://saano-io.pages.dev/tools/sms-ussd-kpi-coverage/","description":"See which ETSI and ITU SMS quality parameters your test data can feed, get their values with confidence limits, and learn which columns are missing.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="sms-ussd-kpi-coverage" data-code="SMS-08" data-name="SMS USSD KPI Coverage" data-accent="#6B4FA0" data-layout="hero" data-tiles="cap" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-sms">Messaging</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<div class="stage"><header class="head"><p class="code">SMS-08 · Messaging</p>
+<h1><span>SAANO</span> SMS USSD KPI Coverage</h1><p class="val">Tells you which SMS and USSD quality parameters your own test file or node totals can feed, works those out, and names the column you lack for each of the others.</p><p class="who">For quality of service teams and regulators who write or check a measurement plan.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div id="lead"></div></div>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Eight SMS parameters have an agreed definition. USSD has none, so its three rows follow a working rule that is written next to each of them.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read tests and totals</b><span></span></li><li><b>Match columns to parameters</b><span></span></li><li><b>Work out what can be fed</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> One of the two files is enough. A parameter whose column is absent stays empty and is marked as not fed. A completion ratio without the duplicate or damage column is marked as partly fed.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Test samples (optional):</b> CSV or Excel, one row per test: service, sent_at, then any of accepted_at, received_at, duplicate, corrupted, report_requested, report_at, read_requested, read_at, answer_at, completed</li><li><b>Node totals (optional):</b> counter, value, stands_for (for example sms_attempts, sms_accepted, sms_delivered, ussd_requests, ussd_answered)</li><li><b>Your settings:</b> received in time means within</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>KPI coverage report (PDF, DOCX):</b> The plug board, the values with their confidence limits and the missing columns.</li><li><b>KPI values (XLSX, CSV):</b> One row per parameter with value, limits, state and missing columns.</li><li><b>Test file template (CSV):</b> An empty test file with every column the parameters need.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Writing the measurement plan before a benchmark is bought</li><li>Checking that a supplier's report really holds the parameters it promises</li><li>Explaining to a regulator why a figure is missing</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Node totals count every message whatever its delay, so a ratio from totals is shown apart and never mixed with one from tests.</li><li>The USSD rows are working rules, not standard parameters. The ITU focus group on digital financial services listed them as not standardised.</li><li>A message received twice counts as a failure in the completion ratio. If your plan reads that differently, set the duplicate column to no.</li><li>It does not judge whether your test places and hours represent the network.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://etsi.org/deliver/etsi_TS/102200_102299/10225002/01.03.01_60/ts_10225002v010301p.pdf" target="_blank" rel="noopener">ETSI TS 102 250-2</a>: SMS access, access delay, delivery time and completion, with their start and stop points</li><li><a href="https://www.itu.int/rec/T-REC-E.804" target="_blank" rel="noopener">ITU-T E.804</a>: the list of eight SMS parameters</li><li><a href="https://www.itu.int/en/publications/Documents/tsb/2017-DFS-ConsumerExperienceProtection/files/basic-html/page33.html" target="_blank" rel="noopener">ITU focus group report, 2017</a>: USSD parameters and the note that they are not standardised</li></ul></div>
+<div><h2>About the sample</h2><p>640 invented tests in one day and five invented node totals. The columns for damaged messages and read reports were left out on purpose.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20SMS%20USSD%20KPI%20Coverage%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/festive-peak-storm-planner/">SAANO Festive Peak Storm Planner<small>Runs a peak night through your SMSC minute by minute: how large the backlog gets, how long a greeting waits, what throughput you need and what spreading the campaigns would save.</small></a></li><li><a href="/tools/delivery-timer-collision/">SAANO Delivery Timer Collision<small>Lays the waiting timers of every SMS hop on one time line and shows where the SMSC stops listening while the message can still reach the phone.</small></a></li><li><a href="/tools/cause-code-translator/">SAANO Cause Code Translator<small>Turns the failure codes of four SMS layers into plain words, says whether a retry can help and who has to act, and ranks the causes by messages lost.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="arc page burst" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

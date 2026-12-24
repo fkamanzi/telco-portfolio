@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO USSI Sunset Readiness · USSD and mobile money checks</title>
+<meta name="description" content="Find which USSD services stop when 2G and 3G are switched off, from sessions per phone model and support for USSD over IMS (USSI, 3GPP TS 24.390).">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/ussi-sunset-readiness/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/ussi-sunset-readiness/"><meta property="og:title" content="SAANO USSI Sunset Readiness"><meta property="og:description" content="Find which USSD services stop when 2G and 3G are switched off, from sessions per phone model and support for USSD over IMS (USSI, 3GPP TS 24.390)."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#2F6B2A;--ad:#86D97C}@media(max-width:640px){.vizbox svg.viz{min-width:820px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO USSI Sunset Readiness","url":"https://saano-io.pages.dev/tools/ussi-sunset-readiness/","description":"Find which USSD services stop when 2G and 3G are switched off, from sessions per phone model and support for USSD over IMS (USSI, 3GPP TS 24.390).","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="ussi-sunset-readiness" data-code="USS-03" data-name="USSI Sunset Readiness" data-accent="#2F6B2A" data-layout="console" data-tiles="dot" data-type="plain">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-uss">USSD and mobile money</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">USS-03 · USSD and mobile money</p>
+<h1><span>SAANO</span> USSI Sunset Readiness</h1><p class="val">Counts the USSD sessions that stop when 3G and 2G are switched off, service by service, and says whether the phone, the network or the kind of session is in the way.</p><p class="who">For network strategy, mobile money and regulatory teams who plan a 2G or 3G switch-off.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">USSD rides on 2G and 3G. On 4G and 5G alone it lives on only as USSD over IMS, which both the phone and the network must support. Load a month of sessions and your device list.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read sessions, phones and services</b><span></span></li><li><b>Take away 3G, then 2G</b><span></span></li><li><b>Take away both</b><span></span></li><li><b>Rank what is in the way</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Sessions on a model that is not in the device list are shown apart and stay out of every percentage. A service without a started_by entry is taken as started by the phone, and the result says so.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>USSD sessions:</b> CSV or Excel: service, device_model, carried_on (2G, 3G, IMS), sessions</li><li><b>Device models:</b> device_model, users, has_2g, has_3g, has_4g, ims_ussd, ims_ussd_from_network (yes or no)</li><li><b>Services (optional):</b> service, started_by (phone or network), value_per_session</li><li><b>Your settings:</b> ussd over ims in your network</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>USSD sunset report (PDF, DOCX):</b> The picture, the reasons per service and what would help most.</li><li><b>Model action list (XLSX, CSV):</b> Models with users, sessions that stop and the reason, for the handset programme.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Before a switch-off date is promised to the regulator</li><li>Choosing which entry phones to subsidise</li><li>Telling a bank or a wallet partner when its menu needs an app or a USSD over IMS path</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It asks whether a session can work, not whether 4G coverage reaches the user. Check coverage separately.</li><li>A model marked yes for USSD over IMS must have been tested on your network: support differs by software version and operator settings.</li><li>Roamers follow the visited network and are not judged here.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/ftp/specs/PDF/2026-09/Rel-20/24_series/24390-k10.pdf" target="_blank" rel="noopener">3GPP TS 24.390</a>: USSD over IMS: optional for sessions from the phone and from the network, with a tag by which a phone announces the second kind</li><li><a href="https://www.3gpp.org/dynareport/22090.htm" target="_blank" rel="noopener">3GPP TS 22.090</a>: the USSD service itself</li></ul></div>
+<div><h2>About the sample</h2><p>Invented phones, services and one invented month of about 60 million sessions. One model is missing from the device list on purpose.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20USSI%20Sunset%20Readiness%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/mobile-money-pin-path/">SAANO Mobile Money PIN Path<small>Follows a mobile money PIN from the phone to the wallet, shows every link and log where it can be read in clear, and searches a gateway log sample for PIN-like values.</small></a></li><li><a href="/tools/ussd-code-route-auditor/">SAANO USSD Code Route Auditor<small>Sends every USSD code of your register through the gateway's route table and finds codes that end at the wrong application, at a dead link, in the visited network's range or at nobody's desk.</small></a></li><li><a href="/tools/mobile-money-pin-path/">SAANO Mobile Money PIN Path<small>Follows a mobile money PIN from the phone to the wallet, shows every link and log where it can be read in clear, and searches a gateway log sample for PIN-like values.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="twin grid flow" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

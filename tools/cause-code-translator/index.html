@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Cause Code Translator · SMS tools</title>
+<meta name="description" content="Translate SMS failure codes: TP-FCS, RP cause, MAP errors and SMPP command_status. See what each means, whether to retry and who must act.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/cause-code-translator/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/cause-code-translator/"><meta property="og:title" content="SAANO Cause Code Translator"><meta property="og:description" content="Translate SMS failure codes: TP-FCS, RP cause, MAP errors and SMPP command_status. See what each means, whether to retry and who must act."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#7A5A00;--ad:#F0C64A}@media(max-width:640px){.vizbox svg.viz{min-width:820px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Cause Code Translator","url":"https://saano-io.pages.dev/tools/cause-code-translator/","description":"Translate SMS failure codes: TP-FCS, RP cause, MAP errors and SMPP command_status. See what each means, whether to retry and who must act.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="cause-code-translator" data-code="SMS-02" data-name="Cause Code Translator" data-accent="#7A5A00" data-layout="console" data-tiles="cap" data-type="cond">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-sms">Messaging</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">SMS-02 · Messaging</p>
+<h1><span>SAANO</span> Cause Code Translator</h1><p class="val">Turns the failure codes of four SMS layers into plain words, says whether a retry can help and who has to act, and ranks the causes by messages lost.</p><p class="who">For messaging operations, bulk SMS support and customer care leads.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">One failed message can show up as a TP failure cause, an RP cause, a MAP error or an SMPP status. Load a log that mixes them, or type a few codes.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read layers and codes</b><span></span></li><li><b>Look each code up</b><span></span></li><li><b>Split permanent from temporary</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A code outside the standard table stays marked as unknown. It is counted and never given a made-up meaning.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Delivery log (optional):</b> CSV or Excel: layer (TP-FCS, RP, MAP, SMPP), code, messages; attempts_each and a group column are used when present</li><li><b>Your settings:</b> or type the codes, plain smpp numbers are</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Cause report (PDF, DOCX):</b> The flow picture and the ranked causes in plain words, for the operations meeting.</li><li><b>Translated causes (XLSX, CSV):</b> Every cause with meaning, retry advice, owner, count and the standard it comes from.</li><li><b>Retry rules (CSV):</b> The standard tables as a retry list: layer, code, permanent or temporary, retry yes or no.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>A ticket quotes a bare number and nobody remembers which layer it belongs to</li><li>Setting the retry profile of an SMSC cause by cause</li><li>Telling a bulk sender which failures come from its own list</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>For subscriber errors the split into permanent and temporary follows TS 23.040. Where the standard gives none, it is the usual engineering reading.</li><li>TP failure causes E0 to FE belong to the application, and SMPP 0x400 to 0x4FF to the SMSC maker: those need their own list.</li><li>One message logged on two layers counts twice. Load one layer at a time when you need an exact loss.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/23040.htm" target="_blank" rel="noopener">3GPP TS 23.040</a>: TP failure cause values, and which errors are permanent or temporary</li><li><a href="https://www.3gpp.org/dynareport/24011.htm" target="_blank" rel="noopener">3GPP TS 24.011</a>: RP cause values</li><li><a href="https://www.3gpp.org/dynareport/29002.htm" target="_blank" rel="noopener">3GPP TS 29.002</a>: MAP user error values</li><li><a href="https://smpp.org/smpp-error-codes.html" target="_blank" rel="noopener">SMPP specification</a>: command_status values</li></ul></div>
+<div><h2>About the sample</h2><p>Eighteen made-up hours of failed deliveries for three sender groups, with two codes on purpose that no standard table holds.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Cause%20Code%20Translator%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/sms-firewall-gate-check/">SAANO SMS Firewall Gate Check<small>Reads the test log of a signalling firewall and shows, category by category, what was stopped, what leaked and which good messages were blocked by mistake.</small></a></li><li><a href="/tools/charging-outage-leak-meter/">SAANO Charging Outage Leak Meter<small>Works out how many SMS went out unbilled, or were refused, while online charging was down, from the outage times and your traffic curve.</small></a></li><li><a href="/tools/grey-route-detector/">SAANO Grey Route Detector<small>Finds senders who push business SMS over the person to person route, by five habits people do not have, and prices the termination revenue that was missed.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="twin bolt burst" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO USSD Code Route Auditor · USSD and mobile money checks</title>
+<meta name="description" content="Audit USSD codes against the gateway route table: wrong or dead routes, codes used twice, home and visited ranges of TS 22.090 and codes without owner.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/ussd-code-route-auditor/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/ussd-code-route-auditor/"><meta property="og:title" content="SAANO USSD Code Route Auditor"><meta property="og:description" content="Audit USSD codes against the gateway route table: wrong or dead routes, codes used twice, home and visited ranges of TS 22.090 and codes without owner."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#3E6070;--ad:#A5CFE2}@media(max-width:640px){.vizbox svg.viz{min-width:820px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO USSD Code Route Auditor","url":"https://saano-io.pages.dev/tools/ussd-code-route-auditor/","description":"Audit USSD codes against the gateway route table: wrong or dead routes, codes used twice, home and visited ranges of TS 22.090 and codes without owner.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="ussd-code-route-auditor" data-code="USS-02" data-name="USSD Code Route Auditor" data-accent="#3E6070" data-layout="rail" data-tiles="cap" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-uss">USSD and mobile money</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">USS-02 · USSD and mobile money</p>
+<h1><span>SAANO</span> USSD Code Route Auditor</h1><p class="val">Sends every USSD code of your register through the gateway's route table and finds codes that end at the wrong application, at a dead link, in the visited network's range or at nobody's desk.</p><p class="who">For USSD gateway, value added services and numbering teams.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Registers and route tables drift apart: a partner leaves, a shorter route swallows a longer code. Load both lists and choose how your gateway matches.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read codes and routes</b><span></span></li><li><b>Send each code through the table</b><span></span></li><li><b>Find wrong ends and idle routes</b><span></span></li><li><b>Check the number ranges</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A code or pattern that does not start with * or # is listed as unreadable and left out.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Code register:</b> CSV or Excel: code (*144*8#), service, owner, status (live or closed), application that should answer</li><li><b>Route table:</b> pattern (*144*8), destination, state (up or down), in gateway order</li><li><b>Your settings:</b> when several routes fit, a pattern fits</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Code route audit (PDF, DOCX):</b> The picture, every finding with its next step and the idle routes.</li><li><b>Checked code register (XLSX, CSV):</b> Your register with the route that really serves each code, its range and its findings.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Before a gateway is replaced, to move only routes that somebody still uses</li><li>When a partner asks for a sub-code under an existing code</li><li>After a customer reports that a menu does not open abroad</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It works on the two lists. It does not dial a code or open a link.</li><li>Range rules cover service codes of two or three digits. For longer ones the standard leaves the handling to the networks.</li><li>Whether a visited network really keeps a code from 15 to 19 depends on that network; the standard only gives it the right to.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://etsi.org/deliver/etsi_TS/122000_122099/122090/18.00.01_60/ts_122090v180001p.pdf" target="_blank" rel="noopener">3GPP TS 22.090</a>: clause 5.1: which code ranges go home and which the visited network keeps</li><li><a href="https://www.3gpp.org/dynareport/22030.htm" target="_blank" rel="noopener">3GPP TS 22.030</a>: Annex B: codes already used by call forwarding, barring and other services</li></ul></div>
+<div><h2>About the sample</h2><p>An invented register of 24 codes and an invented route table of 20 lines. Codes, partners and applications are examples only.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20USSD%20Code%20Route%20Auditor%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/ussi-sunset-readiness/">SAANO USSI Sunset Readiness<small>Counts the USSD sessions that stop when 3G and 2G are switched off, service by service, and says whether the phone, the network or the kind of session is in the way.</small></a></li><li><a href="/tools/mobile-money-pin-path/">SAANO Mobile Money PIN Path<small>Follows a mobile money PIN from the phone to the wallet, shows every link and log where it can be read in clear, and searches a gateway log sample for PIN-like values.</small></a></li><li><a href="/tools/ussi-sunset-readiness/">SAANO USSI Sunset Readiness<small>Counts the USSD sessions that stop when 3G and 2G are switched off, service by service, and says whether the phone, the network or the kind of session is in the way.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="saw bolt tick" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

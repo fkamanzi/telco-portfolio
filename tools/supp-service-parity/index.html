@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Supp Service Parity · SMS, USSD and ring-back checks</title>
+<meta name="description" content="Compare call forwarding, barring, waiting and caller identity settings in the HLR and in IMS before you move customers to VoLTE.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/supp-service-parity/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/supp-service-parity/"><meta property="og:title" content="SAANO Supp Service Parity"><meta property="og:description" content="Compare call forwarding, barring, waiting and caller identity settings in the HLR and in IMS before you move customers to VoLTE."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#8A3D7C;--ad:#F09BE0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Supp Service Parity","url":"https://saano-io.pages.dev/tools/supp-service-parity/","description":"Compare call forwarding, barring, waiting and caller identity settings in the HLR and in IMS before you move customers to VoLTE.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="supp-service-parity" data-code="VAS-05" data-name="Supp Service Parity" data-accent="#8A3D7C" data-layout="rail" data-tiles="cap" data-type="cond">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-vas">Value added services</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">VAS-05 · Value added services</p>
+<h1><span>SAANO</span> Supp Service Parity</h1><p class="val">Compares the supplementary services of each subscriber in the HLR with those in IMS, and shows which forwarding, barring or caller identity settings change when a customer moves to VoLTE.</p><p class="who">For HLR, HSS, IMS and customer migration teams.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">A bar on international calls that exists in the HLR and not in IMS stops working on the day the customer gets VoLTE. Load both exports to find such cases first.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read both lists</b><span></span></li><li><b>Pair the subscribers</b><span></span></li><li><b>Compare each service</b><span></span></li><li><b>Look for risks</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without a segment column all subscribers go into one group. A subscriber who is in one list only is counted apart and not called different.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>HLR services:</b> CSV or Excel: subscriber, segment, service (CFU, CW, CLIR, BOIC and so on), state, forward_to. Numbers are masked in all results</li><li><b>IMS services:</b> CSV or Excel: subscriber, service (CDIV, OIP, OIR, CONF or the same short names), state, forward_to</li><li><b>Your settings:</b> your country code</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Service differences (CSV, XLSX):</b> Every difference with masked number, both settings and the row in each of your files.</li><li><b>Service parity report (PDF, DOCX):</b> The parity matrix and the groups to correct before the next migration wave.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Before each wave of customers moved to VoLTE</li><li>A business customer finds that barred calls go through</li><li>To check a new mapping between HLR services and IMS services on real data</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It compares what is stored, not how a call behaves. Make a few test calls for the services that differ.</li><li>Forwarding on not logged in, which only IMS has, is read as forwarding when not reachable.</li><li>Only voice settings are compared. Barring while roaming, the called party's identity, and barring for text or data are left out.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/22173.htm" target="_blank" rel="noopener">3GPP TS 22.173</a>: supplementary services of IMS telephony</li><li><a href="https://www.3gpp.org/dynareport/24623.htm" target="_blank" rel="noopener">3GPP TS 24.623</a>: how a phone reads and changes them over XCAP</li><li><a href="https://www.3gpp.org/dynareport/23011.htm" target="_blank" rel="noopener">3GPP TS 23.011</a>: supplementary services on the circuit-switched side</li><li>3GPP TS 24.604, 24.605, 24.607, 24.610, 24.611 and 24.615: forwarding, conference, caller identity, hold, barring and call waiting in IMS</li></ul></div>
+<div><h2>About the sample</h2><p>Subscribers, segments and settings are invented, and the numbers come from a range that is not assigned.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Supp%20Service%20Parity%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/sms-delivery-funnel/">SAANO SMS Delivery Funnel<small>Follows each text message from submission to receipt, and shows for each service where messages are lost, why, and how long the delivered ones took.</small></a></li><li><a href="/tools/ussd-session-doctor/">SAANO USSD Session Doctor<small>Reads the step log of your USSD code and shows at which menu people leave, whether they gave up, ran out of time or were cut by the network, and how close their thinking time is to the session timer.</small></a></li><li><a href="/tools/crbt-path-check/">SAANO CRBT Path Check<small>Checks calls to lines with a ring-back tone: whether the tone was played, whether the caller could hear it, whether it was the right one, how much later it starts and how many circuits it holds.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="saw dash fall" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

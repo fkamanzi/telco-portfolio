@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Capacity and Business Case · Voice tools for VoLTE and VoNR</title>
+<meta name="description" content="Shows when each part of the voice network runs out of licensed capacity, by which date to order more, and what the order costs and protects. Free in your browser on sample data or your own files.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/capacity-and-business-case/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/capacity-and-business-case/"><meta property="og:title" content="SAANO Capacity and Business Case"><meta property="og:description" content="Shows when each part of the voice network runs out of licensed capacity, by which date to order more, and what the order costs and protects. Free in your browser on sample data or your own files."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#3E6070;--ad:#A5CFE2}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Capacity and Business Case","url":"https://saano-io.pages.dev/tools/capacity-and-business-case/","description":"Shows when each part of the voice network runs out of licensed capacity, by which date to order more, and what the order costs and protects. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="capacity-and-business-case" data-code="VOICE-10" data-name="Capacity and Business Case" data-accent="#3E6070" data-layout="console" data-tiles="rows" data-type="cond">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-voice">VoLTE and VoNR</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">VOICE-10 · VoLTE and VoNR</p>
+<h1><span>SAANO</span> Capacity and Business Case</h1><p class="val">Shows when each part of the voice network runs out of licensed capacity, by which date to order more, and what the order costs and protects.</p><p class="who">For core and radio planners, and for the manager who has to defend the budget.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load twelve months of busy-hour voice traffic, the call attempts per node, your licences and prices, and the growth your planning team expects. Each block is sized by its own method, so one full block does not lead to orders everywhere.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Gaps flagged</b><span></span></li><li><b>Seasons separated</b><span></span></li><li><b>Erlang and BHCA sizing</b><span></span></li><li><b>Priced per block</b><span></span></li><li><b>Payback computed</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> If a price, a lead time or a licence is missing, the block is listed with the input to fill in.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Busy-hour voice traffic:</b> CSV · Erlangs per cell and node · 12 months</li><li><b>Call attempts per node (optional):</b> CSV · BHCA · 12 months</li><li><b>Licences and unit prices:</b> Spreadsheet · per block · cells · business inputs</li><li><b>Growth scenarios (optional):</b> Low, base, high per block</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Capacity Plan (XLSX):</b> Each block and cell: need today, forecast, limit and order date.</li><li><b>Business Case Scenarios (XLSX):</b> Capex, opex and payback for low, base and high, with live formulas.</li><li><b>Board Deck (PPTX, PDF):</b> Five slides for the budget meeting.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>The yearly budget round, when finance asks why the order cannot wait.</li><li>Finding cells whose voice licence runs out months before the core does.</li><li>Deciding how many 2G carriers can be switched off, and from which month.</li><li>Checking a supplier's proposal against your own traffic before you sign.</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It plans on monthly busy-hour figures. A sports final or a new year's night needs its own calculation.</li><li>The revenue protected counts blocked calls in one busy hour a day, on 30 days a month. Callers who try again are not counted, so read it as an estimate.</li><li>Only blocks sized with Erlang B add protected revenue. The cost of the other orders is still in the payback.</li><li>Without growth scenarios it uses the trend of your twelve months. Low and high are then the range of that trend, not a view of your market.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.itu.int/rec/T-REC-E.520" target="_blank" rel="noopener">ITU-T E.520</a>: the Erlang loss formula for sizing without overflow</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Capacity%20and%20Business%20Case%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/voice-doc-copilot/">SAANO Voice Doc Copilot<small>Finds the passage that answers a voice question in the documents you load, and shows its document, section and release. If no document covers your release, it says so.</small></a></li><li><a href="/tools/launch-gate/">SAANO Launch Gate<small>Decides go or no-go for a voice launch by checking each agreed line against its own evidence: test calls, configuration, PM, charging records and test reports.</small></a></li><li><a href="/tools/device-readiness-map/">SAANO Device Readiness Map<small>Counts, for each handset model, how many users really use LTE, VoLTE, 5G SA and VoNR, names the models that need a fix, and forecasts the share of voice users on VoNR.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="twin bolt burst" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

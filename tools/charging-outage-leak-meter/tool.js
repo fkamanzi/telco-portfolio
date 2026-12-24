@@ -1,0 +1,84 @@
+/* SMS-04 Charging Outage Leak Meter */
+(function () {
+  const MIN = 60000, polOf = (s) => (/free|pass|allow|open/i.test(s) ? "free" : /block|reject|stop|bar|clos/i.test(s) ? "block" : null);
+  function sample() {
+    const r = TK.rng(5404), T0 = Date.UTC(2026, 10, 2), z = (t) => TK.fmtTime(t, { noZone: true }) + "Z", rows = ["time,sms"];
+    for (let i = 0; i < 14 * 96; i++) { const h = (i % 96) / 4, wk = Math.floor(i / 96) % 7 > 4 ? 0.82 : 1; rows.push(`${z(T0 + i * 15 * MIN)},${Math.round(15 * wk * (90 + 640 * Math.exp(-(((h - 19) / 4.2) ** 2)) + 420 * Math.exp(-(((h - 9.5) / 3.6) ** 2))) * (0.92 + 0.16 * r()))}`); }
+    const D = (d, h, m) => T0 + ((d * 24 + h) * 60 + m) * MIN;
+    const o = [["OCS-1 link to SMSC", D(1, 18, 12), D(1, 19, 41), "free pass", 50], ["OCS-2 restart", D(3, 2, 5), D(3, 2, 47), "free pass", 50], ["Charging database", D(5, 9, 30), D(5, 11, 2), "block", 100], ["OCS-1 link to SMSC", D(8, 20, 3), D(8, 21, 26), "free pass", 50], ["OCS-2 overload", D(8, 20, 48), D(8, 21, 10), "free pass", 50], ["Prepaid zone upgrade", D(10, 1, 0), D(10, 4, 30), "free pass", 100], ["Diameter router fault", D(12, 17, 20), D(12, 17, 58), "block", 100]];
+    return { outages: [{ name: "charging_outages.csv", data: ["system,start,end,policy,share_pct"].concat(o.map((x) => [x[0], z(x[1]), z(x[2]), x[3], x[4]].join(","))).join("\n") }], traffic: [{ name: "sms_per_quarter_hour.csv", data: rows.join("\n") }] };
+  }
+  async function run(ctx) {
+    const o = ctx.opts, F = ctx.files; if (!F.outages.length || !F.traffic.length) ctx.fail(`${!F.outages.length ? "The outage list" : "The SMS traffic file"} is missing.`, [{ what: "Outage list", how: "system, start, end, policy (free pass or block), share_pct." }, { what: "SMS traffic", how: "time and messages in that interval, for the same days." }]);
+    if (!(o.later >= 0 && o.later <= 100)) ctx.fail("Say how many blocked messages are sent later.", [{ what: "Share sent later", how: "0 to 100 percent." }]);
+    ctx.step(0, "run"); const outs = [], tr = []; let odd = 0, noPol = 0;
+    for (const f of F.outages) {
+      const t = await f.table(), ix = { n: t.idx([/system|node|element|name|cause/i]), a: t.idx([/start|begin|from|down/i]), b: t.idx([/end|stop|until|up$|clear/i]), p: t.idx([/policy|mode|action|fail/i]), s: t.idx([/share|pct|percent|part/i]) };
+      if (ix.a < 0 || ix.b < 0) ctx.fail(`${f.name} has no start or end column.`, [{ what: "Columns", how: "start and end as date and time." }]);
+      t.rows.forEach((x, i) => { const a = TK.parseTime(x[ix.a]), b = TK.parseTime(x[ix.b]); let p = ix.p < 0 ? null : polOf(x[ix.p]); const s = ix.s < 0 || String(x[ix.s]).trim() === "" ? 100 : TK.num(x[ix.s]); if (!(b > a) || !(s >= 0 && s <= 100)) { odd++; return; } if (!p) { p = o.policy; noPol++; } outs.push({ n: ix.n < 0 ? `Outage ${i + 1}` : String(x[ix.n]).trim(), a, b, p, s: s / 100, free: 0, blocked: 0, min: 0, miss: 0 }); });
+    }
+    for (const f of F.traffic) { const t = await f.table(), it = t.idx([/time|date|hour|start/i]), iv = t.idx([/^sms|messages?|count|volume|submit/i]); if (it < 0 || iv < 0) ctx.fail(`${f.name} needs a time and an SMS count column.`, [{ what: "Columns", how: "time and sms (messages in that interval)." }]); t.rows.forEach((x) => { const a = TK.parseTime(x[it]), v = TK.num(x[iv]); if (Number.isFinite(a) && Number.isFinite(v)) tr.push([a, v]); }); }
+    if (!outs.length) ctx.fail("No outage has a usable start and end.", [{ what: "Outage list", how: "The end must come after the start; share_pct runs from 0 to 100." }]); if (tr.length < 2) ctx.fail("The traffic file has fewer than two usable rows.", [{ what: "SMS traffic", how: "One row per interval over the outage days." }]);
+    outs.sort((x, y) => x.a - y.a); tr.sort((x, y) => x[0] - y[0]);
+    const step = TK.median(tr.slice(1).map((x, i) => x[0] - tr[i][0]).filter((x) => x > 0)), rate = new Map(tr.map(([a, v]) => [Math.floor(a / step), v / (step / MIN)]));
+    ctx.step(0, odd ? "warn" : "ok", `${outs.length} outages and ${TK.fmt(tr.length)} intervals of ${TK.fmt(step / MIN)} minutes read${odd ? `, ${odd} outage rows left out` : ""}`);
+    /* cut the time at every start, end and interval edge; inside a piece nothing changes */
+    const cuts = new Set(); outs.forEach((x) => { cuts.add(x.a); cuts.add(x.b); for (let k = (Math.floor(x.a / step) + 1) * step; k < x.b; k += step) cuts.add(k); });
+    const C = Array.from(cuts).sort((p, q) => p - q); let mins = 0, miss = 0;
+    for (let i = 0; i + 1 < C.length; i++) { const a = C[i], b = C[i + 1], on = outs.filter((x) => x.a <= a && x.b >= b); if (!on.length) continue; const m = (b - a) / MIN, q = rate.get(Math.floor(a / step)); mins += m; if (q === undefined) { miss += m; on.forEach((x) => { x.min += m; x.miss += m; }); continue; } const sh = TK.sum(on.map((x) => x.s)), k = sh > 1 ? 1 / sh : 1; on.forEach((x) => { x.min += m; x[x.p === "free" ? "free" : "blocked"] += q * m * x.s * k; }); }
+    if (miss >= mins) ctx.fail("The traffic file does not cover any outage.", [{ what: "SMS traffic", how: "Export the same days as the outage list, and check the time zone." }]);
+    ctx.step(1, miss ? "warn" : "ok", `${TK.fmt(mins)} minutes without charging${miss ? `, ${TK.fmt(miss)} of them without traffic data and not counted` : ""}`);
+    const price = o.price, later = o.later / 100; outs.forEach((x) => { x.lost = x.free + x.blocked * (1 - later); x.value = Number.isFinite(price) ? x.lost * price : NaN; });
+    const S = (k) => TK.sum(outs.map((x) => x[k])); ctx.step(2, "ok", `${TK.fmt(S("free"))} messages unbilled, ${TK.fmt(S("blocked"))} refused`);
+    const sys = TK.sortBy(Array.from(TK.groupBy(outs, (x) => x.n)).map(([n, xs]) => ({ n, k: xs.length, min: TK.sum(xs.map((x) => x.min)), free: TK.sum(xs.map((x) => x.free)), blocked: TK.sum(xs.map((x) => x.blocked)), lost: TK.sum(xs.map((x) => x.lost)) })), (x) => x.lost, true);
+    const flip = (p) => TK.sum(outs.map((x) => (x.free + x.blocked) * (p === "free" ? 1 : 1 - later)));
+    return { outs, tr, step, mins, miss, free: S("free"), blocked: S("blocked"), lost: S("lost"), value: S("value"), price, later, sys, worst: TK.sortBy(outs, (x) => x.lost, true)[0], ifFree: flip("free"), ifBlock: flip("block"), noPol };
+  }
+  /* own picture: one strip per day, the traffic as a hill, the outage as a coloured slice */
+  function strips(res) {
+    const DAY = 86400000, days = TK.uniq(res.outs.flatMap((x) => { const o = []; for (let d = Math.floor(x.a / DAY); d <= Math.floor((x.b - 1) / DAY); d++) o.push(d); return o; })).sort((a, b) => a - b).slice(0, 14), w = 940, L = 104, R = 130, H = 62, max = Math.max(...res.tr.map((x) => x[1])), X = (t) => L + ((w - L - R) * t) / DAY, C = { free: "var(--red)", block: "var(--amber)" }; let y = 26, s = `<text x="0" y="14" class="vs">Day (UTC)</text><text x="${w}" y="14" text-anchor="end" class="vs">Not paid</text>`;
+    for (let h = 0; h <= 24; h += 4) s += `<text x="${X(h * 3600000)}" y="14" text-anchor="middle" class="vs">${String(h).padStart(2, "0")}:00</text><line x1="${X(h * 3600000)}" x2="${X(h * 3600000)}" y1="20" y2="${26 + days.length * (H + 10)}" stroke="var(--line)"/>`;
+    days.forEach((d) => {
+      const xs = res.tr.filter((x) => Math.floor(x[0] / DAY) === d), base = y + H, Y = (v) => base - (H - 6) * (v / max), wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(d * DAY).getUTCDay()], bar = (x, c, o, part = 1, up = 0) => `<rect x="${X(x[0] - d * DAY).toFixed(1)}" y="${(base - (base - Y(x[1])) * (up + part)).toFixed(1)}" width="${(X(res.step) - X(0) + 0.3).toFixed(1)}" height="${((base - Y(x[1])) * part).toFixed(1)}" fill="${c}" opacity="${o}"/>`;
+      s += `<text x="0" y="${y + 26}" class="vl">${wd} ${new Date(d * DAY).getUTCDate()} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][new Date(d * DAY).getUTCMonth()]}</text>` + xs.map((x) => bar(x, "var(--teal)", 0.28)).join("") + `<line x1="${L}" x2="${w - R}" y1="${base}" y2="${base}" stroke="var(--muted)"/>`; let sum = 0;
+      res.outs.forEach((q, i) => { const a = Math.max(q.a, d * DAY), b = Math.min(q.b, (d + 1) * DAY); if (b <= a) return; const xa = X(a - d * DAY), xb = X(b - d * DAY); const up = Math.min(1, TK.sum(res.outs.slice(0, i).filter((z) => z.a < q.b && z.b > q.a).map((z) => z.s))), part = Math.min(q.s, 1 - up); sum += ((q.free + q.blocked) * (b - a)) / (q.b - q.a); s += `<clipPath id="c${d}_${i}"><rect x="${xa}" y="${y}" width="${Math.max(2, xb - xa)}" height="${H}"/></clipPath><g clip-path="url(#c${d}_${i})">${xs.map((x) => (x[0] + res.step > a && x[0] < b ? bar(x, C[q.p], 0.95, part, up) : "")).join("")}</g><rect x="${xa}" y="${y}" width="${Math.max(2, xb - xa)}" height="${H}" fill="${C[q.p]}" opacity=".13"><title>${TK.esc(`${q.n}: ${TK.fmt(q.min)} minutes, ${TK.fmt(q.free + q.blocked)} messages`)}</title></rect>`; });
+      s += `<text x="${w}" y="${y + 36}" text-anchor="end" class="vv">${TK.fmt(sum)}</text>`; y += H + 10;
+    });
+    [["var(--teal)", 0.28, "billed as usual"], ["var(--red)", 1, "sent without charge"], ["var(--amber)", 1, "refused by the block policy"]].forEach(([c, o, t], i) => { s += `<rect x="${L + i * 190}" y="${y + 4}" width="13" height="12" fill="${c}" opacity="${o}"/><text x="${L + 20 + i * 190}" y="${y + 14}" class="vs">${t}</text>`; });
+    return TK.viz.svg(w, y + 24, s);
+  }
+  const cash = (v) => (Number.isFinite(v) ? "RWF " + TK.fmt(v) : "not set"), PN = { free: ["free pass", "red"], block: ["block", "amber"] };
+  TK.tool({
+    code: "SMS-04", name: "Charging Outage Leak Meter", cat: "SMS", css: "@media(max-width:640px){.vizbox svg.viz{min-width:780px}}",
+    value: "Works out how many SMS went out unbilled, or were refused, while online charging was down, from the outage times and your traffic curve.",
+    who: "For revenue assurance, charging operations and the owner of the fail-over policy.",
+    intro: "An outage at 02:00 and one at 20:00 cost very different sums. Each outage is laid over the traffic of its own minutes, and overlapping outages are never counted twice.",
+    inputs: [
+      { id: "outages", name: "Charging outages", get: "alarm history or trouble tickets of the charging system", fmt: "CSV or Excel: system, start, end, policy (free pass or block), share_pct (part of the SMS traffic it charges)", accept: ".csv,.xlsx,.txt" },
+      { id: "traffic", name: "SMS traffic", get: "SMSC statistics", fmt: "time and sms, one row per interval of any fixed length, covering the outage days", accept: ".csv,.xlsx,.txt" },
+      { id: "price", name: "Price of one SMS", get: "tariff", fmt: "Average paid per message, without bundles that are already paid.", field: { value: 10, sample: true, unit: "RWF", min: 0, step: "any" } },
+      { id: "later", name: "Blocked SMS sent later", get: "your experience", fmt: "Part of the refused messages that customers send again after the outage.", field: { value: 40, sample: true, unit: "%", min: 0, max: 100, step: "any" } },
+      { id: "policy", name: "Policy if not in the file", get: "charging fail-over setting", fmt: "Used only for outage rows without a policy.", choice: [["free", "Free pass: send without charge"], ["block", "Block: refuse the message"]] },
+    ],
+    steps: ["Read outages and traffic", "Lay them over each other", "Count and price the messages"],
+    miss: "Outage minutes without traffic data are listed and left out of the sum. They are never filled with an average.",
+    limits: ["Inside one traffic interval the messages are taken as evenly spread.", "share_pct is taken as 100 when the column is absent. Where shares of open outages add up to more than 100, they are scaled down to 100.", "It does not look for charging records that were stored and rated afterwards. Subtract those if your system does that."],
+    sources: [["3GPP TS 32.274", "https://www.3gpp.org/dynareport/32274.htm", "charging of the short message service"], ["IETF RFC 8506", "https://www.rfc-editor.org/rfc/rfc8506", "what a client does when the credit control server does not answer: end, continue or retry and end"]],
+    seo: "Work out SMS revenue lost while online charging was down: minutes, messages sent free or refused, and the value per outage and per system.",
+    sample, run,
+    facts: (r) => ({ minutes: r.mins, not_covered: r.miss, unbilled: r.free, refused: r.blocked, value: r.value, worst: r.worst.n + " " + TK.fmtTime(r.worst.a, { noZone: true }), worst_lost: r.worst.lost, first_system: r.sys[0].n, if_all_free: r.ifFree }),
+    verdict: (r) => `Charging was away for <b>${TK.fmt(r.mins)} minutes</b>. In that time ${TK.fmt(r.free)} SMS went out unbilled and ${TK.fmt(r.blocked)} were refused, worth <b>${cash(r.value)}</b> at your price. The costliest outage was <b>${r.worst.n}</b> on ${TK.fmtTime(r.worst.a, { noZone: true })} UTC, with ${r.lost ? TK.pct(r.worst.lost / r.lost, 0) : "none"} of the loss.${r.miss ? ` ${TK.fmt(r.miss)} outage minutes have no traffic data and are not in the sum.` : ""}`,
+    render(res, el) {
+      el.append(TK.ui.tiles([{ k: "Minutes without charging", v: TK.fmt(res.mins), d: `${res.outs.length} outages, overlaps counted once`, state: "info" }, { k: "Sent without charge", v: TK.fmt(res.free), d: "free pass policy", state: res.free ? "bad" : "good" }, { k: "Refused", v: TK.fmt(res.blocked), d: `${TK.pct(res.later, 0)} of them sent later`, state: res.blocked ? "warn" : "good" }, { k: "Revenue lost", v: cash(res.value), d: Number.isFinite(res.price) ? `at RWF ${res.price} per SMS` : "add a price", state: res.value ? "bad" : "info" }]));
+      const g = strips(res); el.append(TK.ui.card("The outages on the traffic curve of their own day", g, { svg: g, png: "charging_outage_strips", src: "height is messages per interval; the slice shows the share that system charges" }));
+      el.append(TK.ui.card("Outage by outage, costliest first", TK.ui.table(["System", "Start (UTC)", "Minutes", "Policy", "Sent free", "Refused", "Lost revenue (RWF)", "Minutes without traffic data"], TK.sortBy(res.outs, (x) => x.lost, true).map((x) => [x.n, TK.fmtTime(x.a, { noZone: true }), Math.round(x.min), TK.ui.pill(...PN[x.p]), Math.round(x.free), Math.round(x.blocked), Number.isFinite(x.value) ? Math.round(x.value) : "", Math.round(x.miss)]))));
+      el.append(TK.ui.card("Which policy costs less on these outages", TK.ui.table(["If every outage had used", "Messages not paid for", "Lost revenue"], [["Free pass", Math.round(res.ifFree), cash(res.ifFree * res.price)], ["Block", Math.round(res.ifBlock), cash(res.ifBlock * res.price)], ["As it was", Math.round(res.lost), cash(res.value)]]), { note: "Block looks cheaper only because some customers send again. It also stops messages people were waiting for, which this sum does not price." }));
+    },
+    deliver: [
+      { name: "Charging_leak_report", fmt: ["pdf", "docx"], desc: "The day strips, each outage with its loss and the policy comparison.", make: (res, fmt, ctx) => TK.makeDoc({ title: "SMS revenue lost in charging outages", subtitle: `${TK.fmt(res.mins)} minutes, ${cash(res.value)}`, meta: TK.reportMeta(ctx), blocks: [{ h: "The outages on the traffic curve" }, { svg: strips(res), caption: "Height is messages per interval" }, { h: "Outage by outage" }, { table: { headers: ["System", "Start UTC", "Minutes", "Policy", "Sent free", "Refused", "Lost RWF"], rows: TK.sortBy(res.outs, (x) => x.lost, true).map((x) => [x.n, TK.fmtTime(x.a, { noZone: true }), Math.round(x.min), PN[x.p][0], Math.round(x.free), Math.round(x.blocked), Math.round(x.value)]) } }] }, fmt) },
+      { name: "Outage_loss_sheet", fmt: ["xlsx", "csv"], desc: "One row per outage and one per system, for the revenue assurance ledger.", make: (res, fmt) => { const h = ["system", "start_utc", "end_utc", "minutes", "policy", "sent_free", "refused", "messages_lost", "value"], r = res.outs.map((x) => [x.n, TK.fmtTime(x.a, { noZone: true }), TK.fmtTime(x.b, { noZone: true }), x.min, PN[x.p][0], Math.round(x.free), Math.round(x.blocked), Math.round(x.lost), Math.round(x.value)]); return fmt === "csv" ? TK.csv.stringify(h, r) : TK.xlsx.write([{ name: "Outages", headers: h, rows: r }, { name: "Systems", headers: ["system", "outages", "minutes", "sent_free", "refused", "messages_lost"], rows: res.sys.map((x) => [x.n, x.k, x.min, Math.round(x.free), Math.round(x.blocked), Math.round(x.lost)]) }]); } },
+    ],
+    money: { terms: [{ id: "v", label: "Loss in this period", auto: (r) => r.value }, { id: "k", label: "Periods like this in a year", ph: "e.g. 26" }, { id: "s", label: "Share a second charging node would save", ph: "e.g. 0.8" }], ops: ["×", "×"], expr: "v*k*s", result: "Saved in a year", unit: "RWF" },
+    tech: ["A figure for the outage report the same morning", "Choosing between free pass and block with your own traffic", "The case for a second charging node or link"],
+  });
+})();

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO USSD Session Doctor · SMS, USSD and ring-back checks</title>
+<meta name="description" content="Find the USSD menu where users drop out, tell time-outs from network faults, and set the session timer from real thinking times.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/ussd-session-doctor/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/ussd-session-doctor/"><meta property="og:title" content="SAANO USSD Session Doctor"><meta property="og:description" content="Find the USSD menu where users drop out, tell time-outs from network faults, and set the session timer from real thinking times."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#4B5BB5;--ad:#A6B4FF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO USSD Session Doctor","url":"https://saano-io.pages.dev/tools/ussd-session-doctor/","description":"Find the USSD menu where users drop out, tell time-outs from network faults, and set the session timer from real thinking times.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="ussd-session-doctor" data-code="VAS-02" data-name="USSD Session Doctor" data-accent="#4B5BB5" data-layout="ledger" data-tiles="tint" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-vas">Value added services</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">VAS-02 · Value added services</p>
+<h1><span>SAANO</span> USSD Session Doctor</h1><p class="val">Reads the step log of your USSD code and shows at which menu people leave, whether they gave up, ran out of time or were cut by the network, and how close their thinking time is to the session timer.</p><p class="who">For USSD, mobile money and self-care product teams.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Each session is followed from menu to menu. The log only needs a session number, a time, an event and the name of the menu.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the steps</b><span></span></li><li><b>Build the menu tree</b><span></span></li><li><b>See how sessions end</b><span></span></li><li><b>Thinking time and timer</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A session that ends after a reply with no next menu counts as ended by the network. One that ends on a menu with no further event is shown as a log that stops.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Step log:</b> CSV or Excel: session, time, event (menu shown, user reply, time-out, user cancelled, network error, completed), menu. Leave phone numbers out</li><li><b>Your settings:</b> reply timer, close to the timer from</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>USSD menu figures (XLSX, CSV):</b> Every menu with its losses and times, and every path with its result.</li><li><b>USSD session report (PDF, DOCX):</b> The menu tree, the thinking times and the menus to change first.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>A new menu sells less than the old one and nobody knows where it loses people</li><li>To choose a session timer from real thinking times</li><li>Customers say the code &quot;hangs&quot; at the last step</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>A user who closes the menu and a phone that loses coverage can look the same in the log of the application.</li><li>Thinking time is only known for people who replied. Those who ran out of time would have needed longer than the timer.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/22090.htm" target="_blank" rel="noopener">3GPP TS 22.090</a>: USSD service, sessions begun by the user or by the network</li><li><a href="https://www.3gpp.org/dynareport/23090.htm" target="_blank" rel="noopener">3GPP TS 23.090</a>: how a session is held and released</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20USSD%20Session%20Doctor%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/crbt-path-check/">SAANO CRBT Path Check<small>Checks calls to lines with a ring-back tone: whether the tone was played, whether the caller could hear it, whether it was the right one, how much later it starts and how many circuits it holds.</small></a></li><li><a href="/tools/forwarding-loop-audit/">SAANO Forwarding Loop Audit<small>Turns your call forwarding register into a map of who sends calls to whom, and finds loops, long chains and calls sent to foreign or costly numbers.</small></a></li><li><a href="/tools/supp-service-parity/">SAANO Supp Service Parity<small>Compares the supplementary services of each subscriber in the HLR with those in IMS, and shows which forwarding, barring or caller identity settings change when a customer moves to VoLTE.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="zig key tick" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
