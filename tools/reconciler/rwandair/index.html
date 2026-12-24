@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collections Reconciler</title>
 <meta name="description" content="A self-serve trial that reconciles a mobile-money or bank statement against a ledger and lists every exception with its amount. Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS.">
@@ -19,17 +19,17 @@
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
 }
-@media (prefers-color-scheme: light){
+@media all{
   :root:not([data-theme="dark"]){
     --bg:#EDF2EE; --panel:#FFFFFF; --panel2:#F3F7F3; --ink:#102018; --dim:#5A6E62; --line:#D3E0D7;
     --grid:rgba(20,80,50,.06); --accent:#1D4ED8; --accent2:#1E40AF; --warn:#B5790C; --bad:#C23A2E; --good:#15935A;
-    color-scheme:light;
+    color-scheme:only light;
   }
 }
 :root[data-theme="light"]{
   --bg:#EDF2EE; --panel:#FFFFFF; --panel2:#F3F7F3; --ink:#102018; --dim:#5A6E62; --line:#D3E0D7;
   --grid:rgba(20,80,50,.06); --accent:#1D4ED8; --accent2:#1E40AF; --warn:#B5790C; --bad:#C23A2E; --good:#15935A;
-  color-scheme:light;
+  color-scheme:only light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -193,7 +193,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .gate .btn{color:var(--bg)}
 .summary-h .acts{display:flex; gap:8px}
 @media print{
-  :root,:root[data-theme]{--bg:#fff; --panel:#fff; --panel2:#f4f4f4; --ink:#111; --dim:#555; --line:#ccc; color-scheme:light}
+  :root,:root[data-theme]{--bg:#fff; --panel:#fff; --panel2:#f4f4f4; --ink:#111; --dim:#555; --line:#ccc; color-scheme:only light}
   body{background:#fff!important}
   .intake,.gate,.unlock,#theme,.copy,.pdf,.foot{display:none!important}
   .card,.tiles,.verdict,.summary{break-inside:avoid}
@@ -395,13 +395,13 @@ U.table=function(head, rows, numCols){ numCols=numCols||[]; var h='<div class="t
     if(c&&typeof c==="object"){ cls+=' '+(c.cls||''); txt=c.t; } h+='<td class="'+cls+'">'+U.esc(txt)+'</td>'; }); h+='</tr>'; });
   return h+'</tbody></table></div>'; };
 
-try{ var sv=localStorage.getItem(CFG.slug+"_theme"); if(sv) document.documentElement.setAttribute("data-theme",sv); }catch(e){}
+try{ var sv=localStorage.getItem("saano_theme"); if(sv) document.documentElement.setAttribute("data-theme",sv); }catch(e){}
 $("theme").addEventListener("click",function(){
   var cur=document.documentElement.getAttribute("data-theme");
-  var dk=window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var dk=false;
   var nx=cur?(cur==="dark"?"light":"dark"):(dk?"light":"dark");
   document.documentElement.setAttribute("data-theme",nx);
-  try{ localStorage.setItem(CFG.slug+"_theme",nx); }catch(e){}
+  try{ localStorage.setItem("saano_theme",nx); }catch(e){}
 });
 
 var G=(function(H){

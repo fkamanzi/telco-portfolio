@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Call Bypass and Satellites · Frutos</title>
 <meta name="description" content="International call bypass is a routing and settlement offence, not a technology. What it costs, how to prove it from records operators already keep, and the three openings satellite and NTN service create.">
@@ -20,12 +20,12 @@
   --grid:rgba(157,180,255,.07); --accent:#9DB4FF; --on-accent:#0A1024; --bad:#FF6B5E; --warn:#F2B134; --good:#39D98A;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; color-scheme:dark;
 }
-@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
+@media all{ :root:not([data-theme="dark"]){
   --bg:#EEF1F6; --panel:#FFFFFF; --panel2:#F4F6FA; --ink:#121826; --dim:#55607A; --line:#D5DBE6;
-  --grid:rgba(52,81,209,.06); --accent:#3451D1; --on-accent:#FFFFFF; --bad:#C23A2E; --warn:#B5790C; --good:#15935A; color-scheme:light } }
+  --grid:rgba(52,81,209,.06); --accent:#3451D1; --on-accent:#FFFFFF; --bad:#C23A2E; --warn:#B5790C; --good:#15935A; color-scheme:only light } }
 :root[data-theme="light"]{
   --bg:#EEF1F6; --panel:#FFFFFF; --panel2:#F4F6FA; --ink:#121826; --dim:#55607A; --line:#D5DBE6;
-  --grid:rgba(52,81,209,.06); --accent:#3451D1; --on-accent:#FFFFFF; --bad:#C23A2E; --warn:#B5790C; --good:#15935A; color-scheme:light }
+  --grid:rgba(52,81,209,.06); --accent:#3451D1; --on-accent:#FFFFFF; --bad:#C23A2E; --warn:#B5790C; --good:#15935A; color-scheme:only light }
 *{box-sizing:border-box} html,body{margin:0}
 body{background:var(--bg); color:var(--ink); font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:17px; line-height:1.6;
   -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
@@ -102,7 +102,7 @@ h2 .n{font-family:var(--mono); font-weight:500; font-size:13px; letter-spacing:.
 .src-list a{overflow-wrap:anywhere}
 .foot{font-family:var(--mono); font-size:12px; color:var(--dim); text-align:center}
 @media (max-width:640px){ .grid2,.grid3,.lanes{grid-template-columns:1fr} .rung{grid-template-columns:1fr; gap:4px} .head-top{flex-direction:column-reverse} .theme{align-self:flex-end} }
-@media print{ :root,:root[data-theme]{--bg:#fff;--panel:#fff;--panel2:#f4f4f4;--ink:#111;--dim:#555;--line:#ccc;color-scheme:light} body{background:#fff} .theme{display:none} }
+@media print{ :root,:root[data-theme]{--bg:#fff;--panel:#fff;--panel2:#f4f4f4;--ink:#111;--dim:#555;--line:#ccc;color-scheme:only light} body{background:#fff} .theme{display:none} }
 </style>
 </head>
 <body>
@@ -268,11 +268,11 @@ lost per year            = bypassed minutes a day × 365 × lost per minute</div
 <script>
 (function(){
   var r=document.documentElement;
-  try{ var s=localStorage.getItem("fk_bypass_theme"); if(s) r.setAttribute("data-theme",s); }catch(e){}
+  try{ var s=localStorage.getItem("saano_theme"); if(s) r.setAttribute("data-theme",s); }catch(e){}
   document.getElementById("theme").addEventListener("click",function(){
-    var cur=r.getAttribute("data-theme"), dk=window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var cur=r.getAttribute("data-theme"), dk=false;
     var nx=cur?(cur==="dark"?"light":"dark"):(dk?"light":"dark"); r.setAttribute("data-theme",nx);
-    try{ localStorage.setItem("fk_bypass_theme",nx); }catch(e){}
+    try{ localStorage.setItem("saano_theme",nx); }catch(e){}
   });
 })();
 </script>

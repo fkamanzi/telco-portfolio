@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trial tools · SAANO · Frutos Kamanzi</title>
 <meta name="description" content="31 self-serve trials for banks, fintechs, insurers, government, utilities, operators, contact centres, fleets and transport. Each reads one export of your own data in your browser; the file is not uploaded. Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS.">
@@ -21,16 +21,16 @@
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
 }
-@media (prefers-color-scheme: light){
+@media all{
   :root:not([data-theme="dark"]){
     --bg:#EDF2EE; --panel:#FFFFFF; --panel2:#F3F7F3; --ink:#102018; --dim:#5A6E62; --line:#D3E0D7;
-    --grid:rgba(20,80,50,.06); --accent:#15935A; --on:#FFFFFF; color-scheme:light;
+    --grid:rgba(20,80,50,.06); --accent:#15935A; --on:#FFFFFF; color-scheme:only light;
   }
   :root:not([data-theme="dark"]) .tcard{--c:var(--cl)}
 }
 :root[data-theme="light"]{
   --bg:#EDF2EE; --panel:#FFFFFF; --panel2:#F3F7F3; --ink:#102018; --dim:#5A6E62; --line:#D3E0D7;
-  --grid:rgba(20,80,50,.06); --accent:#15935A; --on:#FFFFFF; color-scheme:light;
+  --grid:rgba(20,80,50,.06); --accent:#15935A; --on:#FFFFFF; color-scheme:only light;
 }
 :root[data-theme="light"] .tcard{--c:var(--cl)}
 *{box-sizing:border-box}
@@ -569,11 +569,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 </main>
 <script>
 (function(){
-  try{ var sv=localStorage.getItem("catalogue_theme"); if(sv) document.documentElement.setAttribute("data-theme",sv); }catch(e){}
+  try{ var sv=localStorage.getItem("saano_theme"); if(sv) document.documentElement.setAttribute("data-theme",sv); }catch(e){}
   document.getElementById("theme").addEventListener("click",function(){
-    var cur=document.documentElement.getAttribute("data-theme"), dk=window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var cur=document.documentElement.getAttribute("data-theme"), dk=false;
     var nx=cur?(cur==="dark"?"light":"dark"):(dk?"light":"dark");
-    document.documentElement.setAttribute("data-theme",nx); try{ localStorage.setItem("catalogue_theme",nx); }catch(e){}
+    document.documentElement.setAttribute("data-theme",nx); try{ localStorage.setItem("saano_theme",nx); }catch(e){}
   });
   try{
     var q=new URLSearchParams(location.search), code=q.get("code"), ENDED=["01b5fdfa1190","03422ed58489","0344a821af7c","040de8380ad6","05d495cec75d","064671544d12","0aa62e43553c","113a1159c1f6","15ddd800d182","181342e2a295","2006a5b37283","201998340880","23b803976da5","24587fa7d992","25ed0f01bb47","2e0df6b099c8","314c995be328","33bc10975e8d","3ceffa168fc0","420c50d2ffec","459dcac5039e","495313a082e0","4a6543619ff8","4be3aeb15822","4ca223db13b6","4e9c2d56e581","50d08cec720f","519cb8c181d4","5531f9a472ba","5658ccba0ec5","5c4d4758178f","61462927c620","6306176676cd","6348112a6277","636af3092ec9","693de829ef36","6d2677c3ff9a","70c8b1cb8f34","7186a89ec6dc","71d666f23198","7268c5d655a0","7b15d5490a2c","7e992b0b66ac","7f5c619d40cb","803ecf233abd","822d12debef8","827ab12b9a9f","86e9eb9b1957","89aa81b26f0d","89ee0b8b940c","8c676a6e3819","8c7237f0e5a7","8c771aca85b3","8cebfe7e02cf","8ea5b6e5ec4d","92b279a1b1aa","9313a441d6f8","98ea3d2b3e20","9a89ee5412fd","9ba14f8337e9","a2413c9a1427","a421d0e882d0","a574b08092c2","a74851c8da97","a7c97792357e","aa0811efdf17","ab4e4c54ea34","b1f191e1ed87","b3c8daeb8726","b4883211bb62","b8eb55fcac7d","bb46a9468481","c0656343984b","c09905a07e55","c0aacc5f69d7","c47bb23686be","c5a7a2191019","c9a954b413f5","cbe472d3baa6","ceab7e6f53ea","d2652ef170f2","d8f89be536f5","d9a284adb485","daab407d25c0","db61b20866df","deaf3270d789","ebaad07e6336","f2ed4b5ece6f","f9f3dfa3e419","fa241987ee02","ff870389a937"];
