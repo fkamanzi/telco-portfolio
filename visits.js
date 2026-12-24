@@ -52,12 +52,15 @@
   function onLink(ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null; if (!a) return;
     var h = a.getAttribute("href") || "";
+    if (a.hasAttribute("data-ep") && ev.type === "click" && !(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey)) { step("video-play"); return; }
     if (/wa\.me\/|api\.whatsapp\.com/.test(h)) click("whatsapp");
     else if (/^mailto:/i.test(h)) click("email");
     else if (/^tel:/i.test(h)) click("call");
     else if (/#prices$/.test(h)) click("prices");
     else if (/github\.com\//.test(h)) click(/\bstar\b/i.test(a.textContent) ? "github-star" : "github");
+    else if (/linkedin\.com\/company\/saano/.test(h)) click("linkedin-follow");
     else if (/linkedin\.com\//.test(h)) click("linkedin");
+    else if (/youtube\.com\/(@SAANO|channel\/UC08ML4)/.test(h)) click(/sub_confirmation/.test(h) ? "youtube-subscribe" : "youtube-channel");
     else if (/youtube\.com\/|youtu\.be\//.test(h)) click("youtube");
     else if (a.hasAttribute("download") || /\.(pdf|zip|csv|xlsx)$/i.test(h)) click("download");
   }

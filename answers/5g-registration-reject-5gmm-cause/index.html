@@ -162,6 +162,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 44px;colo
 <h1>5G registration rejected: how to read the 5GMM cause and what to check first</h1>
 <p class="meta">By Frutos Kamanzi · SAANO AI Networks · Updated 23 November 2026</p>
 <div class="answer"><span class="lbl">Short answer</span><p>The 5GMM cause in the REGISTRATION REJECT message (3GPP TS 24.501) tells you who refused the UE and why. Map the cause to its owner first: the subscription in the UDM, PLMN or area restrictions, network slicing, or congestion in the AMF. Then compare what the UE asked for with what its subscription and the AMF allow.</p></div>
+<!--ep--><link rel="stylesheet" href="/ep/ep.css"><div class="epw" role="region" aria-label="Matching video and offer"><div class="ep e"><a class="ep-v" href="https://www.youtube.com/watch?v=tW48frMT29M" data-ep="tW48frMT29M" data-title="The Alarm Was on the Wrong Machine" rel="noopener"><img src="/ep/tW48frMT29M.webp" width="656" height="369" alt="" loading="lazy" decoding="async"><b>Play<span style="position:absolute;clip-path:inset(50%)"> The Alarm Was on the Wrong Machine</span></b></a><div class="ep-h"><span>SAANO series · Season 1, episode 1</span><strong>The Alarm Was on the Wrong Machine</strong></div><div class="ep-w"><p>5GMM cause 22 and its T3346 back-off, seen on screen while a 5G core fails.</p><a class="ep-s" href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to the channel</a></div><div class="ep-o"><strong>Get the cause in writing</strong><p>Incident root cause in 3 working days: RWF 1,500,000, or USD 1,000 outside Rwanda.</p><a class="ep-b" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Our%205G%20registrations%20are%20rejected.%20We%20would%20like%20to%20order%3A%20Incident%20root%20cause%20%28RWF%201%2C500%2C000%29." target="_blank" rel="noopener">Order on WhatsApp</a></div></div></div><!--/ep-->
+
+
 
 <h2>Common causes and the first place to look</h2>
 <div class="tablewrap"><table>
@@ -196,12 +199,18 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 44px;colo
 <h3>What does 5GMM cause #62 mean?</h3><p>No network slices available: none of the S-NSSAIs the UE requested, and none of its subscribed default S-NSSAIs, can be allowed (TS 24.501). Compare the requested NSSAI with the subscribed S-NSSAIs in the UDM and the slices allowed in that tracking area.</p><h3>Why does a UE stay rejected after the network is fixed?</h3><p>After some rejects the UE stores the tracking area in its lists of forbidden tracking areas (TS 24.501 clause 5.3.13) and may not try there again for a while. Retest with a UE that has not been rejected in that area.</p>
 <h2>Standards and sources</h2>
 <ul class="specs"><li>3GPP TS 24.501: 5GS NAS: 5GMM cause (clause 9.11.3.2), Annex A, forbidden tracking areas (clause 5.3.13)</li><li>3GPP TS 23.501: mobility restrictions (clause 5.3.4.1), network slicing (clause 5.15)</li><li>3GPP TS 23.502: registration procedures</li></ul>
+
+
+<!--fol--><div class="fol"><p>The next field answer and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div><!--/fol-->
 <div class="author"><img src="../../frutos.webp" alt="Frutos Kamanzi" width="58" height="58" loading="lazy">
 <p><b>Frutos Kamanzi</b>, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026.</p></div>
 <div class="cta"><p><b>Send the evidence above to SAANO.</b> You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days.</p>
 <a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20have%20a%205G%20registration%20rejects%20%285GMM%20causes%29%20problem%20and%20would%20like%20a%20written%20root%20cause.">Send it on WhatsApp</a><a class="btn ghost" href="mailto:saanoainetworks@gmail.com?subject=Root%20cause%20request%3A%205G%20registration%20rejects%20%285GMM%20causes%29">Email the files</a></div>
 </main>
 <footer><div class="wrap">© 2026 SAANO AI NETWORKS LTD · Kigali, Rwanda · Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS · <a href="https://wa.me/250788312423">WhatsApp +250 788 312 423</a> · <a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a> · <a href="/privacy/" style="color:inherit">Privacy</a></div></footer>
+
+
+<script src="/ep/ep.js" defer></script>
 <script src="/visits.js" defer></script>
 </body>
 </html>

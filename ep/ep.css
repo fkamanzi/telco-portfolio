@@ -1,0 +1,40 @@
+/* Matching episode, the page's offer, and the follow links. Nothing loads from YouTube before Play is pressed. */
+.epw{--p:#fff;--i:#0A1A33;--d:#4B6487;--l:#E6DEC8;--a:#0B75B1;--o:#FFF4D6;--on:#fff;container-type:inline-size;margin:18px 0 22px}
+[data-theme="dark"] .epw,[data-theme="dark"] .fol{--p:#0A1628;--i:#EAF2FF;--d:#A3B7D6;--l:#1B3358;--a:#3FD0FF;--o:#11233F;--on:#03111F}
+.epw.app{max-width:1280px;margin:16px auto;padding:0 18px;box-sizing:border-box}
+.ep,.ep *{box-sizing:border-box}
+.ep{display:grid;grid-template:"v h" auto "w w" auto "o o" auto/minmax(0,42%) minmax(0,1fr);background:var(--p);color:var(--i);border:1px solid var(--l);border-radius:14px;overflow:hidden;font-size:15px;line-height:1.45;text-align:left}
+.ep.b,.ep.d{grid-template:"h v" auto "w w" auto "o o" auto/minmax(0,1fr) minmax(0,42%)}
+.ep-v{grid-area:v;position:relative;display:grid;place-items:center;background:#080c14;min-width:0;text-decoration:none}
+.ep-v img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.ep-v iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}
+.ep-v b{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:6px;padding:5px 9px 5px 8px;white-space:nowrap;border-radius:99px;background:#fff;color:#0A1A33;font-weight:700;font-size:13px;line-height:1.2;box-shadow:0 2px 10px rgba(0,0,0,.45);transition:transform .18s}
+.ep-v b::before{content:"";border:6px solid transparent;border-left:10px solid #0B75B1;border-right:0}
+.ep-v:hover b{transform:scale(1.05)}.ep-v:focus-visible{outline:3px solid var(--a);outline-offset:-3px}
+.ep-h{grid-area:h;padding:12px 14px 4px}.ep-h span{display:block;font-size:13px;color:var(--d);margin-bottom:3px}.ep-h strong{display:block;font-size:16px;line-height:1.25;color:var(--i)}
+.ep-w{grid-area:w;padding:8px 14px 13px}.ep-w p{margin:0 0 6px;color:var(--d);font-size:15px}
+.ep a.ep-s{color:var(--a);font-weight:600;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:5px 0}
+.ep-o{grid-area:o;background:var(--o);padding:14px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+.ep-o strong{font-size:17px;line-height:1.25;color:var(--i)}.ep-o p{margin:0;color:var(--i);font-size:15px}
+.ep .ep-b{display:inline-block;margin-top:8px;padding:11px 16px;border-radius:10px;background:var(--a);color:var(--on);font-weight:700;text-decoration:none}.ep .ep-b:hover{filter:brightness(1.08)}
+.ep a:focus-visible,.fol a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+@container (min-width:600px){
+.ep.a{grid-template:"v h" auto "v w" 1fr "v o" auto/minmax(0,46%) minmax(0,1fr)}
+.ep.b{grid-template:"h v" auto "w v" 1fr "o v" auto/minmax(0,1fr) minmax(0,46%)}
+.ep.c{grid-template:"v h o" auto "v w o" 1fr/minmax(0,35%) minmax(0,1fr) minmax(0,31%)}
+.ep.d{grid-template:"o v h" auto "o v w" 1fr/minmax(0,31%) minmax(0,35%) minmax(0,1fr)}
+.ep.e{grid-template:"v h" auto "v w" 1fr "o o" auto/minmax(0,40%) minmax(0,1fr)}
+.ep.f{grid-template:"o o" auto "h v" auto "w v" 1fr/minmax(0,1fr) minmax(0,40%)}
+.ep.e .ep-o,.ep.f .ep-o{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px}.ep.e .ep-b,.ep.f .ep-b{grid-column:2;grid-row:1/3;align-self:center;margin:0}
+.ep-h strong{font-size:18px}.ep-h{padding:14px 16px 2px}.ep-w{padding:6px 16px 12px}.ep-o{padding:14px 16px}}
+.ep.on{grid-template:"v" auto "h" auto "w" auto "o" auto/minmax(0,1fr)}
+@container (min-width:600px){.ep.on{grid-template:"v v" auto "h o" auto "w o" 1fr/minmax(0,1fr) minmax(0,42%)}.ep.on .ep-o{display:flex}}
+.fol{--p:#fff;--i:#0A1A33;--d:#4B6487;--l:#D9CFB4;--a:#0B75B1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:22px 0;font-size:15px;line-height:1.4;text-align:left}
+.fol.app{max-width:1280px;margin:18px auto;padding:0 18px;box-sizing:border-box}
+.fol p{margin:0 6px 0 0;color:var(--i)}
+.fol a{display:inline-block;padding:9px 14px;border:1px solid var(--l);border-radius:10px;background:var(--p);color:var(--a);font-weight:600;text-decoration:none}.fol a:hover{border-color:var(--a)}
+@media (prefers-reduced-motion:reduce){.ep-v b{transition:none}}
+@media print{.epw,.fol{display:none}}
+.ep.solo{grid-template:"v h" auto "w w" auto/minmax(0,42%) minmax(0,1fr)}
+@container (min-width:600px){.ep.solo{grid-template:"v h" auto "v w" 1fr/minmax(0,38%) minmax(0,1fr)}}
+.ep.solo.on{grid-template:"v" auto "h" auto "w" auto/minmax(0,1fr)}

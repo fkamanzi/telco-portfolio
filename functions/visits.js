@@ -2,11 +2,11 @@
    no name, no IP address, no visitor number, no cookie. What it counts is listed on /privacy/. */
 const KEEP_TOTALS_DAYS = 365, KEEP_TRIAL_DAYS = 90;
 const STEPS = new Set(['half-read', 'end-read', 'prices-seen', 'sample', 'code-box', 'own-file',
-  'result-sample', 'result-own', 'error-sample', 'error-own', 'trial-ended', 'saved', 'list-kept',
+  'result-sample', 'result-own', 'error-sample', 'error-own', 'trial-ended', 'saved', 'list-kept', 'video-play',
   /* the answer picked under "What is going wrong?", and the sector opened under "For you" */
   ...['calls', 'sunset', 'power', 'pay', 'otp', 'claims', 'water', 'app', 'bus', 'other'].map(x => 'need-' + x),
   ...['op', 'ven', 'bank', 'ins', 'util', 'gov', 'move', 'inv', 'start'].map(x => 'for-' + x)]);
-const CLICKS = new Set(['whatsapp', 'email', 'call', 'prices', 'github', 'github-star', 'linkedin', 'youtube', 'download']);
+const CLICKS = new Set(['whatsapp', 'email', 'call', 'prices', 'github', 'github-star', 'linkedin', 'linkedin-follow', 'youtube', 'youtube-channel', 'youtube-subscribe', 'download']);
 const BOT = /bot|crawl|spider|slurp|preview|fetch|scan|monitor|headless|lighthouse|python|curl|wget|externalhit|whatsapp\/|gptbot|claude|perplexity/i;
 const SITES = [[/(^|\.)linkedin\.|^lnkd\.in$|linkedin/, 'LinkedIn'], [/(^|\.)youtube\.|^youtu\.be$/, 'YouTube'],
   [/(^|\.)google\.|googlequicksearch/, 'Google'], [/(^|\.)bing\.com$/, 'Bing'], [/duckduckgo\.com$/, 'DuckDuckGo'],
