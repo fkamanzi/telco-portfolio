@@ -103,7 +103,9 @@ def main():
     tools = {rel: text for rel, text in pages.items() if rel.startswith("tools/")}
     wrong = [f"{rel}: {hit.group(0).strip()}" for rel, text in tools.items()
              for _, body in SCRIPT.findall(text) for hit in SENDS.finditer(body.replace(KNOWN, ""))]
-    report("tool pages that could send data out", len(tools), wrong)
+    code = [p for p in files if p.suffix == ".js" and p.relative_to(root).parts[0] == "tools"]  # the shared kit and each tool.js
+    wrong += [f"{p.relative_to(root).as_posix()}: {hit.group(0).strip()}" for p in code for hit in SENDS.finditer(p.read_text(encoding="utf-8"))]
+    report("tool pages and their scripts that could send data out", len(tools) + len(code), wrong)
 
     wrong, texts = [], 0
     for p in files:

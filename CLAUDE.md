@@ -23,6 +23,7 @@ A push to `site` is a publication. Show the owner the change and get a yes first
 
 - `index.html`: home page, with prices at `#prices`
 - `tools/<name>/index.html`: one tool per page, everything inline; `tools/checks.json` holds the finding each sample must give
+- The 234 catalogue tools (all but the Cause Decoder) are different: each folder holds a generated `index.html`, its own code in `tool.js` and a `thumb.webp`, and all share `tools/kit/kit.js` and `kit.css` for files, charts, downloads and trial runs. Fix one tool in its `tool.js`; fix the page parts or the list between `<!--cat-->` and `<!--/cat-->` in `tools/index.html` with the generator, which the owner keeps with the separate calculations in the project files under `saano/tools-235/src` (`README.md` there)
 - `answers/<subject>/index.html`: field answers; `llms.txt` and `llms-full.txt` repeat them as plain text
 - `_redirects`: short addresses used in posts. Posts already point at them, so never remove one
 - `visits.js` and `functions/visits.js`: visit totals; `/privacy/` tells visitors exactly what is counted

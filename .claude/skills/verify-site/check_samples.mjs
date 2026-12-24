@@ -28,7 +28,11 @@ for (const tool of tools) {
     const sent = [], errors = [];
     const quiet = new VirtualConsole();
     quiet.on("jsdomError", (e) => { if (!/Not implemented|Could not load/.test(e.message)) errors.push(e.message); });
-    const dom = new JSDOM(readFileSync(join(resolve(root), "tools", path), "utf8"), {
+    // The catalogue tools share /tools/kit/kit.js and keep their own code in tool.js: put both into the page, as jsdom loads no files.
+    const folder = join(resolve(root), "tools", path, "..");
+    const html = readFileSync(join(resolve(root), "tools", path), "utf8").replace(/<script src="(\/tools\/kit\/[\w.-]+\.js|tool\.js)" defer><\/script>/g,
+      (tag, src) => "<script>" + readFileSync(src[0] === "/" ? join(resolve(root), src) : join(folder, src), "utf8").replace(/<\/script/gi, "<\\/script") + "</script>");
+    const dom = new JSDOM(html, {
       url: "https://saano-io.pages.dev/tools/" + path.replace(/index\.html$/, ""),
       runScripts: "dangerously", pretendToBeVisual: true, virtualConsole: quiet,
       beforeParse(w) {
@@ -38,6 +42,7 @@ for (const tool of tools) {
         w.IntersectionObserver = w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
         w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
         Object.defineProperty(w, "crypto", { value: webcrypto }); w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
+        for (const name of ["DecompressionStream", "CompressionStream", "Response", "Blob", "ReadableStream", "Uint8Array", "ArrayBuffer"]) w[name] = globalThis[name];
       },
     });
     const doc = dom.window.document;
@@ -45,7 +50,7 @@ for (const tool of tools) {
     try {
       await wait(50);
       doc.querySelector("#sample").click();
-      for (let i = 0; i < 100 && !got; i++) { await wait(50); got = flat(doc.querySelector(".verdict p:last-child")?.textContent || ""); }
+      for (let i = 0; i < 900 && !got; i++) { await wait(50); got = flat(doc.querySelector(".verdict p:last-child")?.textContent || ""); }
     } catch (e) { errors.push(e.message); }
     const right = got.startsWith(flat(tool.expect));
     if (!right || errors.length || sent.length) failed++;

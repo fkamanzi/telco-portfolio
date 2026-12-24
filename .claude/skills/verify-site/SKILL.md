@@ -17,14 +17,14 @@ python3 -I .claude/skills/verify-site/check_site.py SITE
 
 Covers internal links, short addresses, sitemap, titles and canonical addresses, structured data, script syntax, tool pages that could send data out, and files that look like they hold a key.
 
-## 2. Tool samples (under 10 seconds)
+## 2. Tool samples (about 4 minutes for all 265; run them in parts)
 
 ```sh
 npm install --prefix /tmp/saano-verify jsdom
 NODE_PATH=/tmp/saano-verify/node_modules node .claude/skills/verify-site/check_samples.mjs SITE
 ```
 
-Add tool names after `SITE` to run only those. A changed finding is a failure until you can say why the new figure is right; only then update `expect` in `tools/checks.json`.
+Add tool names after `SITE` to run only those. After a change to `tools/kit/`, run all of them: split the names of `tools/checks.json` over four or more runs side by side. A changed finding is a failure until you can say why the new figure is right; only then update `expect` in `tools/checks.json`.
 
 These tools have no finding on record, so run their sample in a browser: deal-sizer, fiscal-check, import-guard, isaano-cause-decoder, pusch-power, saano-fabric, site-check, vonr-loss.
 
