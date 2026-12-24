@@ -11,7 +11,7 @@
 
 **SAANO** (SAANO AI NETWORKS LTD, Kigali, Rwanda) builds **Isaano**, an evidence-locked root-cause engine, and these tools. Founder: [Frutos Kamanzi](https://www.linkedin.com/in/frutos-kamanzi), 18+ years in Rwanda's mobile networks (MTN, Tigo, Ericsson, Airtel, ZTE). Field answers: [VoLTE, EPS fallback, 5G registration, 3G switch-off](https://saano-io.pages.dev/answers/).
 
-Each tool reads one export on your own machine and returns the finding and the money at stake. Nothing is uploaded.
+Each tool reads one export on your own machine and returns the finding and the money at stake. Your file is not uploaded.
 
 **How to use:** open a tool → press **Sample** to see a full result on built-in data → load your own file with a 3-day trial code ([ask on WhatsApp](https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20me%20a%203-day%20trial%20code.)).
 

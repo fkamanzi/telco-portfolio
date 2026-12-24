@@ -106,7 +106,7 @@
   /* Trial codes: say what is recorded before a code is used. Nothing is recorded for a code until this note has been on screen. */
   function note() {
     var p = document.createElement("p"), b = document.createElement("button"), a = document.createElement("a");
-    p.className = "hint"; p.style.cssText = "margin:12px 0 0;max-width:68ch";
+    p.style.cssText = "margin:12px 0;max-width:72ch;font-size:13.5px;line-height:1.5;opacity:.85";
     p.appendChild(document.createTextNode("When you run your own file with a trial code, SAANO records the code, the tool, the hour and whether it gave a result, to fix faults and see which trials are in use. Your file, its name and its contents are never sent. "));
     a.href = "/privacy/#trial"; a.textContent = "Privacy"; a.style.color = "inherit"; p.appendChild(a);
     p.appendChild(document.createTextNode(" · "));
