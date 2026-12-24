@@ -409,6 +409,8 @@ $("theme").addEventListener("click",function(){
 
 var G=(function(H){
   var PUB={"kty": "EC", "crv": "P-256", "x": "dd_RAcn7vNcw2otkFdNpoI6U3_RyeEOu6SawgbThnho", "y": "zjKzBb8ADm1xZQ2tioXLYUyj-bstyz4fIcvI6VBocrA"}, KID="fk1-AqEPEA", LS="fk_codes", TITLE=CFG.plainTitle, mem=null, kp=null, pending=null, timer=null;
+  /* Codes withdrawn on 24 Dec 2026, as hashes of their ids */
+  var ENDED=["01b5fdfa1190","03422ed58489","0344a821af7c","040de8380ad6","05d495cec75d","064671544d12","0aa62e43553c","113a1159c1f6","15ddd800d182","181342e2a295","2006a5b37283","201998340880","23b803976da5","24587fa7d992","25ed0f01bb47","2e0df6b099c8","314c995be328","33bc10975e8d","3ceffa168fc0","420c50d2ffec","459dcac5039e","495313a082e0","4a6543619ff8","4be3aeb15822","4ca223db13b6","4e9c2d56e581","50d08cec720f","519cb8c181d4","5531f9a472ba","5658ccba0ec5","5c4d4758178f","61462927c620","6306176676cd","6348112a6277","636af3092ec9","693de829ef36","6d2677c3ff9a","70c8b1cb8f34","7186a89ec6dc","71d666f23198","7268c5d655a0","7b15d5490a2c","7e992b0b66ac","7f5c619d40cb","803ecf233abd","822d12debef8","827ab12b9a9f","86e9eb9b1957","89aa81b26f0d","89ee0b8b940c","8c676a6e3819","8c7237f0e5a7","8c771aca85b3","8cebfe7e02cf","8ea5b6e5ec4d","92b279a1b1aa","9313a441d6f8","98ea3d2b3e20","9a89ee5412fd","9ba14f8337e9","a2413c9a1427","a421d0e882d0","a574b08092c2","a74851c8da97","a7c97792357e","aa0811efdf17","ab4e4c54ea34","b1f191e1ed87","b3c8daeb8726","b4883211bb62","b8eb55fcac7d","bb46a9468481","c0656343984b","c09905a07e55","c0aacc5f69d7","c47bb23686be","c5a7a2191019","c9a954b413f5","cbe472d3baa6","ceab7e6f53ea","d2652ef170f2","d8f89be536f5","d9a284adb485","daab407d25c0","db61b20866df","deaf3270d789","ebaad07e6336","f2ed4b5ece6f","f9f3dfa3e419","fa241987ee02","ff870389a937"];
   var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
   var st={state:"locked", exp:0, org:"", code:""};
@@ -418,7 +420,8 @@ var G=(function(H){
     expired:"That code's trial has ended. Ask Frutos for a new one.",
     early:"That code isn't active yet. Check the date and time on this device.",
     nocrypto:"This browser cannot check trial codes; open the link in Chrome, Safari or Firefox.",
-    revoked:"That code has been withdrawn. Ask Frutos for a new one."};
+    revoked:"That code has been withdrawn. Ask Frutos for a new one.",
+    ended:"This trial has ended. Write to SAANO for a new code: saanoainetworks@gmail.com"};
   function now(){ return Date.now()/1000; }
   function b2u(s){ s=String(s).replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var bin=atob(s), a=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
@@ -437,6 +440,8 @@ var G=(function(H){
       return crypto.subtle.verify({name:"ECDSA",hash:{name:"SHA-256"}},k,b2u(parts[2]),new TextEncoder().encode(parts[0]+"."+parts[1]));
     }).then(function(good){
       if(!good||!p||p.v!==1||p.k!==KID) return {ok:false, why:"bad"};
+      return sha(String(p.n)).then(function(hx){
+      if(ENDED.indexOf(hx.slice(0,12))>=0) return {ok:false, why:"ended", p:p};
       var sc=p.s||[]; if(sc.indexOf("*")<0&&sc.indexOf(CFG.slug)<0) return {ok:false, why:"scope", p:p};
       var t=now(), exp, f=first||null;
       if(t<(p.i||0)-600) return {ok:false, why:"early", p:p};
@@ -445,6 +450,7 @@ var G=(function(H){
       else return {ok:false, why:"bad"};
       if(t>=exp) return {ok:false, why:"expired", p:p, exp:exp, first:f};
       return {ok:true, p:p, exp:exp, first:f};
+      });
     }, function(){ return {ok:false, why:"bad"}; });
   }
   function left(sec){ var d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60);
@@ -466,6 +472,11 @@ var G=(function(H){
     u.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(function(){ try{ $("ucode").focus({preventScroll:true}); }catch(e){ $("ucode").focus(); } },60);
   }
   function close(){ $("unlock").hidden=true; }
+  function endnote(){ var m=document.querySelector("main"), e=document.createElement("p"), a=document.createElement("a");
+    if(!m||$("trialend")) return; e.id="trialend"; e.setAttribute("role","status");
+    e.style.cssText="margin:0 0 16px;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);color:var(--ink);font-size:15px;line-height:1.5";
+    a.href="mailto:saanoainetworks@gmail.com?subject=New%20trial%20code"; a.textContent="saanoainetworks@gmail.com"; a.style.color="inherit";
+    e.appendChild(document.createTextNode("This trial has ended. Write to SAANO for a new code: ")); e.appendChild(a); m.insertBefore(e,m.firstChild); }
   function closing(scroll){ H.closing(scroll); }
   function sha(s){ return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){ var a=new Uint8Array(b), o="";
     for(var i=0;i<a.length;i++) o+=("0"+a[i].toString(16)).slice(-2); return o; }); }
@@ -486,6 +497,7 @@ var G=(function(H){
     return check(code, first).then(function(r){
       if(!r.ok){
         if(r.why==="expired"){ st={state:"expired", exp:r.exp, org:(r.p&&r.p.o)||"", code:""}; paint(); }
+        if(r.why==="ended") forget(code);
         if(!quiet) msgEl(MSG[r.why]||MSG.bad);
         return r;
       }
@@ -494,7 +506,7 @@ var G=(function(H){
       st={state:"ok", exp:r.exp, org:r.p.o||"", code:code};
       var cur=inst.value.trim();
       if(r.p.o&&(cur===""||cur===CFG.defaultFor)){ inst.value=r.p.o; $("gate-inst").textContent=H.name(); }
-      paint(); close(); $("gate").hidden=true; tick();
+      paint(); close(); $("gate").hidden=true; tick(); var te=$("trialend"); if(te) te.parentNode.removeChild(te);
       if(fresh) api("activate");
       if(pending!==null){ var a=pending; pending=null; H.run(a); }
       return r;
@@ -502,9 +514,10 @@ var G=(function(H){
   }
   function init(){
     paint();
-    if(!hasCrypto) return;
+    var en=/[?&]trial=ended(&|$)/.test(location.search);
+    if(!hasCrypto){ if(en) endnote(); return; }
     var qs=null, qc=null; try{ qs=new URLSearchParams(location.search); qc=qs.get("code"); }catch(e){}
-    if(qc!==null&&qs){ try{ qs["delete"]("code"); var rest=qs.toString(); history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash); }catch(e){} }
+    if((qc!==null||en)&&qs){ try{ qs["delete"]("code"); qs["delete"]("trial"); var rest=qs.toString(); history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash); }catch(e){} }
     var list=[], fromLink=pick(qc);
     if(qc!==null&&!fromLink){ open(MSG.bad); }
     [fromLink].concat(all().map(function(x){ return x&&x.c; }), [CFG.preset||null]).forEach(function(c){ if(c&&list.indexOf(c)<0) list.push(c); });
@@ -512,10 +525,11 @@ var G=(function(H){
     (function next(){
       if(i>=list.length){
         if(last&&last.why==="expired"&&st.state==="expired") closing(false);
-        if(fromLink&&last&&!last.ok) open(MSG[last.why]||MSG.bad);
+        if(en) endnote();
+        if(fromLink&&last&&!last.ok&&last.why!=="ended") open(MSG[last.why]||MSG.bad);
         return; }
       var c=list[i++];
-      activate(c, true).then(function(r){ last=r; if(!r.ok) next(); });
+      activate(c, true).then(function(r){ last=r; if(r.why==="ended") en=true; if(!r.ok) next(); });
     })();
   }
   $("uform").addEventListener("submit",function(e){ e.preventDefault(); var c=pick($("ucode").value);
