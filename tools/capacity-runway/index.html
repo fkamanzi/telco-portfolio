@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Capacity Runway · Telecom tools for executives</title>
+<meta name="description" content="Turn monthly peaks, lead times and prices into an investment calendar: when each resource runs out, the last day to order and the spending by quarter.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/capacity-runway/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/capacity-runway/"><meta property="og:title" content="SAANO Capacity Runway"><meta property="og:description" content="Turn monthly peaks, lead times and prices into an investment calendar: when each resource runs out, the last day to order and the spending by quarter."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#2F6B2A;--ad:#86D97C}@media(max-width:760px){.vizbox svg{min-width:860px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Capacity Runway","url":"https://saano-io.pages.dev/tools/capacity-runway/","description":"Turn monthly peaks, lead times and prices into an investment calendar: when each resource runs out, the last day to order and the spending by quarter.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="capacity-runway" data-code="EXE-03" data-name="Capacity Runway" data-accent="#2F6B2A" data-layout="band" data-tiles="rules" data-type="cond">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-exe">Executive desk</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">EXE-03 · Executive desk</p>
+<h1><span>SAANO</span> Capacity Runway</h1><p class="val">Works out when each shared resource runs out, the last day an order can still arrive in time, and what those orders cost in each quarter.</p><p class="who">For planning and finance teams building next year's investment calendar.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load monthly peaks and one line per resource with its capacity, lead time and price. Growth is measured from your own months, then run again slower and faster.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read both files</b><span></span></li><li><b>Measure growth</b><span></span></li><li><b>Find the last order date</b><span></span></li><li><b>Spread the spending</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A resource with fewer than four months of peaks, or without a capacity or lead time, is named and left out. Without an order size and price its dates are still given, but no spending.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Monthly peaks:</b> CSV or Excel: month (2026-11), resource, peak_used; at least four months each</li><li><b>Resources and orders:</b> resource, unit, capacity, fill_limit_pct, lead_time_weeks, order_size (capacity added by one order), cost_per_order</li><li><b>Your settings:</b> growth pattern, low growth, high growth, date of the check, months to look ahead, budget for one quarter, currency</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Investment calendar (PDF, DOCX):</b> Runway picture, spending by quarter and the order list, for the budget round.</li><li><b>Order calendar (XLSX, CSV):</b> Every order for the three growth cases with dates, quarter and cost.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>In the budget round, to place each purchase in a quarter with a reason</li><li>Every month, to see whether a last order date moved closer</li><li>Before a tariff campaign, to read what faster growth would cost</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It carries on the growth you have had. A new handset launch, a price change or a lost customer is not in the past months.</li><li>The whole order is booked in the quarter it is placed; payment terms are not spread.</li><li>Seasonal peaks need at least one full year of months to be seen as part of the level.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li>Growth: least squares through the monthly peaks, on their logarithm when the pattern is a percentage. The start is the fitted level in the last month, so that one odd month does not move the date.</li><li>Last order date: first day of the month in which the planned limit is passed, minus the lead time.</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Capacity%20Runway%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/energy-cost-lens/">SAANO Energy Cost Lens<small>Puts a price on the energy of every site and every gigabyte carried, then names the sites that cost too much for their size and what fixing them would save.</small></a></li><li><a href="/tools/board-risk-register/">SAANO Board Risk Register<small>Turns a risk register into one board page in money: the top risks by expected and by worst loss, what moved since last quarter, and which controls are late.</small></a></li><li><a href="/tools/growth-feature-map/">SAANO Growth Feature Map<small>Picks the features that bring the most value a year inside your effort budget, puts them in an order that respects what depends on what, and says why the rest is left out.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="straight ring fall" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

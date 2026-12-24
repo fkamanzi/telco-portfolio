@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO License Value Ledger · Telecom tools for executives</title>
+<meta name="description" content="Load a licence register and see which licences are paid for but idle, which are close to their limit, what renews in each quarter and how much to ask back.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/license-value-ledger/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/license-value-ledger/"><meta property="og:title" content="SAANO License Value Ledger"><meta property="og:description" content="Load a licence register and see which licences are paid for but idle, which are close to their limit, what renews in each quarter and how much to ask back."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#3E6070;--ad:#A5CFE2}@media(max-width:760px){.vizbox svg{min-width:860px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO License Value Ledger","url":"https://saano-io.pages.dev/tools/license-value-ledger/","description":"Load a licence register and see which licences are paid for but idle, which are close to their limit, what renews in each quarter and how much to ask back.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="license-value-ledger" data-code="EXE-02" data-name="License Value Ledger" data-accent="#3E6070" data-layout="paper" data-tiles="tint" data-type="plain">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-exe">Executive desk</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">EXE-02 · Executive desk</p>
+<h1><span>SAANO</span> License Value Ledger</h1><p class="val">Compares the software licences you bought with the most you ever used, and turns the gap into the sum to negotiate at each renewal.</p><p class="who">For finance, procurement and network directors who sign the renewals.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the licence register with bought, highest use and price. Units beyond the highest use plus your headroom count as idle; a licence whose feature is off counts as idle in full.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the register</b><span></span></li><li><b>Find idle units</b><span></span></li><li><b>Find tight limits</b><span></span></li><li><b>Place the renewals</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A line without a number for bought, used or price is left out and named. Without a renewal date the idle sum is still counted, but it is not placed in a quarter.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Licence register:</b> CSV or Excel: licence, supplier, unit, bought, used_peak, price_per_unit_year, feature_active, renewal_date</li><li><b>Your settings:</b> date of the check, headroom to keep, near the limit from, notice before renewal, currency</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Licence negotiation brief (PDF, DOCX):</b> The sum to ask per renewal quarter, line by line, with the reason for each.</li><li><b>Licence ledger (XLSX, CSV):</b> Every line with units to keep, idle units, the sum to ask and the last day for notice.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Three months before a renewal, to know how many units to hand back</li><li>When a node reports a licence alarm, to see whether another contract holds spare units</li><li>After a feature is switched off, so that the next order leaves it out</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It works with yearly prices. For a licence bought once, put in the yearly support fee, because that is what can still be reduced.</li><li>The highest use must cover your busiest season, or the tool will call needed units idle.</li><li>Minimum quantities and bundle discounts in a contract can make part of the sum impossible to get back.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.iso.org/standard/68531.html" target="_blank" rel="noopener">ISO/IEC 19770-1:2017</a>: management of IT assets, licences included</li><li>Same licence, two prices: lines are compared when both the licence name and the unit are equal.</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20License%20Value%20Ledger%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/capacity-runway/">SAANO Capacity Runway<small>Works out when each shared resource runs out, the last day an order can still arrive in time, and what those orders cost in each quarter.</small></a></li><li><a href="/tools/energy-cost-lens/">SAANO Energy Cost Lens<small>Puts a price on the energy of every site and every gigabyte carried, then names the sites that cost too much for their size and what fixing them would save.</small></a></li><li><a href="/tools/board-risk-register/">SAANO Board Risk Register<small>Turns a risk register into one board page in money: the top risks by expected and by worst loss, what moved since last quarter, and which controls are late.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="swell key bunch" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

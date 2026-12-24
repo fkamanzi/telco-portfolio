@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Rollout Tracker · Scorecards and business cases</title>
+<meta name="description" content="Counts how many planned sites are really built, on air and accepted, by checking contractor reports against the traffic in the network. Free in your browser on sample data or your own files.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/rollout-tracker/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/rollout-tracker/"><meta property="og:title" content="SAANO Rollout Tracker"><meta property="og:description" content="Counts how many planned sites are really built, on air and accepted, by checking contractor reports against the traffic in the network. Free in your browser on sample data or your own files."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#1D5F9E;--ad:#7FC0FF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Rollout Tracker","url":"https://saano-io.pages.dev/tools/rollout-tracker/","description":"Counts how many planned sites are really built, on air and accepted, by checking contractor reports against the traffic in the network. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="rollout-tracker" data-code="MG-07" data-name="Rollout Tracker" data-accent="#1D5F9E" data-layout="band" data-tiles="rows" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-mg">Management view</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">MG-07 · Management view</p>
+<h1><span>SAANO</span> Rollout Tracker</h1><p class="val">Counts how many planned sites are really built, on air and accepted, by checking contractor reports against the traffic in the network.</p><p class="who">For rollout managers and project offices running a site programme.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the rollout plan and the daily traffic per cell. Contractor progress reports, acceptance results and the list of blockers are optional. Site names are matched even when each source writes them differently.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Site IDs matched</b><span></span></li><li><b>On air confirmed by traffic</b><span></span></li><li><b>Acceptance joined</b><span></span></li><li><b>Blockers and owners joined</b><span></span></li><li><b>Mismatches listed</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> If a site appears in one source only, it is listed as a mismatch to settle. Without acceptance results, no site is counted as accepted.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Rollout plan:</b> XLSX or CSV · site, target date, phase, region, contractor</li><li><b>Contractor progress reports (optional):</b> XLSX or CSV · site, status, date · PDF kept as reference</li><li><b>Cells and daily traffic:</b> CSV · per cell, per day · traffic volume</li><li><b>Acceptance results and blockers (optional):</b> XLSX or CSV · site, test, result · site, blocker, owner, due date</li><li><b>Your settings:</b> on-air traffic, days with traffic</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Rollout Status Pack (PPTX, PDF):</b> The stages, the weekly trend and the main blockers, for the meeting.</li><li><b>Blocker List (XLSX):</b> Every open blocker with its site, owner and due date.</li><li><b>Site Tracker (XLSX):</b> The stage of each site, with the evidence for it.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>The weekly rollout meeting, with one agreed count instead of one count per contractor.</li><li>Holding back an invoice for a site reported live that carries no traffic.</li><li>Finding which team owns the blockers on sites that are built but still off air.</li><li>Listing sites that carry traffic and were never in the plan.</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>A site counts as on air when its cells carried enough traffic lately. A site that is on air with no users near it will look silent.</li><li>Site names are matched after removing case, dashes, spaces and leading zeros. A site that was renamed is shown as two.</li><li>Whether a site is built still rests on the contractor's word when it carries no traffic yet.</li></ul></div>
+
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Rollout%20Tracker%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/network-scorecard/">SAANO Network Scorecard<small>Puts the health of the network on one page: each KPI against its target for the last closed month or week, the region that moved it, and the open risks with their owners.</small></a></li><li><a href="/tools/vendor-scorecard/">SAANO Vendor Scorecard<small>Compares your radio vendors with the same KPI formulas on their own counters, and checks each service level clause in their contracts as it is written.</small></a></li><li><a href="/tools/outage-cost/">SAANO Outage Cost<small>Puts a price on every site outage from the traffic its cells normally carry at that hour, and lists the repairs in the order of the money they would save.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="straight grid fall" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

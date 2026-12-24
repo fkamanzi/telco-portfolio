@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Outage Cost · Scorecards and business cases</title>
+<meta name="description" content="Puts a price on every site outage from the traffic its cells normally carry at that hour, and lists the repairs in the order of the money they would save. Free in your browser on sample data or your own files.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/outage-cost/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/outage-cost/"><meta property="og:title" content="SAANO Outage Cost"><meta property="og:description" content="Puts a price on every site outage from the traffic its cells normally carry at that hour, and lists the repairs in the order of the money they would save. Free in your browser on sample data or your own files."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#5C6B12;--ad:#CBDD5C}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Outage Cost","url":"https://saano-io.pages.dev/tools/outage-cost/","description":"Puts a price on every site outage from the traffic its cells normally carry at that hour, and lists the repairs in the order of the money they would save. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="outage-cost" data-code="MG-03" data-name="Outage Cost" data-accent="#5C6B12" data-layout="board" data-tiles="rules" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-mg">Management view</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">MG-03 · Management view</p>
+<h1><span>SAANO</span> Outage Cost</h1><p class="val">Puts a price on every site outage from the traffic its cells normally carry at that hour, and lists the repairs in the order of the money they would save.</p><p class="who">For operations managers and for finance, when repair budgets are decided.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the alarm history and the hourly traffic per cell for the same weeks, then set what a voice minute and a gigabyte earn you. A list of clusters and hub sites is optional. With it, an outage behind a failed hub is charged to the hub.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Time to UTC</b><span></span></li><li><b>Raise and clear paired</b><span></span></li><li><b>Normal traffic per hour</b><span></span></li><li><b>Lost traffic valued</b><span></span></li><li><b>Open outages flagged</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> If an alarm has no clear time, the outage stays open and is listed apart. Without the list of hubs, every site is counted on its own.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Alarm history:</b> CSV · raise and clear times</li><li><b>Hourly traffic per cell:</b> CSV · same months · voice and data, with the site</li><li><b>Site dependencies (optional):</b> CSV · site, cluster, hub it depends on</li><li><b>Your settings:</b> revenue per voice minute, revenue per gb, counters used, service-down alarm names</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Revenue At Risk Ranking (XLSX, PNG):</b> Sites, clusters and causes in order of the revenue they put at risk.</li><li><b>Outage Cost Report (PDF):</b> What the outages cost over the period, by cause and by site.</li><li><b>Repair Priority List (XLSX):</b> The next repairs in order, with their cause, value and rate per year.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Choosing which sites get the next batteries, generator visits or second transmission path.</li><li>Showing finance what one hub failure costs, with the sites behind it counted in.</li><li>Finding sites that raise many alarms and lose little money, so crews are sent elsewhere first.</li><li>Comparing a cluster before and after a power or transmission project.</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It values lost traffic only. Penalties, customers who leave and calls made again later are not counted.</li><li>Any traffic a site still carried during an outage is not taken off, so a partial fault that raises a service-down alarm is valued in full.</li><li>The cause comes from the alarm seen up to three hours before the outage. It is the likely cause, not a confirmed one.</li><li>An outage with no clear time is valued to the end of the files and listed apart. A forgotten clear can make it look larger than it was.</li></ul></div>
+
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Outage%20Cost%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/capex-planner/">SAANO Capex Planner<small>Turns busy-hour trends, coverage gaps and core headroom into a buying plan by quarter: what is needed, by when, and what your budget pays for first.</small></a></li><li><a href="/tools/regulator-qos-pack/">SAANO Regulator QoS Pack<small>Checks a quarter of measurements against each quality obligation in your licence, calculated the way the regulator defines it, and drafts the filing.</small></a></li><li><a href="/tools/ticket-and-mttr-insight/">SAANO Ticket and MTTR Insight<small>Shows where your engineers' hours went last quarter: which faults took the time, what repairs were waiting for, and which sites keep failing.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="beat ring drift" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

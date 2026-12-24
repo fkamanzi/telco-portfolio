@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Network Scorecard · Scorecards and business cases</title>
+<meta name="description" content="Puts the health of the network on one page: each KPI against its target for the last closed month or week, the region that moved it, and the open risks with their owners. Free in your browser on sample data or your own files.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/network-scorecard/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/network-scorecard/"><meta property="og:title" content="SAANO Network Scorecard"><meta property="og:description" content="Puts the health of the network on one page: each KPI against its target for the last closed month or week, the region that moved it, and the open risks with their owners. Free in your browser on sample data or your own files."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#4B5BB5;--ad:#A6B4FF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Network Scorecard","url":"https://saano-io.pages.dev/tools/network-scorecard/","description":"Puts the health of the network on one page: each KPI against its target for the last closed month or week, the region that moved it, and the open risks with their owners. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="network-scorecard" data-code="MG-01" data-name="Network Scorecard" data-accent="#4B5BB5" data-layout="ledger" data-tiles="rows" data-type="cond">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-mg">Management view</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">MG-01 · Management view</p>
+<h1><span>SAANO</span> Network Scorecard</h1><p class="val">Puts the health of the network on one page: each KPI against its target for the last closed month or week, the region that moved it, and the open risks with their owners.</p><p class="who">For network directors and performance managers who report every month.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the daily PM of the radio and core network with your KPI formulas and targets. The alarm history, the region list and the risk tracker are optional. They add the top risks and show which region moved each figure.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Time to UTC</b><span></span></li><li><b>One formula per KPI</b><span></span></li><li><b>Period closed</b><span></span></li><li><b>Scored vs target</b><span></span></li><li><b>Incomplete regions shown</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> If a region has days without data, it is marked incomplete and scored on the days it has. Without a region list, the page shows the whole network only.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>RAN and core PM:</b> 3GPP XML or CSV · daily · several months</li><li><b>Alarm and outage history (optional):</b> CSV · the scored period at least</li><li><b>KPI definitions and targets:</b> XLSX or CSV · KPI, formula, unit, better, domain; target per KPI and region</li><li><b>Open risks and findings (optional):</b> XLSX · risk, domain, region, owner, due date, severity</li><li><b>Regions and vendors (optional):</b> Object (cell or node), site, region, vendor</li><li><b>Your settings:</b> scorecard period</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Network Scorecard (PDF):</b> The page above as a report: figures against target, regions, risks and every definition.</li><li><b>Scorecard Slides (PPTX):</b> One slide for each domain, with its trends and targets.</li><li><b>Drill Down Workbook (XLSX):</b> Every figure by region, domain and vendor, with the formula behind it.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>The monthly review, when every vendor and region has to be measured with the same formula.</li><li>Finding the region behind a change: each region's data is put back to the previous period and the network figure is worked out again.</li><li>Checking that no region is hiding missing days before the figures go to the board.</li><li>Bringing risks without an owner into the meeting, with the sites that failed again in the period.</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It scores only the KPIs you define, in your own counter names. It does not know what a vendor counter means, so the formula has to come from your performance team.</li><li>It names the region behind a change, not the fault. The alarms point to sites, and the cause still needs an engineer.</li><li>A month or week that has not ended, or that starts before your files do, is not scored.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/32450.htm" target="_blank" rel="noopener">3GPP TS 32.450</a>: definitions of accessibility, retainability and availability KPIs for E-UTRAN, which the sample formulas follow</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Network%20Scorecard%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/vendor-scorecard/">SAANO Vendor Scorecard<small>Compares your radio vendors with the same KPI formulas on their own counters, and checks each service level clause in their contracts as it is written.</small></a></li><li><a href="/tools/outage-cost/">SAANO Outage Cost<small>Puts a price on every site outage from the traffic its cells normally carry at that hour, and lists the repairs in the order of the money they would save.</small></a></li><li><a href="/tools/capex-planner/">SAANO Capex Planner<small>Turns busy-hour trends, coverage gaps and core headroom into a buying plan by quarter: what is needed, by when, and what your budget pays for first.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="zig clock fall" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
