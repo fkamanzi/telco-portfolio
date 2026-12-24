@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex"><base href="/"><script>Date.now=function(){return 1799272800000}</script>
+<meta name="msvalidate.01" content="4688BDA8B9A409C7E361BBFE1CD6812C" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAANO AI Networks · Telecom root cause, radio to core · Frutos Kamanzi</title>
+<meta name="description" content="SAANO AI Networks, Kigali: Isaano, an evidence-locked root-cause engine, and 30+ browser tools for radio, core, VoLTE and site energy. Founded by Frutos Kamanzi, 18+ years in Rwanda&#x27;s mobile networks.">
+<meta name="author" content="Frutos Kamanzi">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SAANO AI Networks">
+<meta property="og:title" content="SAANO AI Networks · Telecom root cause, radio to core · Frutos Kamanzi">
+<meta property="og:description" content="SAANO AI Networks: written root cause from your own export, radio to core. Isaano engine and 30+ browser tools; try any of them free for 3 days.">
+<meta property="og:url" content="https://saano-io.pages.dev/">
+<meta property="og:image" content="https://saano-io.pages.dev/preview-oct2026.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Frutos Kamanzi: evidence to root cause, for networks, payments, power and public services">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050D1A; --panel:#0A1628; --panel2:#071121; --ink:#EAF2FF; --dim:#93ABCF; --line:#1B3358;
+  --accent:#3FD0FF; --amber:#F5B942; --green:#39D98A; --on:#03111F;
+  --grid:rgba(63,208,255,.055); --glow:rgba(63,208,255,.20);
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#EEF3FA; --panel:#FFFFFF; --panel2:#F4F7FC; --ink:#0A1A33; --dim:#4B6487; --line:#CFDBEC;
+    --accent:#0B78B5; --amber:#9A6200; --green:#13844F; --on:#FFFFFF;
+    --grid:rgba(11,120,181,.06); --glow:rgba(11,120,181,.14); color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#EEF3FA; --panel:#FFFFFF; --panel2:#F4F7FC; --ink:#0A1A33; --dim:#4B6487; --line:#CFDBEC;
+  --accent:#0B78B5; --amber:#9A6200; --green:#13844F; --on:#FFFFFF;
+  --grid:rgba(11,120,181,.06); --glow:rgba(11,120,181,.14); color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+a{color:inherit}
+.wrap{max-width:1120px; margin:0 auto; padding:0 16px}
+.top{position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.top .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; height:54px}
+.mark{font-family:var(--mono); font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; text-decoration:none; white-space:nowrap}
+.mark b{color:var(--accent); font-weight:600}
+.nav{display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-family:var(--mono); font-size:12px; color:var(--dim); text-decoration:none; padding:6px 9px; border-radius:8px; white-space:nowrap}
+.nav a:hover{color:var(--ink); background:var(--panel)}
+.star{flex:none; display:inline-flex; align-items:center; gap:6px; margin-left:auto; border:1.5px solid var(--amber); color:var(--amber); font-size:12.5px; font-weight:600; padding:5px 10px; border-radius:8px; text-decoration:none; white-space:nowrap}
+.star:hover{background:var(--amber); color:var(--on)}
+@media (max-width:620px){.star span{display:none} .star{padding:7px 9px}}
+.theme{flex:none; border:1.5px solid var(--line); background:transparent; color:var(--dim); font:inherit; font-size:12.5px; padding:5px 9px; cursor:pointer; border-radius:8px}
+
+/* hero */
+.hero{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:28px; align-items:center; padding:40px 0 22px}
+.eyebrow{font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 14px}
+h1{font-stretch:125%; font-weight:800; font-size:clamp(34px,6vw,62px); line-height:1.0; letter-spacing:-.018em; margin:0}
+h1 .hl{color:var(--accent)}
+.lead{font-size:clamp(17px,2.1vw,19.5px); color:var(--dim); margin:18px 0 0; max-width:60ch}
+.lead b{color:var(--ink); font-weight:600}
+.ctas{display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 0}
+.btn{display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:var(--on); font-weight:700; font-size:15.5px; padding:12px 16px; border-radius:11px; text-decoration:none}
+.btn.ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line)}
+.btn.amber{background:var(--amber); color:#1A1000}
+.facts{display:flex; flex-wrap:wrap; gap:8px 18px; margin:22px 0 0; padding:0; list-style:none; font-family:var(--mono); font-size:12.5px; color:var(--dim)}
+.facts b{color:var(--ink); font-weight:600}
+.me{position:relative; aspect-ratio:1/1.02; border:1.5px solid var(--line); border-radius:22px; overflow:hidden;
+  background:radial-gradient(60% 55% at 50% 42%, var(--glow), transparent 70%), linear-gradient(180deg, var(--panel), var(--panel2))}
+.me img{position:absolute; inset:auto 0 0 0; width:100%; height:auto}
+.live{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+.live li{font-family:var(--mono); font-size:11.5px; letter-spacing:.03em; padding:5px 10px; border-radius:999px; background:var(--panel); border:1px solid var(--line)}
+.live i{font-style:normal; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--green); margin-right:7px; box-shadow:0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent)}
+
+/* sections */
+section{padding:34px 0 8px}
+.kicker{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 8px}
+h2{font-stretch:125%; font-weight:800; font-size:clamp(24px,3.6vw,36px); line-height:1.08; letter-spacing:-.012em; margin:0}
+.intro{color:var(--dim); max-width:70ch; margin:10px 0 0}
+.grid{display:grid; gap:14px; margin-top:20px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{border:1.5px solid var(--line); background:var(--panel); border-radius:16px; padding:18px; min-width:0; display:flex; flex-direction:column; gap:9px}
+.card h3{margin:0; font-stretch:115%; font-weight:750; font-size:20px; line-height:1.15}
+.card p{margin:0; font-size:15px}
+.status{align-self:flex-start; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; border:1px solid var(--line); color:var(--green)}
+.status.a{color:var(--amber)}
+.proofline{font-size:13.5px; color:var(--dim); border-left:3px solid var(--accent); padding:1px 0 1px 10px}
+.proofline b{color:var(--ink)}
+.card .go{margin-top:auto; font-weight:700; font-size:14.5px; text-decoration:none; color:var(--accent)}
+
+/* run log */
+.split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; margin-top:20px; align-items:start}
+.log{border:1.5px solid var(--line); border-radius:16px; background:var(--panel2); overflow:hidden; position:sticky; top:70px}
+.log .bar{display:flex; gap:6px; align-items:center; padding:10px 14px; border-bottom:1px solid var(--line); font-family:var(--mono); font-size:11.5px; color:var(--dim)}
+.log .bar i{width:9px; height:9px; border-radius:50%; background:var(--line)}
+.log dl{margin:0; padding:12px 14px 14px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:7px 14px; font-family:var(--mono); font-size:12.5px; line-height:1.5}
+.log dt{color:var(--accent); text-transform:uppercase; letter-spacing:.06em}
+.log dd{margin:0; color:var(--ink); overflow-wrap:anywhere}
+.log dd.q{color:var(--amber)}
+.log .end{border-top:1px dashed var(--line); padding:10px 14px; font-family:var(--mono); font-size:11.5px; color:var(--dim)}
+.skills{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.skills li{border:1.5px solid var(--line); background:var(--panel); border-radius:14px; padding:13px 15px}
+.skills b{display:block; font-stretch:112%; font-size:16.5px; margin-bottom:3px}
+.skills span{font-size:14.5px; color:var(--dim)}
+
+/* audience tabs */
+.tabs{display:flex; flex-wrap:wrap; gap:8px; padding:2px 2px 8px; margin-top:18px}
+.tabs button{flex:none; font-family:var(--mono); font-size:12.5px; padding:8px 13px; border-radius:999px; border:1.5px solid var(--line); background:transparent; color:var(--dim); cursor:pointer}
+.tabs button[aria-selected="true"]{border-color:var(--accent); color:var(--ink); background:color-mix(in srgb, var(--accent) 15%, transparent)}
+.panel{border:1.5px solid var(--line); background:var(--panel); border-radius:18px; padding:20px; margin-top:6px}
+.panel[hidden]{display:none}
+.panel .who{font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 6px}
+.panel h3{margin:0; font-stretch:118%; font-size:clamp(20px,2.6vw,26px); line-height:1.15}
+.panel h3 a{font-family:var(--mono); font-size:11.5px; font-weight:400; color:var(--dim); white-space:nowrap; margin-left:4px}
+.panel .cols{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:16px}
+.panel h4{margin:0 0 4px; font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); font-weight:600}
+.panel p{margin:0; font-size:15px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+.ann{display:inline-flex; flex-wrap:wrap; gap:4px 10px; align-items:center; margin:0 0 14px; padding:7px 12px; border:1px solid var(--amber); border-radius:14px; text-decoration:none; font-size:14px; background:color-mix(in srgb, var(--amber) 10%, transparent)}
+.ann b{color:var(--amber); font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase}
+.ann span{text-decoration:underline; text-underline-offset:3px}
+.chips a{font-family:var(--mono); font-size:12px; padding:4px 9px; border-radius:999px; border:1px solid var(--line); text-decoration:none; background:var(--panel2)}
+.chips a:hover{border-color:var(--accent)}
+.first{margin-top:16px; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding-top:14px}
+.first p{font-size:15px; max-width:70ch}
+.first p b{color:var(--accent)}
+
+/* proof */
+.nums{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px}
+.num{border:1.5px solid var(--line); background:var(--panel); border-radius:14px; padding:14px 15px}
+.num b{display:block; font-stretch:125%; font-weight:800; font-size:clamp(24px,3.4vw,34px); line-height:1.05; color:var(--accent)}
+.num span{display:block; font-size:13.5px; color:var(--dim); margin-top:5px}
+.cases{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px}
+.case{display:flex; gap:12px; align-items:baseline; border:1px solid var(--line); background:var(--panel2); border-radius:12px; padding:11px 13px; text-decoration:none}
+.case .st{flex:none; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; padding:2px 7px; border-radius:999px; border:1px solid var(--line); color:var(--green)}
+.case .st.c{color:var(--amber)}
+.case span{font-size:14.5px}
+.case em{font-style:normal; font-family:var(--mono); font-size:11.5px; color:var(--dim); margin-left:4px}
+
+/* career */
+.tl{list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px}
+.tl li{border:1.5px solid var(--line); border-top:3px solid var(--accent); background:var(--panel); border-radius:12px; padding:12px}
+.tl li:last-child{border-top-color:var(--amber)}
+.tl .y{font-family:var(--mono); font-size:12px; color:var(--accent)}
+.tl li:last-child .y{color:var(--amber)}
+.tl b{display:block; font-size:14.5px; line-height:1.25; margin:4px 0}
+.tl span{font-size:12.5px; color:var(--dim)}
+
+/* ladder */
+.ladder{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px; counter-reset:s}
+.rung{border:1.5px solid var(--line); background:var(--panel); border-radius:14px; padding:16px; position:relative}
+.rung::before{counter-increment:s; content:"0" counter(s); font-family:var(--mono); font-size:12px; color:var(--accent)}
+.rung h3{margin:4px 0 6px; font-stretch:118%; font-size:19px}
+.rung p{margin:0; font-size:14.5px; color:var(--dim)}
+
+.contact{margin:34px 0 0; border:1.5px solid var(--ink); background:var(--panel); border-radius:18px; padding:22px; display:flex; flex-wrap:wrap; gap:16px 26px; align-items:center; justify-content:space-between}
+.contact h2{font-size:clamp(22px,3vw,30px)}
+.contact p{margin:8px 0 0; color:var(--dim); max-width:58ch}
+.contact .ctas{margin:0}
+.foot{font-family:var(--mono); font-size:11.5px; color:var(--dim); margin:18px 0 34px; line-height:1.7}
+.foot a{color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+
+/* opening stage: one call crossing Kigali's hills; break a part and watch it get traced */
+.stage{--bg:#050D1A; --panel:#0A1628; --ink:#EAF2FF; --dim:#A5BBDB; --line:#2A4875; --accent:#3FD0FF; --amber:#F5B942; --green:#39D98A; --on:#03111F; --hot:#FF6A5A; color-scheme:dark; color:var(--ink);
+  position:relative; isolation:isolate; overflow:hidden; padding:0; background:linear-gradient(#030812,#0B1E3C 60%,#050D1A)}
+.stage>.wrap{display:flex; flex-direction:column; min-height:max(600px,min(860px,calc(100svh - 54px)))}
+.stage canvas{position:absolute; inset:0; width:100%; height:100%; z-index:-1; display:block}
+.stage-in{display:grid; grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr); gap:20px 40px; align-items:start; padding-top:clamp(20px,4.5vh,44px)}
+.stage h1{font-size:clamp(31px,4.1vw,50px); line-height:1.03; text-wrap:balance}
+.stage .sub{margin:16px 0 0; max-width:46ch; font-size:clamp(16px,1.7vw,18.5px); color:var(--ink)}
+.stage .ctas{margin-top:20px}
+.scene-gap{flex:1 1 auto; min-height:210px}
+.parts{position:relative; padding:0 0 18px}
+.parts .grid5{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px}
+.parts button{min-height:46px; min-width:0; padding:8px 6px; border:1.5px solid var(--line); border-radius:12px; background:color-mix(in srgb,var(--bg) 82%,transparent); color:var(--ink); font:600 15px/1.2 "Archivo",system-ui,sans-serif; cursor:pointer; transition:border-color .2s,background .2s}
+.parts button:hover{border-color:var(--accent)}
+.parts button[aria-pressed="true"]{border-color:var(--hot); box-shadow:inset 0 0 0 1px var(--hot)}
+.parts button[aria-pressed="true"].ok{border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green)}
+.parts .cap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 18px; margin:10px 0 0; font-size:13.5px; color:var(--dim)}
+.parts .cap b{color:var(--ink); font-weight:600}
+.find{ padding:16px 18px; border:1px solid var(--line); border-radius:16px; background:color-mix(in srgb,var(--bg) 78%,transparent)}
+.find p{margin:0}
+.find .state{display:flex; align-items:center; gap:9px; font-weight:700; font-size:16px}
+.find .state i{flex:none; width:10px; height:10px; border-radius:50%; background:var(--green)}
+.find[data-s="broken"] .state i{background:var(--hot)} .find[data-s="trace"] .state i{background:var(--accent)} .find[data-s="found"] .state i{background:var(--amber)}
+.find dl{margin:12px 0 0; display:grid; gap:11px}
+.find dl div{opacity:.62; transition:opacity .35s}
+.find dl div.on{opacity:1}
+.find dt{font-size:13px; color:var(--dim)}
+.find dd{margin:1px 0 0; font-size:15px; line-height:1.4; min-height:1.4em}
+.find div:nth-child(n+3) dd{min-height:2.8em}
+.find .hit dd{color:var(--amber); font-weight:700}
+.about{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:28px; align-items:center; padding:34px 0 10px}
+.about .lead{margin-top:0}
+@media (min-width:921px) and (max-height:780px){
+  .stage h1{font-size:40px} .stage .sub{margin-top:12px; font-size:17px} .stage .ctas{margin-top:16px} .scene-gap{min-height:190px} .find{padding:13px 16px} .find dl{gap:7px; margin-top:9px}
+}
+@media (max-width:920px){
+  .stage>.wrap{min-height:0}
+  .stage-in{display:contents}
+  .say{order:1; padding-top:22px} .scene-gap{order:2; flex:none; height:min(40vw,300px)} .parts{order:3} .find{order:4; margin-bottom:22px}
+  .about{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .parts .grid5{gap:6px}
+  .parts button{font-size:13px; padding:8px 1px; letter-spacing:-.02em}
+  .scene-gap{height:216px}
+}
+@media (max-width:400px){
+  .stage h1{font-size:29px} .stage .sub{font-size:15.5px} .parts button{font-size:12px} .scene-gap{height:196px}
+}
+@media print{.stage canvas,.parts,.find,.scene-gap{display:none}}
+
+@media (max-width:920px){
+  .hero{grid-template-columns:1fr; padding-top:26px}
+  .mecol{max-width:360px; width:100%}
+  .log{position:static}
+  .g3,.panel .cols{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ladder,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .g3,.g2,.panel .cols,.cases{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+  .tabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin}
+  .mecol{max-width:300px; margin:0 auto}
+  .panel{padding:16px}
+}
+@media print{
+  .top,.tabs,.theme,.ctas .ghost{display:none!important}
+  body{background:#fff; color:#0A1A33}
+  .panel[hidden]{display:block!important}
+  .panel,.card,.num,.rung,.tl li,.skills li,.case,.log{break-inside:avoid}
+  .kicker,h2,.intro{break-after:avoid}
+  .log{position:static}
+  section{padding-top:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://saano-io.pages.dev/#saano",
+   "name": "SAANO AI Networks",
+   "legalName": "SAANO AI NETWORKS LTD",
+   "alternateName": [
+    "SAANO",
+    "SAANO AI NETWORKS"
+   ],
+   "url": "https://saano-io.pages.dev/",
+   "foundingDate": "2026-11-04",
+   "founder": {
+    "@id": "https://saano-io.pages.dev/#frutos"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kigali",
+    "addressCountry": "RW"
+   },
+   "email": "saanoainetworks@gmail.com",
+   "telephone": "+250731000163",
+   "contactPoint": [
+    {
+     "@type": "ContactPoint",
+     "contactType": "customer service",
+     "telephone": "+250788312423",
+     "availableLanguage": [
+      "en",
+      "fr",
+      "sw",
+      "rw"
+     ]
+    }
+   ],
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Rwanda"
+    },
+    {
+     "@type": "Continent",
+     "name": "Africa"
+    }
+   ],
+   "knowsAbout": [
+    "Telecom root cause analysis",
+    "Radio access networks (2G, 3G, 4G, 5G)",
+    "5G Standalone core",
+    "EPC and packet core",
+    "IMS and VoLTE",
+    "CS core and signalling (SS7, SIGTRAN, Diameter)",
+    "Transport and synchronisation",
+    "Site energy baselines and MRV"
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "SAANO services",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Telecom incident root cause analysis",
+       "description": "3 working days: the first deviation on a UTC timeline, the fix with its rollback and the checks that prove it held."
+      },
+      "price": 1500000,
+      "priceCurrency": "RWF",
+      "eligibleRegion": {
+       "@type": "Country",
+       "name": "Rwanda"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "VoLTE and 3G switch-off readiness pilot",
+       "description": "One cluster, 5 working days, read-only; nothing leaves the network."
+      },
+      "price": 2500000,
+      "priceCurrency": "RWF",
+      "eligibleRegion": {
+       "@type": "Country",
+       "name": "Rwanda"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Network energy baseline and MRV",
+       "description": "Up to 50 sites, 10 working days: a measured energy and emissions baseline per site."
+      },
+      "price": 5000000,
+      "priceCurrency": "RWF",
+      "eligibleRegion": {
+       "@type": "Country",
+       "name": "Rwanda"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "5G hands-on training",
+       "description": "2 days for up to 12 people, with my own lab and tooling."
+      },
+      "price": 2000000,
+      "priceCurrency": "RWF",
+      "eligibleRegion": {
+       "@type": "Country",
+       "name": "Rwanda"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Telecom toolkit full licence"
+      },
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": 300000,
+       "priceCurrency": "RWF",
+       "unitText": "month"
+      },
+      "eligibleRegion": {
+       "@type": "Country",
+       "name": "Rwanda"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Telecom toolkit full licence (outside Rwanda)"
+      },
+      "priceSpecification": {
+       "@type": "UnitPriceSpecification",
+       "price": 200,
+       "priceCurrency": "USD",
+       "unitText": "month"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Telecom incident root cause analysis (outside Rwanda)",
+       "description": "3 working days: the first deviation on a UTC timeline, the fix with its rollback and the checks that prove it held."
+      },
+      "price": 1000,
+      "priceCurrency": "USD"
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "VoLTE and 3G switch-off readiness pilot (outside Rwanda)",
+       "description": "One cluster, 5 working days, read-only; nothing leaves the network."
+      },
+      "price": 1700,
+      "priceCurrency": "USD"
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "Network energy baseline and MRV (outside Rwanda)",
+       "description": "Up to 50 sites, 10 working days: a measured energy and emissions baseline per site."
+      },
+      "price": 3300,
+      "priceCurrency": "USD"
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@type": "Service",
+       "name": "5G hands-on training (outside Rwanda)",
+       "description": "2 days for up to 12 people, with my own lab and tooling."
+      },
+      "price": 1300,
+      "priceCurrency": "USD"
+     }
+    ]
+   },
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://saano-io.pages.dev/saano-logo.png",
+    "width": 800,
+    "height": 800
+   },
+   "image": "https://saano-io.pages.dev/saano-logo.png",
+   "sameAs": [
+    "https://www.linkedin.com/company/saano-ai-networks/",
+    "https://github.com/saano-io"
+   ],
+   "brand": {
+    "@type": "Brand",
+    "name": "Isaano",
+    "description": "Evidence-locked telecom root-cause engine"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://saano-io.pages.dev/#frutos",
+   "name": "Frutos Kamanzi",
+   "jobTitle": "Founder",
+   "worksFor": {
+    "@id": "https://saano-io.pages.dev/#saano"
+   },
+   "url": "https://saano-io.pages.dev/",
+   "image": "https://saano-io.pages.dev/frutos.webp",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Kigali",
+    "addressCountry": "RW"
+   },
+   "knowsLanguage": [
+    "rw",
+    "en",
+    "fr",
+    "sw"
+   ],
+   "knowsAbout": [
+    "5G Standalone core",
+    "IMS and VoLTE",
+    "EPC",
+    "CS core",
+    "SS7, SIGTRAN and Diameter signalling",
+    "Radio access networks",
+    "Root cause analysis",
+    "Ericsson and ZTE core platforms"
+   ],
+   "sameAs": [
+    "https://www.linkedin.com/in/frutos-kamanzi",
+    "https://github.com/saano-io",
+    "https://www.upwork.com/freelancers/~018bb6f1b429dae3f6",
+    "https://x.com/KamaFrut"
+   ]
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://saano-io.pages.dev/#isaano",
+   "name": "Isaano",
+   "alternateName": "Isaano RCA",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Web",
+   "description": "Evidence-locked root-cause engine: reads alarms, counters, traces and vendor manuals, then writes root-cause reports, evidence packs and rollback procedures, and lists the missing evidence to send.",
+   "publisher": {
+    "@id": "https://saano-io.pages.dev/#saano"
+   },
+   "creator": {
+    "@id": "https://saano-io.pages.dev/#frutos"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://saano-io.pages.dev/#website",
+   "url": "https://saano-io.pages.dev/",
+   "name": "SAANO AI Networks",
+   "publisher": {
+    "@id": "https://saano-io.pages.dev/#saano"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://saano-io.pages.dev/#webpage",
+   "url": "https://saano-io.pages.dev/",
+   "name": "SAANO AI Networks · Telecom root cause, radio to core · Frutos Kamanzi",
+   "description": "SAANO AI Networks, Kigali: Isaano, an evidence-locked root-cause engine, and 30+ browser tools for radio, core, VoLTE and site energy. Founded by Frutos Kamanzi, 18+ years in Rwanda's mobile networks.",
+   "isPartOf": {
+    "@id": "https://saano-io.pages.dev/#website"
+   },
+   "about": {
+    "@id": "https://saano-io.pages.dev/#saano"
+   },
+   "primaryImageOfPage": "https://saano-io.pages.dev/preview-oct2026.jpg",
+   "dateModified": "2026-11-23"
+  },
+  {
+   "@type": "Book",
+   "@id": "https://leanpub.com/telecom-rca-field-guide#book",
+   "name": "The Evidence-Locked Telecom RCA Field Guide",
+   "url": "https://leanpub.com/telecom-rca-field-guide",
+   "author": {
+    "@id": "https://saano-io.pages.dev/#frutos"
+   },
+   "publisher": {
+    "@id": "https://saano-io.pages.dev/#saano"
+   },
+   "bookFormat": "https://schema.org/EBook",
+   "inLanguage": "en"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top">SAANO <b>AI Networks</b></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#now">Building now</a><a href="#ai">AI skills</a><a href="#for">For you</a><a href="#proof">Proof</a><a href="#career">Career</a><a href="answers/">Answers</a><a href="#work">Work with me</a>
+  </nav>
+  <a class="star" href="https://github.com/saano-io/SectorMap" target="_blank" rel="noopener" aria-label="Star SectorMap on GitHub, opens in a new tab"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 .75l2.16 4.38 4.84.7-3.5 3.41.83 4.82L8 11.78l-4.33 2.28.83-4.82L1 5.83l4.84-.7z"/></svg><span>Star on GitHub</span></a>
+  <button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button>
+</div></header>
+
+<section class="stage" id="top" aria-labelledby="h1">
+<canvas id="hills" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="stage-in">
+    <div class="say">
+      <h1 id="h1">From your own export to the <span class="hl">root cause</span>, with the evidence attached.</h1>
+      <p class="sub">Break any part of this network. Watch the first thing that went wrong get found, proven and fixed.</p>
+      <div class="ctas"><a class="btn" href="tools/">Try a tool free for 3 days</a></div>
+    </div>
+    <div class="find" id="find" data-s="ok">
+      <p class="state"><i></i><span id="f-state">The call is up. Pick a part to break.</span></p>
+      <dl>
+        <div><dt>What people notice</dt><dd id="f-sym">Nothing yet</dd></div>
+        <div class="hit"><dt>First thing that went wrong</dt><dd id="f-dev">Not traced yet</dd></div>
+        <div><dt>The evidence</dt><dd id="f-ev">Collected at each boundary</dd></div>
+        <div><dt>The fix, and the check</dt><dd id="f-fix">Written once the cause is proven</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="scene-gap" id="gap"></div>
+  <div class="parts" id="parts">
+    <div class="grid5" role="group" aria-label="Break a part of the network">
+      <button type="button" aria-pressed="false">Phone</button><button type="button" aria-pressed="false">Radio</button><button type="button" aria-pressed="false">Transport</button><button type="button" aria-pressed="false">Core</button><button type="button" aria-pressed="false">Voice</button>
+    </div>
+    <p class="cap"><span><b>Press one to break it.</b> SAANO traces the call from the phone onward.</span><span>Illustration with example data</span></p>
+  </div>
+</div>
+</section>
+
+<main class="wrap">
+<div class="about">
+  <div>
+    <a class="ann" href="answers/"><b>New</b> Field answers · VoLTE, EPS fallback, 3G switch-off <span>Read</span></a>
+    <p class="eyebrow">SAANO AI Networks · Kigali, Rwanda · in live networks since 2007</p>
+    <p class="lead">18+ years in Rwanda's mobile core networks at MTN, Tigo, Airtel and Ericsson Managed Services. Since March 2026 I build <b>Isaano</b>, a root-cause engine that must cite evidence for every cause, and <b>30+ self-serve diagnostic tools</b> for operators, banks, insurers, utilities, transport and government.</p>
+    <p class="lead" style="font-size:14.5px;margin-top:10px">Full version of every tool: <b>RWF 300,000 a month</b> per organisation, USD 200 outside Rwanda, cancel any month.</p>
+    <div class="ctas">
+      <a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20saw%20your%20portfolio%20and%20would%20like%20a%203-day%20trial%20code.">WhatsApp me</a>
+      <a class="btn ghost" href="Frutos_Kamanzi_Portfolio_v3.0_17Oct2026.pdf">Portfolio PDF</a>
+    </div>
+    <ul class="facts">
+      <li><b>99.95%</b> CS core availability, sustained</li>
+      <li><b>4 h → 15 min</b> diagnosis and RCA</li>
+      <li><b>72,430</b> verified counters</li>
+      <li><b>EN · FR · SW · RW</b></li>
+    </ul>
+  </div>
+  <div class="mecol">
+    <div class="me" role="img" aria-label="Portrait of Frutos Kamanzi"><img loading="lazy" src="frutos.webp" width="738" height="751" alt=""></div>
+    
+  </div>
+</div>
+
+<section id="saano">
+  <p class="kicker">About SAANO</p>
+  <h2>SAANO AI Networks, the company behind Isaano</h2>
+  <p class="intro"><b>SAANO AI Networks</b> (SAANO AI NETWORKS LTD, registered in Kigali, Rwanda on 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds <b>Isaano</b>, an evidence-locked root-cause engine, and the browser tools on this site. Frutos Kamanzi founded SAANO and leads it, after 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure.</p>
+  <p class="intro">Read the <a href="answers/">field answers</a> on VoLTE setup failures, EPS fallback, 5G registration rejects, the 3G switch-off and RCA evidence, or see the <a href="#prices">5G hands-on training</a>. The book <a href="https://leanpub.com/telecom-rca-field-guide" rel="me">The Evidence-Locked Telecom RCA Field Guide</a> is on Leanpub, with a list to join for its release. Watch the SAANO series on YouTube, starting with the <a href="https://www.youtube.com/watch?v=2EOKXFVzFeQ">Season 2 teaser</a>. Follow <a href="https://www.linkedin.com/company/saano-ai-networks/" rel="me">SAANO AI Networks on LinkedIn</a>.</p>
+</section>
+
+<section id="now">
+  <p class="kicker">Building now</p>
+  <h2>What I am building</h2>
+  <p class="intro">Each one started as a problem I met in production. The last line gives its result or status.</p>
+  <div class="grid g3">
+    <article class="card">
+      <span class="status">In daily use</span>
+      <h3>Isaano · root-cause engine</h3>
+      <p>Named after the Kinyarwanda <i>isano</i>, the link. It reads alarms, counters, traces and the vendor manual for the exact release, then writes the root-cause report, the evidence pack and the change procedure with rollback. When evidence is missing, it lists what to send.</p>
+      <p class="proofline"><b>4 h → 15 min</b> diagnosis and RCA time in production operations, with automation I built.</p>
+    </article>
+    <article class="card">
+      <span class="status">Version 2 · 2026</span>
+      <h3>Manual-to-evidence pipeline</h3>
+      <p>Turns a vendor documentation library into a verified dictionary that the engine is allowed to quote. Every counter and alarm passes the vendor's exact ID grammar before use; full-text plus semantic search; nothing answered from memory.</p>
+      <p class="proofline"><b>72,430</b> verified counters and <b>1,255</b> alarm codes, up from 18,131 counters in version 1 (2023–2025).</p>
+    </article>
+    <article class="card">
+      <span class="status">Live · 30+ tools</span>
+      <h3>Self-serve diagnostic toolkit</h3>
+      <p>Each tool reads one CSV export in your browser (the file is not uploaded) and returns a verdict, the evidence behind it and a summary for management: payment failures, reconciliation, OTP delivery, USSD journeys, call failure causes, power reliability, water losses, portfolio at risk, motor loss ratio, bus headways and more.</p>
+      <p class="proofline">Every number is computed from your file. Sample runs are free; your own file opens with a <b>3-day code</b>.</p>
+      <a class="go" href="tools/">Open the catalogue →</a>
+    </article>
+    <article class="card">
+      <span class="status">Running</span>
+      <h3>5G SA reference lab</h3>
+      <p>A standalone 5G core from AMF to SCP with gNB and UE simulators. Each test records a baseline, an injected fault and the measured recovery.</p>
+      <p class="proofline"><b>6/6</b> baseline · UPF failure injected · recovery in about <b>12 s</b>.</p>
+    </article>
+    <article class="card">
+      <span class="status a">Proposals out</span>
+      <h3>Site energy baselines and MRV</h3>
+      <p>A measured energy and emissions baseline method for shared tower estates, built so that efficiency projects can be financed and their savings verified.</p>
+      <p class="proofline">Method sized for a <b>1,467-site</b> shared estate; climate-finance briefs prepared for a lender, a development finance institution and a national green fund.</p>
+    </article>
+    <article class="card">
+      <span class="status">Built</span>
+      <h3>Field and RAN tooling</h3>
+      <p>SectorMap, a cell-sector KPI map for radio teams; an RF drive-test toolchain with 3GPP validity ranges and PCI conflict checks; a read-only network-element access and evidence tool; signalling log triage.</p>
+      <p class="proofline">Drive-test toolchain <b>27 tests</b> · NE evidence tool <b>21/21 tests</b> · cause values across <b>17 protocol families</b>.</p>
+    </article>
+  </div>
+</section>
+
+<section id="ai">
+  <p class="kicker">AI skills</p>
+  <h2>How the automation is checked</h2>
+  <p class="intro">Retrieval quotes the manual, checks reject a cause without evidence, and I approve everything that is sent.</p>
+  <div class="split">
+    <div class="log" aria-label="Abridged run log">
+      <div class="bar"><i></i><i></i><i></i>&nbsp;Isaano · run log, abridged</div>
+      <dl>
+        <dt>Ask</dt><dd class="q">UPF restart: sessions drop. How fast do they recover?</dd>
+        <dt>Source</dt><dd>Gateway counters resolved to the manual for the exact release · ID gate passed</dd>
+        <dt>Lab</dt><dd>UPF fault injected in the 5G SA lab · recovery in about 12 s</dd>
+        <dt>Cause</dt><dd>First deviation → cause value → counterfactual checked</dd>
+        <dt>Open</dt><dd>DNS check at container level only: stated as open, not assumed</dd>
+        <dt>Out</dt><dd>Root-cause report · evidence pack · change procedure with rollback and checks at T+30 min, 24 h and 7 days</dd>
+      </dl>
+      <div class="end">Every claim traceable to a manual page, a trace line or a lab run · Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</div>
+    </div>
+    <ul class="skills">
+      <li><b>Retrieval that can only quote the source</b><span>Hybrid full-text and semantic search over vendor libraries; answers come from the manual for the named release, and counter or alarm IDs are checked against the vendor's grammar before they are used.</span></li>
+      <li><b>Fail-closed outputs</b><span>With evidence missing, the system returns the exact request (what, from which node, for which window) rather than a plausible answer. Confidence is labelled: proven, supported or unproven.</span></li>
+      <li><b>Guardrail verification for telecom agents</b><span>I test an agent's core-network answers against release documentation with adversarial cases locked to ground truth, and return a pass/fail report and a gate design. Ten working days, remote.</span></li>
+      <li><b>Agentic operations with a human on send</b><span>Scheduled runs scan regulators, tenders and news, and prepare drafts and evidence packs into one approval queue. Nothing leaves without my send.</span></li>
+      <li><b>Evaluation of the engine itself</b><span>Acceptance tests for injected instructions, citation traps, closed questions and computations, re-run after every revision.</span></li>
+      <li><b>Teaching it</b><span><i>AI for Telecom Core Operations</i>, a five-volume handbook (184 pages); 18 incident playbooks with fix paths and verification gates.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="for">
+  <p class="kicker">By sector</p>
+  <h2>What I would do first for you</h2>
+  <p class="intro">The method is the same for each: your own export, the first deviation, the cause with its evidence, the fix order and the money at stake.</p>
+  <div class="tabs" role="tablist" aria-label="Audiences">
+    <button role="tab" aria-selected="true" aria-controls="p-op" id="t-op">Operators</button>
+    <button role="tab" aria-selected="false" aria-controls="p-ven" id="t-ven">Network vendors</button>
+    <button role="tab" aria-selected="false" aria-controls="p-bank" id="t-bank">Banks &amp; payments</button>
+    <button role="tab" aria-selected="false" aria-controls="p-ins" id="t-ins">Insurers</button>
+    <button role="tab" aria-selected="false" aria-controls="p-util" id="t-util">Utilities &amp; energy</button>
+    <button role="tab" aria-selected="false" aria-controls="p-gov" id="t-gov">Public services</button>
+    <button role="tab" aria-selected="false" aria-controls="p-move" id="t-move">Transport &amp; fleets</button>
+    <button role="tab" aria-selected="false" aria-controls="p-inv" id="t-inv">Investors &amp; DFIs</button>
+    <button role="tab" aria-selected="false" aria-controls="p-start" id="t-start">Startups &amp; hubs</button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-op" aria-labelledby="t-op">
+    <p class="who">Mobile operators</p>
+    <h3>The 3G switch-off is set for 30 June 2027, and it goes ahead only once VoLTE, emergency calls included, works reliably.<a href="https://minict.gov.rw/news-detail/rwanda-to-switch-off-3g-networks-on-30-june-2027">MINICT, 27 Jul 2026</a></h3>
+    <div class="cols">
+      <div><h4>What I bring</h4><p>VoLTE, IMS and core root-cause work across Ericsson and ZTE, device readiness by segment, and backup power at the sites.</p></div>
+      <div><h4>Try first</h4><div class="chips"><a href="tools/sunset-readiness/">Sunset Readiness</a><a href="tools/cause-decoder/">Cause Decoder</a><a href="tools/backup-autonomy/">Backup Autonomy</a><a href="tools/site-energy/">Site Energy</a><a href="tools/link-sla/">Link SLA</a><a href="tools/bypass-lens/">Bypass Lens</a><a href="tools/sim-box-finder/">SIM-Box Finder</a></div></div>
+      <div><h4>Proof</h4><p>CS core lead on a 54-node Ericsson estate; xGW, uMAC and DSC on cloud-native ZTE platforms in production; SRVCC and VoLTE cases solved in public.</p></div>
+    </div>
+    <div class="first"><p><b>First step:</b> send one day of SIP, Diameter and Q.850 cause codes; I return the failure tree and the fix order in 10 working days.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20the%20operator%20tools.">Get a 3-day code</a></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-ven" aria-labelledby="t-ven" hidden>
+    <p class="who">Ericsson, ZTE, Huawei, Nokia and their partners</p>
+    <h3>A core engineer in Kigali for delivery, acceptance and managed services, working from the manual for your exact release.</h3>
+    <div class="cols">
+      <div><h4>What I bring</h4><p>Hands-on work on Ericsson and ZTE cores; standards-based work (3GPP, IETF, ITU) with other vendors; acceptance evidence for customer sign-off.</p></div>
+      <div><h4>Try first</h4><div class="chips"><a href="tools/cause-decoder/">Cause Decoder</a><a href="tools/sunset-readiness/">Sunset Readiness</a><a href="tools/link-sla/">Link SLA</a><a href="tools/pue-lens/">PUE Lens</a><a href="tools/backup-autonomy/">Backup Autonomy</a></div></div>
+      <div><h4>Proof</h4><p>CS core SME lead in Ericsson Managed Services; ZTE iCX and iMG on TECS; a counter dictionary built from vendor manuals; open-source fixes and a security report upstream.</p></div>
+    </div>
+    <div class="first"><p><b>First step:</b> a one-page scope for one acceptance, migration or RCA backlog, priced before work starts.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20a%20one-page%20scope%20for%20local%20core%20support.">Ask for a scope</a></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-bank" aria-labelledby="t-bank" hidden>
+    <p class="who">Banks, wallets, payment service providers, SACCOs</p>
+    <h3>Since 14 July 2026, eKash links every bank and e-money issuer for transfers and merchant payments: more counterparties to reconcile, every day.<a href="https://techafricanews.com/2026/07/13/rwanda-launches-full-interoperability-on-ekash-national-payment-system/">TechAfrica News, 13 Jul 2026</a></h3>
+    <div class="cols">
+      <div><h4>What I bring</h4><p>18+ years on the networks that carry your payments, OTPs and USSD sessions. I sort the failures by cause.</p></div>
+      <div><h4>Try first</h4><div class="chips"><a href="tools/payment-decoder/">Payment Decoder</a><a href="tools/reconciler/">Reconciler</a><a href="tools/settlement/">Settlement</a><a href="tools/otp-lens/">OTP Lens</a><a href="tools/channel-xray/">Channel X-ray</a><a href="tools/atm-uptime/">ATM Uptime</a><a href="tools/agent-float/">Agent Float</a><a href="tools/sim-swap-window/">SIM-Swap Window</a><a href="tools/par-lens/">PAR Lens</a></div></div>
+      <div><h4>Proof</h4><p>Roaming SMS and OTP loss traced to subscriber state on the HLR and HSS, in public (thread 36930); signalling, Diameter and SMS paths from the core side.</p></div>
+    </div>
+    <div class="first"><p><b>First step:</b> one day of transaction or OTP logs; I return where they fail, why, and the value at stake in 10 working days.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20the%20payment%20tools.">Get a 3-day code</a></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-ins" aria-labelledby="t-ins" hidden>
+    <p class="who">Insurers and brokers</p>
+    <h3>Motor third-party premiums could rise 20-30%: repair costs have more than doubled while tariffs stood still for five years.<a href="https://www.newtimes.co.rw/article/39627/news/rwanda/rising-repair-costs-claims-push-insurers-to-review-motor-premiums/amp">The New Times, 12 Oct 2026</a></h3>
+    <div class="cols">
+      <div><h4>What I bring</h4><p>Loss ratios by segment, claims flagged with the exact row that triggered each flag, and the time each claim takes to settle.</p></div>
+      <div><h4>Try first</h4><div class="chips"><a href="tools/loss-ratio/">Loss Ratio Lens</a><a href="tools/claims-flags/">Claims Flags</a><a href="tools/turnaround/">Turnaround</a><a href="tools/collection-rate/">Collection Rate</a><a href="tools/staffing-lens/">Staffing Lens</a></div></div>
+      <div><h4>Proof</h4><p>Every finding is traced to its source line, and every number is recomputed a second way.</p></div>
+    </div>
+    <div class="first"><p><b>First step:</b> three years of policy and claims rows; segment loss ratios, credibility and the rate change by segment in 10 working days.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20the%20insurance%20tools.">Get a 3-day code</a></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-util" aria-labelledby="t-util" hidden>
+    <p class="who">Power, water and energy companies; industrial parks</p>
+    <h3>On 10 September 2026 senators raised frequent power interruptions after visiting schools and health facilities.<a href="https://www.newtimes.co.rw/article/38862/news/energy/mps-demand-answers-from-reg-over-power-outages/amp">The New Times, 10 Sep 2026</a></h3>
+    <div class="cols">
+      <div><h4>What I bring</h4><p>Reliability indices by feeder, losses split between leaks and metering gaps, and backup sized from measured outages rather than nameplates.</p></div>
+      <div><h4>Try first</h4><div class="chips"><a href="tools/power-reliability/">Power Reliability</a><a href="tools/meter-loss/">Meter Loss</a><a href="tools/water-balance/">Water Balance</a><a href="tools/collection-rate/">Collection Rate</a><a href="tools/backup-autonomy/">Backup Autonomy</a><a href="tools/pue-lens/">PUE Lens</a><a href="tools/fleet-fuel/">Fleet Fuel</a></div></div>
+      <div><h4>Proof</h4><p>IEEE 1366 indices, the IWA water balance and ISO/IEC 30134-2 PUE built into the tools; an energy baseline method sized for a 1,467-site tower estate.</p></div>
+    </div>
+    <div class="first"><p><b>First step:</b> three months of outage or meter records; the feeders, zones or sites to fix first, ranked by hours or cubic metres saved.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20the%20utility%20tools.">Get a 3-day code</a></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-gov" aria-labelledby="t-gov" hidden>
+    <p class="who">Ministries, agencies, digital public services</p>
+    <h3>A digital public service depends on three steps: the SMS code arrives, the API answers and the case is closed.</h3>
+    <div class="cols">
+      <div><h4>What I bring</h4><p>Each step measured, from the SMS gateway to the back office, with a target for each team.</p></div>
+      <div><h4>Try first</h4><div class="chips"><a href="tools/api-health/">API Health</a><a href="tools/otp-lens/">OTP Lens</a><a href="tools/turnaround/">Turnaround</a><a href="tools/staffing-lens/">Staffing Lens</a><a href="tools/channel-xray/">Channel X-ray</a><a href="tools/bypass-lens/">Bypass Lens</a></div></div>
+      <div><h4>Proof</h4><p>Author of a national 5G governance framework submitted to MINICT and MININFRA; a current-state verification matrix across five institutions.</p></div>
+    </div>
+    <div class="first"><p><b>First step:</b> one month of OTP, API or case logs; the bottleneck, its cause and the fix order in 10 working days.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20the%20public-service%20tools.">Get a 3-day code</a></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-move" aria-labelledby="t-move" hidden>
+    <p class="who">Bus operators, logistics, fleets</p>
+    <h3>Weekday bus riders in Kigali rose from about 200,000 to nearly 230,000 after the bus lanes opened.<a href="https://www.newtimes.co.rw/article/35921/news/infrastructure/public-transport-users-up-by-30000-in-less-than-a-month/amp">The New Times, 22 May 2026</a></h3>
+    <div class="cols">
+      <div><h4>What I bring</h4><p>Excess waiting time and bunching per route, the timetable changes that cut them, and fuel that can be traced to the litre.</p></div>
+      <div><h4>Try first</h4><div class="chips"><a href="tools/bus-ontime/">Bus On-Time</a><a href="tools/fleet-fuel/">Fleet Fuel</a><a href="tools/turnaround/">Turnaround</a></div></div>
+      <div><h4>Proof</h4><p>The measure London Buses uses for high-frequency routes (excess wait time), built into the tool and computed from your own departures.</p></div>
+    </div>
+    <div class="first"><p><b>First step:</b> four weeks of departures and GPS data; the dispatch and timetable changes per route in 10 working days.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20the%20transport%20tools.">Get a 3-day code</a></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-inv" aria-labelledby="t-inv" hidden>
+    <p class="who">Development banks, funds, lenders</p>
+    <h3>Technical checks before you fund a tower estate, a fibre route or a fintech.</h3>
+    <div class="cols">
+      <div><h4>What I bring</h4><p>Technical due diligence on telecom, energy and payment assets, and measured baselines that make efficiency and climate finance verifiable.</p></div>
+      <div><h4>Try first</h4><div class="chips"><a href="tools/site-energy/">Site Energy</a><a href="tools/backup-autonomy/">Backup Autonomy</a><a href="tools/par-lens/">PAR Lens</a><a href="tools/collection-rate/">Collection Rate</a><a href="tools/power-reliability/">Power Reliability</a></div></div>
+      <div><h4>Proof</h4><p>Climate-finance briefs for a lender, a development finance institution and a national green fund; 18+ years operating telecom networks.</p></div>
+    </div>
+    <div class="first"><p><b>First step:</b> the data room for one deal; a red-flag memo with evidence references in 10 working days.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20discuss%20technical%20due%20diligence.">Talk about a deal</a></div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-start" aria-labelledby="t-start" hidden>
+    <p class="who">Founders, hubs, accelerator programmes</p>
+    <h3>Answers on connectivity, devices, payments and power, sized for a founder's budget.</h3>
+    <div class="cols">
+      <div><h4>What I bring</h4><p>Fixed-scope diagnostics, a 45-minute clinic with your own export, and hands-on 5G core training with my own lab and tooling.</p></div>
+      <div><h4>Try first</h4><div class="chips"><a href="tools/api-health/">API Health</a><a href="tools/otp-lens/">OTP Lens</a><a href="tools/payment-decoder/">Payment Decoder</a><a href="tools/sunset-readiness/">Sunset Readiness</a><a href="tools/collection-rate/">Collection Rate</a></div></div>
+      <div><h4>Proof</h4><p>14 full cases in a public casebook, 135 public answers and three public corrections.</p></div>
+    </div>
+    <div class="first"><p><b>First step:</b> bring one export to a 45-minute clinic; leave with the answer and what to watch next.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20a%2045-minute%20clinic%20for%20our%20team.">Book a clinic</a></div>
+  </div>
+</section>
+
+<section id="proof">
+  <p class="kicker">Proof</p>
+  <h2>Production figures and public answers</h2>
+  <div class="nums">
+    <div class="num"><b>99.95%</b><span>CS core network availability, sustained on a 1+1 estate</span></div>
+    <div class="num"><b>−35%</b><span>recurring P2/P3 incidents after a process redesign</span></div>
+    <div class="num"><b>665,000</b><span>Erlang of traffic on a 54-node Ericsson CS core</span></div>
+    <div class="num"><b>25,000+</b><span>words of public diagnosis: 135 answers in 56 threads</span></div>
+  </div>
+  <div class="cases">
+    <a class="case" href="https://telecomhall.net/t/36930"><span class="st">Advised</span><span>Roaming subscriber receives no SMS or OTP<em>36930</em></span></a>
+    <a class="case" href="https://telecomhall.net/t/37073"><span class="st c">Narrowed</span><span>Data stops after the 4G to 2G change<em>37073</em></span></a>
+    <a class="case" href="https://telecomhall.net/t/36843"><span class="st c">Corrected</span><span>SRVCC B2 thresholds that did not add up<em>36843</em></span></a>
+    <a class="case" href="https://telecomhall.net/t/36955"><span class="st">Resolved</span><span>Handover fails, re-establishment succeeds<em>36955</em></span></a>
+    <a class="case" href="https://telecomhall.net/t/36820"><span class="st">Answered</span><span>Shortage of NR TDD 5 MHz channels<em>36820</em></span></a>
+    <a class="case" href="https://osmocom.org/issues/7048"><span class="st">Reported</span><span>SIGTRAN security defect in an open-source stack<em>Osmocom #7048</em></span></a>
+  </div>
+</section>
+
+<section id="career">
+  <p class="kicker">Career</p>
+  <h2>Radio to core, operator to vendor, since 2007</h2>
+  <ol class="tl">
+    <li><span class="y">2007–2013</span><b>Switch engineer, core and RF</b><span>MTN Rwanda · Tigo Rwanda</span></li>
+    <li><span class="y">2013–2015</span><b>Standards and international roaming engineer</b><span>Ericsson Rwanda</span></li>
+    <li><span class="y">2015–2023</span><b>Core network engineer, acting operations manager</b><span>Airtel Rwanda</span></li>
+    <li><span class="y">2023–2025</span><b>CS core SME lead, acting operations manager</b><span>Ericsson Managed Services · MTN Rwanda</span></li>
+    <li><span class="y">2025–2026</span><b>Senior core network expert (L6)</b><span>ZTE core · Airtel Rwanda</span></li>
+    <li><span class="y">2026 →</span><b>Independent engineer and builder</b><span>Kigali · worldwide</span></li>
+  </ol>
+</section>
+
+<section id="work">
+  <p class="kicker">Work with me</p>
+  <h2>Trial, fixed-scope work, licence or training</h2>
+  <div class="ladder">
+    <div class="rung"><h3>Trial</h3><p>Three days, free. Ask for a code on WhatsApp and run any tool on your own export; the file never leaves your browser.</p></div>
+    <div class="rung"><h3>Read</h3><p>Your full records, read with evidence: the cause, the fix order and the money at stake. Fixed scope and price, 10 working days.</p></div>
+    <div class="rung"><h3>Licence</h3><p>Keep the tool for your team, set to your thresholds, with a monthly read-out for management.</p></div>
+    <div class="rung"><h3>Train</h3><p>Hands-on 5G core and VoLTE training with my own lab and tooling; days and hours set with each team.</p></div>
+  </div>
+  <h3 id="prices">Fixed prices</h3>
+  <div class="ladder">
+    <div class="rung"><h3>Incident root cause</h3><p><b>RWF 1,500,000</b> · USD 1,000 outside Rwanda. 3 working days: the first deviation on a UTC timeline, the fix with its rollback and the checks that prove it held. <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Incident%20root%20cause%20%28RWF%201%2C500%2C000%29.">Order on WhatsApp</a></p></div>
+    <div class="rung"><h3>VoLTE and 3G switch-off pilot</h3><p><b>RWF 2,500,000</b> · USD 1,700 outside Rwanda. One cluster, 5 working days, read-only; nothing leaves the network. <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20VoLTE%20and%203G%20switch-off%20pilot%20%28RWF%202%2C500%2C000%29.">Order on WhatsApp</a></p></div>
+    <div class="rung"><h3>Energy baseline and MRV</h3><p><b>RWF 5,000,000</b> · USD 3,300 outside Rwanda. Up to 50 sites, 10 working days: a measured energy and emissions baseline per site. <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Energy%20baseline%20and%20MRV%20%28RWF%205%2C000%2C000%29.">Order on WhatsApp</a></p></div>
+    <div class="rung"><h3>5G hands-on training</h3><p><b>RWF 2,000,000</b> · USD 1,300 outside Rwanda. 2 days for up to 12 people, with my own lab and tooling. <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%205G%20hands-on%20training%20%28RWF%202%2C000%2C000%29.">Order on WhatsApp</a></p></div>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <div>
+    <h2>Send your export</h2>
+    <p>WhatsApp <b>+250 788 312 423</b> · call <b>+250 731 000 163</b> · <a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></p>
+  </div>
+  <div class="ctas">
+    <a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20me%20a%203-day%20trial%20code.">WhatsApp for a code</a>
+    <a class="btn ghost" href="tel:+250731000163">Call</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/frutos-kamanzi">LinkedIn</a>
+  </div>
+</div>
+<p class="foot">Prepared by Frutos · Kigali, Rwanda · <a href="tools/">Trial tools</a> · <a href="https://www.upwork.com/freelancers/~018bb6f1b429dae3f6">Upwork</a> · <a href="https://github.com/saano-io">GitHub</a> · © 2026 Frutos Kamanzi · <a href="/privacy/">Privacy</a></p>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, KEY="fk_theme";
+  try{ var t=localStorage.getItem(KEY); if(t==="light"||t==="dark") root.setAttribute("data-theme",t); }catch(e){}
+  document.getElementById("theme").addEventListener("click",function(){
+    var cur=root.getAttribute("data-theme");
+    if(!cur){ cur=window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"; }
+    var next=cur==="light"?"dark":"light"; root.setAttribute("data-theme",next);
+    try{ localStorage.setItem(KEY,next); }catch(e){}
+  });
+  var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
+  function show(btn,focus){
+    tabs.forEach(function(b){
+      var on=b===btn; b.setAttribute("aria-selected",on?"true":"false"); b.tabIndex=on?0:-1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden=!on;
+    });
+    if(focus) btn.focus();
+    try{ history.replaceState(null,"","#"+btn.id.slice(2)); }catch(e){}
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener("click",function(){ show(b,false); });
+    b.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight"){ e.preventDefault(); show(tabs[(i+1)%tabs.length],true); }
+      if(e.key==="ArrowLeft"){ e.preventDefault(); show(tabs[(i-1+tabs.length)%tabs.length],true); }
+    });
+  });
+  var h=(location.hash||"").slice(1);
+  var pick=document.getElementById("t-"+h);
+  if(pick){ show(pick,false); var sec=document.getElementById("for"); if(sec) sec.scrollIntoView(); }
+})();
+(function(){
+  var cv=document.getElementById("hills"), g=cv&&cv.getContext&&cv.getContext("2d"); if(!g) return;
+  var stage=cv.parentNode, gap=document.getElementById("gap"), find=document.getElementById("find");
+  var btn=[].slice.call(document.querySelectorAll("#parts button")), row=[].slice.call(find.querySelectorAll("dl div"));
+  var T={s:document.getElementById("f-state"),a:[ "f-sym","f-dev","f-ev","f-fix" ].map(function(i){return document.getElementById(i);})};
+  var idle=T.a.map(function(e){return e.textContent;});
+  var F=[
+   ["Calls fall back to 3G. No VoLTE call ever starts.","The phone never registers for voice","No SIP REGISTER leaves the phone, so every later step is silent.","Restore the phone's VoLTE setting, register again and place a test call."],
+   ["Calls stall before they ring.","The cell refuses the voice bearer","S1AP E-RAB setup fails: radio resources not available (TS 36.413).","Free room for voice on that cell, then compare setup with last week."],
+   ["The call connects, but one side hears nothing.","Voice packets vanish on one backhaul link","RTP is counted going into the link and is missing at the far end.","Restore the voice priority on that link, then recheck its neighbours."],
+   ["VoLTE calls are rejected during setup.","The policy server refuses the voice media","The refusal is on Rx (TS 29.214), before any voice bearer is built.","Restore the voice policy rule and confirm new calls get a QCI 1 bearer."],
+   ["Some calls end with SIP 503, Service Unavailable.","One voice server refuses calls","The 503 comes from one node. The others answer normally.","Take that server out of the pool, repair it, test it and return it."]];
+  var NAME=["phone","radio","transport","core","voice service"];
+  var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W,H,D,B,S,P,base,lit,N,path,small,parts=[],tw=[];
+  var fault=-1,t0=0,step=-1,auto=!still,next=2.6,turn=[3,1,4,2,0],ti=0,dim=0,vis=true,last=0,clock=0,wave=9;
+  var FEST=Date.now()<1799272800000, bul=[], fw=[], sprite={}, nf=1.2; /* season dressing: ends by itself on 6 January 2027, Kigali time */
+  var R=1; function rnd(){ R=(R*16807)%2147483647; return R/2147483647; }
+  var LB=[.80,.60,.38,.13],LA=[.12,.15,.13,.05],LF=[[.0031,1.1],[.0043,3.9],[.0058,.4],[.0072,2.2]];
+  function ridge(k,x){ var f=LF[k][0]*(small?1.75:1),p=LF[k][1]; return B-S*(LB[k]+LA[k]*(.6*Math.sin(x*f+p)+.28*Math.sin(x*f*2.3+p*2)+.12*Math.sin(x*f*5.1+p*3))); }
+  function hill(c,k,top,bot){ c.beginPath(); c.moveTo(0,H); for(var x=0;x<=W+6;x+=6) c.lineTo(x,ridge(k,x)); c.lineTo(W,H); c.closePath(); var m=B-S*(LB[k]+LA[k]),q=c.createLinearGradient(0,m,0,m+S*.5); q.addColorStop(0,top); q.addColorStop(1,bot); c.fillStyle=q; c.fill(); }
+  function layer(){ var c=document.createElement("canvas"); c.width=W*D; c.height=H*D; var x=c.getContext("2d"); x.scale(D,D); return [c,x]; }
+  function build(){
+    var r=stage.getBoundingClientRect(), q=gap.getBoundingClientRect(); W=Math.round(r.width); H=Math.round(r.height); small=W<700;
+    D=Math.min(window.devicePixelRatio||1,small?2:1.75); cv.width=W*D; cv.height=H*D;
+    B=q.bottom-r.top-10; S=Math.min(q.height*(small?1:1.12),430);
+    P={sky:["#030812","#0A1B38","#1F4066"],h:[["#1D3B5E","#15304F"],["#132A48","#0E203A"],["#0C1D35","#08172B"],["#07111F","#050D1A"]],st:"#8FB4DA",go:"#3FD0FF",hot:"#FF6A5A",ok:"#39D98A",am:"#F5B942",bg:"#050D1A",body:"#10233E"};
+    var a=layer(),c=a[1]; base=a[0]; var b=layer(),l=b[1]; lit=b[0]; R=77;
+    var s=c.createLinearGradient(0,0,0,B-S*.55); s.addColorStop(0,P.sky[0]); s.addColorStop(.6,P.sky[1]); s.addColorStop(1,P.sky[2]); c.fillStyle=s; c.fillRect(0,0,W,H);
+    var gx=W*.74,gy=B-S*.8,gl=c.createRadialGradient(gx,gy,0,gx,gy,S*1.3); gl.addColorStop(0,"rgba(95,170,230,.38)"); gl.addColorStop(1,"rgba(95,170,230,0)"); c.fillStyle=gl; c.fillRect(0,0,W,B);
+    for(var i=0;i<(small?50:130);i++){ c.globalAlpha=.15+rnd()*.5; c.fillStyle="#CFE3FF"; var z=rnd()<.12?1.5:.9; c.fillRect(rnd()*W,rnd()*(B-S*.9),z,z); } c.globalAlpha=1;
+    N=btn.map(function(e,i){ var w=e.getBoundingClientRect(),x=w.left-r.left+w.width/2,k=[3,2,1,3,3][i]; return {x:x,k:k,y:ridge(k,x)}; });
+    var th=S*.44, rh=S*.24, cw=Math.min(118,W/5*.66), ch=Math.min(52,S*.15);
+    hill(c,0,P.h[0][0],P.h[0][1]);
+    hill(c,1,P.h[1][0],P.h[1][1]); mast(c,N[2],rh,1); homes(l,1);
+    hill(c,2,P.h[2][0],P.h[2][1]); mast(c,N[1],th,0); homes(l,2);
+    for(i=0;i<(small?9:24);i++){ var ex=rnd()*W,ek=1+Math.floor(rnd()*2),ey=ridge(ek,ex)+S*.09,er=S*(.2+rnd()*.22),eg=l.createRadialGradient(ex,ey,0,ex,ey,er); eg.addColorStop(0,"rgba(255,170,84,.085)"); eg.addColorStop(1,"rgba(255,176,92,0)"); l.fillStyle=eg; l.fillRect(ex-er,ey-er,er*2,er*2); }
+    hill(c,3,P.h[3][0],P.h[3][1]); homes(l,3);
+    phone(c,N[0]); hall(c,l,N[3],cw,ch,5); hall(c,l,N[4],cw*.72,ch*.8,3);
+    var f=c.createLinearGradient(0,B,0,H); f.addColorStop(0,"rgba(5,13,26,0)"); f.addColorStop(1,P.bg); c.fillStyle=f; c.fillRect(0,B,W,H-B);
+    N[0].p=[N[0].x,N[0].y-22]; N[1].p=[N[1].x,N[1].y-th+8]; N[2].p=[N[2].x,N[2].y-rh+5]; N[3].p=[N[3].x,N[3].y-ch*.55]; N[4].p=[N[4].x,N[4].y-ch*.45];
+    path=[seg(N[0].p,[N[0].x+(N[1].x-N[0].x)*.45,N[1].p[1]-S*.02],N[1].p),seg(N[1].p,[(N[1].x+N[2].x)/2,(N[1].p[1]+N[2].p[1])/2],N[2].p),
+      seg(N[2].p,[N[2].x+(N[3].x-N[2].x)*.18,N[3].p[1]+S*.02],N[3].p),seg(N[3].p,[(N[3].x+N[4].x)/2,Math.max(N[3].y,N[4].y)+S*.05],N[4].p)];
+    parts=[]; var n=small?26:52; for(i=0;i<n;i++) parts.push({s:i/n*4,v:.34+rnd()*.3,d:rnd()<.62?1:-1,j:rnd()*6.3});
+    if(FEST) dress();
+    tw=[]; for(i=0;i<(small?16:40);i++){ var k=1+Math.floor(rnd()*2),x=rnd()*W; tw.push([x,ridge(k,x)+6+rnd()*S*.12,rnd()*6.3]); }
+  }
+  /* season: lights strung on the real shapes of the scene */
+  function glow(col){ if(sprite[col]) return sprite[col]; var c=document.createElement("canvas"); c.width=c.height=64; var x=c.getContext("2d"),q=x.createRadialGradient(32,32,0,32,32,32); q.addColorStop(0,"#fff"); q.addColorStop(.1,col); q.addColorStop(.28,hexa(col,.42)); q.addColorStop(.6,hexa(col,.1)); q.addColorStop(1,hexa(col,0)); x.fillStyle=q; x.fillRect(0,0,64,64); return sprite[col]=c; }
+  function hexa(c,a){ return "rgba("+parseInt(c.slice(1,3),16)+","+parseInt(c.slice(3,5),16)+","+parseInt(c.slice(5,7),16)+","+a+")"; }
+  function dress(){
+    bul=[]; var C=["#FFB648","#FF4B3A","#37D67A","#4FB8FF","#FFD98A"],G="#FFB648",i,j,n,u,x,y,th=S*.44,rh=S*.24,b1=small?3.6:4.6;
+    function add(x,y,c,z,k,u){ bul.push({x:x,y:y,c:glow(c),z:z,k:k,u:u}); }
+    /* radio tower as the tree: a spiral of coloured lights, wider at the base */
+    n=small?46:84; for(i=0;i<n;i++){ u=i/(n-1); var w=(th*.16*(1-u)+2.5),a=u*6.283*6.5; x=N[1].x+Math.sin(a)*w; y=N[1].y+2-u*th*.86; add(x,y,C[i%5],b1*(Math.cos(a)>0?1:.62),1,u); }
+    /* transport mast: gold guy-lines in a cone */
+    [-1,1].forEach(function(s){ for(i=0;i<(small?9:15);i++){ u=i/(small?8:14); add(N[2].x+s*(1-u)*rh*.42,N[2].y+2-u*rh*.95+Math.sin(u*3.14)*rh*.07,G,b1*.85,2,u); } });
+    /* one garland along the call path, hill top to hill top */
+    var pts=[[-10,N[1].y-th*.55],[N[1].x,N[1].y-th*.8],[N[2].x,N[2].y-rh*.8],[N[3].x,N[3].y-S*.17],[N[4].x,N[4].y-S*.26],[W+10,N[4].y-S*.2]], tot=0;
+    for(j=0;j<pts.length-1;j++){ var p=pts[j],q=pts[j+1],dx=q[0]-p[0],m=Math.max(4,Math.round(dx/(small?15:21))),sg=Math.min(S*.12,dx*.16); for(i=0;i<m;i++){ u=i/m; add(p[0]+dx*u,p[1]+(q[1]-p[1])*u+4*sg*u*(1-u),j%2?C[(tot+i)%5]:G,b1*.9,3,(j+u)/(pts.length-1)); } tot+=m; }
+    /* eaves of the core and voice halls */
+    [[N[3],Math.min(118,W/5*.66),Math.min(52,S*.15)],[N[4],Math.min(118,W/5*.66)*.72,Math.min(52,S*.15)*.8]].forEach(function(h){ var m=small?8:13; for(i=0;i<m;i++){ u=i/(m-1); add(h[0].x-h[1]/2-2+(h[1]+4)*u,h[0].y-h[2]+7,C[(i*2)%5],b1*.8,4,u); } });
+    /* lanterns on the near hill */
+    for(i=0;i<(small?7:15);i++){ x=W*(i+.5)/(small?7:15)+Math.sin(i*7)*14; add(x,ridge(3,x)-1,G,b1*1.9,5,(i*.618)%1); }
+  }
+  function star(x,y,r,a,rot){ g.save(); g.translate(x,y); g.rotate(rot||0); g.globalAlpha=a; g.globalCompositeOperation="lighter"; var s=glow("#FFC24A"); g.drawImage(s,-r*4.4,-r*4.4,r*8.8,r*8.8); g.globalCompositeOperation="source-over";
+    for(var i=0;i<10;i++){ var a0=-1.5708+i*.62832,a1=a0+.62832,r0=i%2?r*.42:r,r1=i%2?r:r*.42; g.beginPath(); g.moveTo(0,0); g.lineTo(Math.cos(a0)*r0,Math.sin(a0)*r0); g.lineTo(Math.cos(a1)*r1,Math.sin(a1)*r1); g.closePath(); g.fillStyle=i%2?"#FFF3CF":"#F0A72E"; g.fill(); } g.restore(); }
+  function season(){
+    g.globalCompositeOperation="lighter"; var off=dim>.4&&fault>=0;
+    bul.forEach(function(q,i){ var t=clock,a; if(q.k===1) a=.42+.58*Math.pow(.5+.5*Math.sin(t*2.1-q.u*26),2); else if(q.k===3) a=.38+.62*Math.pow(.5+.5*Math.sin(t*1.5-q.u*34),3); else if(q.k===5) a=.72+.2*Math.sin(t*5+q.u*40)*Math.sin(t*2.3+q.u*9); else a=.5+.5*Math.sin(t*1.8-q.u*9+q.k);
+      if(still) a=.85; if(off&&q.x>N[fault].x+6) a*=1-dim*.86; g.globalAlpha=a; var z=q.z*2.9; g.drawImage(q.c,q.x-z,q.y-z,z*2,z*2); });
+    g.globalAlpha=1; g.globalCompositeOperation="source-over";
+    var ta=off&&fault<1?1-dim*.8:1; star(N[1].x,N[1].y-S*.44-S*.075,S*.042,ta,still?0:Math.sin(clock*.9)*.1); star(N[2].x,N[2].y-S*.24-S*.05,S*.024,off&&fault<2?1-dim*.8:1,0);
+    /* fireworks over the hills, brighter once a fault is fixed */
+    if(still) return; g.globalCompositeOperation="lighter"; g.lineCap="round";
+    fw=fw.filter(function(f){ return clock-f.t<3.1; }); fw.forEach(function(f){ var e=clock-f.t; if(e<.75){ var y=B-S*.5+(f.y-B+S*.5)*(1-Math.pow(1-e/.75,2)); g.globalAlpha=.55; g.drawImage(glow("#FFD98A"),f.x-5,y-5,10,10); return; } e-=.75; var al=Math.max(0,1-e/2.3); if(e<.16){ g.globalAlpha=(1-e/.16)*.5; g.drawImage(glow(f.c),f.x-f.r*1.2,f.y-f.r*1.2,f.r*2.4,f.r*2.4); }
+      for(var i=0;i<f.n;i++){ var a=i/f.n*6.283+f.o,v=f.r*(i%2?1:.66)*(1-Math.exp(-e*2.4)),v0=f.r*(i%2?1:.66)*(1-Math.exp(-Math.max(0,e-.13)*2.4)),d=e*e*S*.028; g.globalAlpha=al*al*(.6+.4*Math.sin(clock*22+i*3)); g.strokeStyle=i%2?f.c:"#FFE9B8"; g.lineWidth=small?1:1.4; g.beginPath(); g.moveTo(f.x+Math.cos(a)*v0,f.y+Math.sin(a)*v0*.96+d*.8); g.lineTo(f.x+Math.cos(a)*v,f.y+Math.sin(a)*v*.96+d); g.stroke(); } });
+    g.globalAlpha=1; g.globalCompositeOperation="source-over";
+  }
+  function launch(hard){ var top=Math.max(46,B-S*1.5),lo=B-S*.92,m=small?1:2; for(var i=0;i<(hard?m+2:1);i++) fw.push({x:W*(small?.12+Math.random()*.76:.44+Math.random()*.5),y:top+Math.random()*Math.max(10,lo-top),r:S*(.13+Math.random()*.11),n:small?22:34,o:Math.random(),t:clock+i*.35,c:["#FFB648","#FF6A5A","#4FD8FF","#5BE39A","#D9A6FF"][Math.floor(Math.random()*5)]}); if(fw.length>7) fw.splice(0,fw.length-7); }
+  function seg(a,m,b){ var o=[]; for(var i=0;i<=30;i++){ var t=i/30,u=1-t; o.push([u*u*a[0]+2*u*t*m[0]+t*t*b[0],u*u*a[1]+2*u*t*m[1]+t*t*b[1]]); } return o; }
+  function at(s){ s=Math.max(0,Math.min(3.9999,s)); var i=Math.floor(s),f=(s-i)*30,j=Math.floor(f),a=path[i][j],b=path[i][j+1]||a; f-=j; return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]; }
+  function homes(c,k){ var n=Math.round(W*(small?.5:.42)*[0,2.3,2.5,.45][k]),cols=["#FFD08A","#FFE7BE","#FFB45C","#DDEBFF"],q;
+    for(q=0;q<n;q++){ var x=rnd()*W,top=ridge(k,x)+3,bot=(k<3?ridge(k+1,x):B+16)-2,deep=Math.pow(rnd(),1.5),y=top+deep*Math.min(bot-top,S*.26); if(y>bot||y<top) continue;
+      if(rnd()<.55){ var st=S*.026*(1+k*.3); y=top+Math.round((y-top)/st)*st+Math.sin(x*.05)*1.4; if(y>bot) continue; }
+      c.globalAlpha=(.3+rnd()*.7)*(k===1?.75:1); c.fillStyle=cols[Math.floor(rnd()*rnd()*4)]; var z=.95+rnd()*k*.5; c.fillRect(x,y,z,z); }
+    c.globalAlpha=1; }
+  function mast(c,n,h,dish){ var x=n.x,y=n.y+3,w=h*(dish?.1:.085),i; c.strokeStyle=P.st; c.lineWidth=small?1.2:1.6; c.lineCap="round"; c.beginPath(); c.moveTo(x-w,y); c.lineTo(x-1.5,y-h); c.moveTo(x+w,y); c.lineTo(x+1.5,y-h);
+    for(i=0;i<7;i++){ var a=i/7,b=(i+1)/7,wa=w*(1-a)+1.5*a,wb=w*(1-b)+1.5*b; c.moveTo(x-wa,y-h*a); c.lineTo(x+wb,y-h*b); c.moveTo(x+wa,y-h*a); c.lineTo(x-wb,y-h*b); } c.stroke();
+    c.fillStyle="#C9DDF2"; c.strokeStyle=P.st; c.lineWidth=1;
+    if(dish){ [-1,1].forEach(function(s){ c.beginPath(); c.ellipse(x+s*7,y-h+6,4,7.5,0,0,7); c.fill(); c.stroke(); }); }
+    else [-8,-1.8,4.6].forEach(function(o){ c.fillRect(x+o,y-h-1,3.6,h*.16); c.strokeRect(x+o,y-h-1,3.6,h*.16); }); }
+  function phone(c,n){ c.save(); c.translate(n.x,n.y-16); c.rotate(-.12); c.fillStyle="#DCEBFB"; rr(c,-9,-17,18,34,4); c.fill(); c.fillStyle="#0C6E9C"; rr(c,-7,-14.5,14,27,2); c.fill(); c.restore(); }
+  function hall(c,l,n,w,h,m){ var x=n.x-w/2,y=n.y-h+8,i,j; c.fillStyle=P.body; c.fillRect(x,y,w,h+10); c.fillStyle="#1D3658"; c.fillRect(x-3,y-4,w+6,5); c.fillStyle="#0A1729";
+    var cw=(w-12)/m; for(i=0;i<m;i++){ c.fillRect(x+7+i*cw,y+7,cw-3,h-6); for(j=0;j<Math.floor((h-10)/5);j++){ l.globalAlpha=.35+rnd()*.65; l.fillStyle=rnd()<.75?"#5BE3FF":"#7CF2B5"; l.fillRect(x+9+i*cw,y+10+j*5,(cw-8)*(.3+rnd()*.7),1.6); } } l.globalAlpha=1; }
+  function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+  function ring(p,r,col,w,a){ g.globalAlpha=a; g.strokeStyle=col; g.lineWidth=w; g.beginPath(); g.arc(p[0],p[1],r,0,7); g.stroke(); g.globalAlpha=1; }
+  function draw(){
+    g.setTransform(D,0,0,D,0,0); g.globalCompositeOperation="source-over"; g.globalAlpha=1; g.drawImage(base,0,0,W,H);
+    var lock=1+fault*.62+.35, e=clock-t0, on=fault>=0, scan=on&&e>.9?Math.min(fault,(e-1)/.62):-1, found=on&&e>=lock, fixed=on&&e>=lock+4.2, i, p;
+    var tgt=on&&!fixed?1:0; dim+=(tgt-dim)*(still?1:.09); if(fixed&&wave>8){ wave=0; if(FEST&&!still) launch(true); } if(!on) wave=9;
+    if(dim>.02){ var xf=fault<0?W:N[fault].x, k=14; for(i=0;i<=k;i++){ var sn=function(v){ return Math.round(Math.max(0,Math.min(W,v))*D)/D; }, x=i===0?0:sn(xf-80+i*10), w=(i===k?W:sn(xf-70+i*10))-x; if(w<=0) continue; g.globalAlpha=1-dim*.88*(i/k); g.drawImage(lit,x*D,0,w*D,H*D,x,0,w,H); } g.globalAlpha=1; }
+    else g.drawImage(lit,0,0,W,H);
+    g.fillStyle="#FFE3B0"; tw.forEach(function(q){ var a=.5+.5*Math.sin(clock*1.7+q[2]); if(fault>=0&&q[0]>N[fault].x) a*=1-dim; g.globalAlpha=a*.9; g.fillRect(q[0]-1,q[1]-1,2.2,2.2); }); g.globalAlpha=1;
+    if(FEST) season();
+    /* the route */
+    for(i=0;i<4;i++){ var cut=dim>.5&&i>=fault; g.strokeStyle=cut?P.hot:P.go; g.globalAlpha=cut?.3:.45; g.lineWidth=i===1?1:1.6; g.setLineDash(i===0?[2,6]:i===1?[9,7]:[]); g.lineDashOffset=-clock*14; g.beginPath(); path[i].forEach(function(q,j){ j?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]); }); g.stroke(); } g.setLineDash([]); g.globalAlpha=1;
+    for(i=0;i<3;i++){ var f=(clock*.45+i/3)%1; if(!(dim>.5&&fault===1)) ring(N[1].p,8+f*S*.2,P.go,1.3,(1-f)*.55); if(!(dim>.5&&fault===0)) ring(N[0].p,6+f*S*.1,P.go,1.2,(1-f)*.5); }
+    g.globalCompositeOperation="lighter"; g.lineCap="round";
+    parts.forEach(function(q){ var s=q.s, hot=false, a=1; if(dim>.4){ var fs=fault+(fault===0?.02:-.04); if(s>fs){ if(q.d>0&&s<fault+.6){ hot=true; s=fs-.02-(q.j%1)*.05; a=.75; } else return; } }
+      var u=at(s),v=at(s-q.d*.055); g.strokeStyle=hot?P.hot:(q.j>4.6?P.ok:P.go); g.globalAlpha=a*.95; g.lineWidth=small?2:2.4; g.beginPath(); if(hot){ var c=clock*9+q.j*3; g.moveTo(u[0]+Math.cos(c)*9,u[1]+Math.sin(c*1.3)*8); g.lineTo(u[0]+Math.cos(c)*9+1,u[1]+Math.sin(c*1.3)*8); } else { g.moveTo(v[0],v[1]); g.lineTo(u[0],u[1]); } g.stroke(); });
+    g.globalAlpha=1; g.globalCompositeOperation="source-over";
+    /* the voice itself: flat when the call is broken */
+    var vx=N[4].x, vy=N[4].p[1]-S*.17, ww=Math.min(76,W/5*.8); g.strokeStyle=dim>.5?P.hot:P.ok; g.lineWidth=2; g.beginPath(); for(i=0;i<=30;i++){ var t=i/30, am=Math.sin(t*3.14)*S*.045*(1-dim)*(.55+.45*Math.sin(clock*2.1)); p=vy+Math.sin(t*23+clock*8)*am+Math.sin(t*11-clock*5)*am*.6; i?g.lineTo(vx-ww/2+t*ww,p):g.moveTo(vx-ww/2,p); } g.stroke();
+    /* the trace */
+    if(scan>=0&&!fixed){ var sx=at(Math.max(.001,scan))[0]; if(!found){ var lg=g.createLinearGradient(sx-46,0,sx+3,0); lg.addColorStop(0,"rgba(63,208,255,0)"); lg.addColorStop(1,"rgba(63,208,255,.34)"); g.fillStyle=lg; g.fillRect(sx-46,B-S*1.12,49,S*1.12+8); g.fillStyle=P.go; g.fillRect(sx+2,B-S*1.12,1.6,S*1.12+8); }
+      for(i=0;i<fault&&i<=scan-.2;i++) tick(N[i].p); }
+    if(found&&!fixed){ var z=N[fault].p, b=1+.12*Math.sin(clock*5), r=(small?19:25)*b, c4=[[-1,-1],[1,-1],[1,1],[-1,1]]; g.strokeStyle=P.am; g.lineWidth=3; c4.forEach(function(d){ g.beginPath(); g.moveTo(z[0]+d[0]*r,z[1]+d[1]*r*.45); g.lineTo(z[0]+d[0]*r,z[1]+d[1]*r); g.lineTo(z[0]+d[0]*r*.45,z[1]+d[1]*r); g.stroke(); }); var pu=(e*.8)%1; ring(z,r*(1+pu*1.3),P.hot,2,(1-pu)*.8); }
+    else if(on&&!found){ var y=(clock*1.3)%1; ring(N[fault].p,10+y*34,P.hot,2.4,1-y); }
+    if(wave<1.6&&fault>=0){ ring(N[fault].p,20+wave*W*.55,P.ok,4*(1.6-wave)/1.6+.5,Math.max(0,(1.6-wave)/1.6)); }
+  }
+  function tick(p){ g.fillStyle=P.ok; g.beginPath(); g.arc(p[0],p[1],9,0,7); g.fill(); g.strokeStyle="#03111F"; g.lineWidth=2.2; g.beginPath(); g.moveTo(p[0]-4,p[1]); g.lineTo(p[0]-1,p[1]+3.2); g.lineTo(p[0]+4.2,p[1]-3.2); g.stroke(); }
+  function say(){ var e=clock-t0, lock=1+fault*.62+.35, s=e<.9?0:e<lock?1:e<lock+1.1?2:e<lock+2.2?3:e<lock+4.2?4:5; if(s===step) return; step=s;
+    T.s.textContent=["The call just broke.","Tracing it from the phone onward…","Found it: "+NAME[fault]+".","Checking the evidence.","Cause proven. Applying the fix.","Fixed. The call is back up."][s];
+    find.setAttribute("data-s",["broken","trace","found","found","found","ok"][s]);
+    if(s===0) T.a.forEach(function(x,i){ x.textContent=i?idle[i]:F[fault][0]; row[i].className=(i===1?"hit ":"")+(i?"":"on"); });
+    [2,3,4].forEach(function(n,i){ if(s>=n){ T.a[i+1].textContent=F[fault][i+1]; row[i+1].className=(i===0?"hit ":"")+"on"; } });
+    btn.forEach(function(b,i){ b.setAttribute("aria-pressed",i===fault?"true":"false"); b.className=i===fault&&s===5?"ok":""; }); }
+  function hit(i){ fault=i; t0=clock; step=-1; wave=9; if(still){ t0=clock-(1+i*.62+.35+3); say(); [2,3,4].forEach(function(n,j){ T.a[j+1].textContent=F[i][j+1]; row[j+1].className=(j===0?"hit ":"")+"on"; }); T.a[0].textContent=F[i][0]; row[0].className="on"; dim=1; draw(); } else say(); }
+  btn.forEach(function(b,i){ b.addEventListener("click",function(){ auto=false; find.setAttribute("aria-live","polite"); hit(i); if(find.scrollIntoView) find.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"}); }); });
+  function loop(ts){ requestAnimationFrame(loop); if(!vis||document.hidden){ last=ts; return; } var dt=(ts-last)/1000; if(dt<(small?.03:.015)) return; last=ts; dt=Math.min(dt,.06); clock+=dt; wave+=dt*1.1;
+    parts.forEach(function(q){ q.s+=q.d*q.v*dt; if(q.s>4) q.s=0; if(q.s<0) q.s=4; });
+    if(FEST&&clock>nf){ launch(false); nf=clock+2.6+Math.random()*2.4; }
+    if(auto&&clock>next){ hit(turn[ti++%5]); next=clock+13; } if(fault>=0) say(); draw(); }
+  var rz; function again(){ clearTimeout(rz); rz=setTimeout(function(){ var w=stage.clientWidth; if(w!==W||Math.abs(stage.clientHeight-H)>2){ build(); draw(); } },120); }
+  function start(){ build(); if(still) hit(3); else { requestAnimationFrame(function(t){ last=t; loop(t); }); } draw(); }
+  if(window.ResizeObserver) new ResizeObserver(again).observe(stage); else addEventListener("resize",again);
+  if(window.IntersectionObserver) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; }).observe(stage);
+  start();
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
