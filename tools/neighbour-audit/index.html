@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Neighbour Audit · Radio KPI and optimisation tools</title>
+<meta name="description" content="Checks every handover relation between your cells and gives you two lists: relations to add and relations to delete. Each line carries the distance and the handover figures that put it there. Free in your browser on sample data or your own files.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/neighbour-audit/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/neighbour-audit/"><meta property="og:title" content="SAANO Neighbour Audit"><meta property="og:description" content="Checks every handover relation between your cells and gives you two lists: relations to add and relations to delete. Each line carries the distance and the handover figures that put it there. Free in your browser on sample data or your own files."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#0E7490;--ad:#35D3EC}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Neighbour Audit","url":"https://saano-io.pages.dev/tools/neighbour-audit/","description":"Checks every handover relation between your cells and gives you two lists: relations to add and relations to delete. Each line carries the distance and the handover figures that put it there. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="neighbour-audit" data-code="OP-03" data-name="Neighbour Audit" data-accent="#0E7490" data-layout="console" data-tiles="rules" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-op">Radio performance</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">OP-03 · Radio performance</p>
+<h1><span>SAANO</span> Neighbour Audit</h1><p class="val">Checks every handover relation between your cells and gives you two lists: relations to add and relations to delete. Each line carries the distance and the handover figures that put it there.</p><p class="who">For optimisation engineers who own the neighbour tables.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the neighbour relations of the area, the position and azimuth of each cell, and two weeks of handover statistics for each relation. A second statistics file with the drops of each cell helps to confirm a missing neighbour.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Cells matched by identity</b><span></span></li><li><b>Distances computed</b><span></span></li><li><b>Both directions joined</b><span></span></li><li><b>Findings classified</b><span></span></li><li><b>Adds and deletes cited</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A relation with no statistics in the files is listed as unobserved and stays in the network. Without any statistics, only the missing pairs that face each other at close range are found.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Neighbour relations:</b> CSV or Excel: source cell, target cell, one row for each direction, all layers</li><li><b>Per-relation handover statistics (optional):</b> CSV or Excel: date, source cell, target cell, attempts, successes, ping-pong returns, too early, too late. Cell drops go in a second file.</li><li><b>Site coordinates and azimuths:</b> CSV: site, cell, latitude, longitude, azimuth</li><li><b>Your settings:</b> facing distance, too far, ping-pong share, handovers that count, too-late share, lowest success rate</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Neighbour Adds (CSV):</b> The relations to create, one direction for each line, with the reason, the distance and the evidence.</li><li><b>Neighbour Deletes (CSV):</b> The relations to remove, with attempts, successes and days, so that each one can be defended.</li><li><b>Findings Map (PNG, KML):</b> The findings drawn between the cells, as a picture or for a map program.</li><li><b>PingPong Timing (XLSX):</b> Relations that bounce back or hand over too late, with the shares in both directions.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>When a neighbour table is full and something has to go before a new site can be added.</li><li>After a new site or a swap, to find the pairs that face each other and were never defined.</li><li>When drops gather at the border between two cells and nobody can say why.</li><li>To prepare one change request with adds, deletes and timing work in a single evening.</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Facing means that each azimuth points within 45 degrees of the other cell. Hills and buildings between the two are not known to the tool.</li><li>A missing pair is listed when the two cells are close, or when one of them drops at least one and a half times as much as the median cell.</li><li>An unused relation may be there for a neighbour that is switched off for now. Look at the site list before you delete.</li><li>It names what to change and why. The timing values themselves come from your vendor's documentation for that release.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/36300.htm" target="_blank" rel="noopener">3GPP TS 36.300</a>: what a too early and a too late handover are in LTE</li><li>Distances and shares that decide a finding are your settings.</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Neighbour%20Audit%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/5g-nsa-analyser/">SAANO 5G NSA Analyser<small>Follows each 5G phone on an LTE cell through the steps that should give it 5G, and counts where it is lost. The cells to fix come out as two lists, one for the LTE team and one for the 5G team.</small></a></li><li><a href="/tools/interference-hunter/">SAANO Interference Hunter<small>Finds the cells with high uplink interference and says what kind it is: a source outside your network, a bad connector or antenna (PIM), or your own neighbouring cells. For an outside source it also estimates where to search.</small></a></li><li><a href="/tools/overshoot-finder/">SAANO Overshoot Finder<small>Finds cells that serve phones far behind the neighbouring sites, from the timing advance your network already measures. For each one it proposes a downtilt and shows where the edge of the cell should move.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="twin ring flow" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

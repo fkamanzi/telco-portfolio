@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Link Budget · RF planning tools</title>
+<meta name="description" content="Works out how far a cell reaches on each band, outdoors, in a car and indoors, and whether the uplink or the downlink runs out first. Free in your browser on sample data or your own files.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/link-budget/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/link-budget/"><meta property="og:title" content="SAANO Link Budget"><meta property="og:description" content="Works out how far a cell reaches on each band, outdoors, in a car and indoors, and whether the uplink or the downlink runs out first. Free in your browser on sample data or your own files."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#3E6070;--ad:#A5CFE2}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Link Budget","url":"https://saano-io.pages.dev/tools/link-budget/","description":"Works out how far a cell reaches on each band, outdoors, in a car and indoors, and whether the uplink or the downlink runs out first. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="link-budget" data-code="RF-02" data-name="Link Budget" data-accent="#3E6070" data-layout="bench" data-tiles="cap" data-type="cond">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-rf">Radio planning</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">RF-02 · Radio planning</p>
+<h1><span>SAANO</span> Link Budget</h1><p class="val">Works out how far a cell reaches on each band, outdoors, in a car and indoors, and whether the uplink or the downlink runs out first.</p><p class="who">For radio planners and for whoever must defend a site count.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the radio and antenna datasheets, the cable runs, your planning margins and, if you have one, a drive test. Values are read from the datasheets with their page, and the drive test corrects the propagation model before any range is quoted.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Sources recorded</b><span></span></li><li><b>Units checked</b><span></span></li><li><b>Budget computed</b><span></span></li><li><b>Model calibrated</b><span></span></li><li><b>Range quoted</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A term without a value leaves its band incomplete, and a term without a source is listed. Without a drive test the ranges are marked indicative.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Radio and antenna datasheets:</b> PDF, Word or text: output power, noise figure, antenna gain with its frequency range</li><li><b>Cable runs and losses (optional):</b> CSV or Excel, one row per cell: band, latitude, longitude, antenna height, azimuth, feeder length, loss per 100 m, jumper and connector loss</li><li><b>Planning margins:</b> CSV or Excel, one row per term: term, band, link, value, unit, source</li><li><b>Drive test for calibration (optional):</b> Latitude, longitude, EARFCN, serving cell, RSRP</li><li><b>Your settings:</b> cell-edge reliability, environment</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Link Budget All Bands (XLSX):</b> One sheet per band with live formulas: change a term and the path loss follows.</li><li><b>Range Table (CSV):</b> Range and path loss per band, outdoors, in a car and indoors.</li><li><b>Limiting Link Summary (PDF):</b> One page per band: the limiting link term by term, with sources.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>When a new band or radio is chosen and the site count must be defended</li><li>To see whether more base station power would help, or whether the phone is the limit</li><li>To tune the planning model of a town with one afternoon of driving</li><li>To check a vendor's coverage claim term by term</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>One range per band stands for a typical cell with the median height and cable loss. It is not a map: hills and buildings are in the margin, not in the picture.</li><li>Above 1500 MHz the suburban and rural choice changes nothing, because the COST-231 model is an urban one.</li><li>Datasheet reading looks for plain lines of text. A value inside a drawing or a scanned page is not found.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.itu.int/rec/R-REC-P.1546/en" target="_blank" rel="noopener">ITU-R P.1546 and the Okumura-Hata model</a>: path loss below 1500 MHz</li><li>COST Action 231 final report: the Hata model extended to 2000 MHz</li><li><a href="https://www.3gpp.org/dynareport/38901.htm" target="_blank" rel="noopener">3GPP TR 38.901</a>: urban macro path loss above 2000 MHz</li><li><a href="https://www.3gpp.org/dynareport/36101.htm" target="_blank" rel="noopener">3GPP TS 36.101</a>: LTE bands and phone power class</li><li><a href="https://www.3gpp.org/dynareport/38101-1.htm" target="_blank" rel="noopener">3GPP TS 38.101-1</a>: 5G bands below 7 GHz</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Link%20Budget%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/coverage-prediction/">SAANO Coverage Prediction<small>Draws the coverage your sites should give, square by square, tunes it on a drive test, and lists the gaps with the number of users inside each one.</small></a></li><li><a href="/tools/user-coverage-map/">SAANO User Coverage Map<small>Maps the signal that customers' phones really measured, indoors and out, and ranks the weak and the overlapping areas by the number of users inside.</small></a></li><li><a href="/tools/new-site-ranker/">SAANO New Site Ranker<small>Ranks your candidate sites by the coverage gap each would close, the load it would take off full cells and the complaints around it, and shows what each score is made of.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="wave bolt burst" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

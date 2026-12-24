@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Acceptance Check · Radio KPI and optimisation tools</title>
+<meta name="description" content="Checks every cell against your own acceptance rules after a swap, an upgrade or a new release. You see which cells pass, which ones hold the sign-off, and the counters behind each failure. Free in your browser on sample data or your own files.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/acceptance-check/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/acceptance-check/"><meta property="og:title" content="SAANO Acceptance Check"><meta property="og:description" content="Checks every cell against your own acceptance rules after a swap, an upgrade or a new release. You see which cells pass, which ones hold the sign-off, and the counters behind each failure. Free in your browser on sample data or your own files."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#5C6B12;--ad:#CBDD5C}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Acceptance Check","url":"https://saano-io.pages.dev/tools/acceptance-check/","description":"Checks every cell against your own acceptance rules after a swap, an upgrade or a new release. You see which cells pass, which ones hold the sign-off, and the counters behind each failure. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="acceptance-check" data-code="OP-08" data-name="Acceptance Check" data-accent="#5C6B12" data-layout="ledger" data-tiles="tint" data-type="plain">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-op">Radio performance</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">OP-08 · Radio performance</p>
+<h1><span>SAANO</span> Acceptance Check</h1><p class="val">Checks every cell against your own acceptance rules after a swap, an upgrade or a new release. You see which cells pass, which ones hold the sign-off, and the counters behind each failure.</p><p class="who">For the people who sign, or refuse to sign, an acceptance certificate.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the counters from two weeks before the work and two weeks after it, the acceptance rules, and the list that links old cell names to new ones. Only weekdays and hours that exist on both sides are compared, and each vendor's figures are worked out with the formula you give for that vendor.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Cells mapped</b><span></span></li><li><b>Weekdays matched</b><span></span></li><li><b>Criteria applied</b><span></span></li><li><b>Fails explained</b><span></span></li><li><b>Report built</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> When a period is shorter than the days you ask for, the values are shown and the result waits. A cell with too few samples is marked as not assessed, never as passed.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>PM before the change:</b> 3GPP XML or CSV, hourly or every 15 minutes, two full weeks</li><li><b>PM after the change:</b> 3GPP XML or CSV with the counters your formulas use, two full weeks</li><li><b>Acceptance criteria:</b> CSV or Excel: KPI, vendor, formula, unit, better (higher or lower), rule. A rule reads like &gt;= 99 and before - 0.5, or before - 5 %.</li><li><b>Cell list and old-to-new map (optional):</b> CSV or Excel: old cell, new cell, cluster, site. Leave the old cell empty for a new one.</li><li><b>Your settings:</b> minimum samples, days per window, settling days</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Acceptance Report (PDF, DOCX):</b> The result, the rules, the comparison and one section for each failure, ready to attach to the acceptance certificate.</li><li><b>Pass Fail Per Cell (XLSX):</b> All cells and all rules with values before and after, the limit and the headroom.</li><li><b>Vendor Fix List (XLSX, CSV):</b> Only the failures, with counters, worst hours and the first thing to check.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>When the swap team asks for a signature and the contract sets levels for each cell.</li><li>After a software upgrade, to see if any cell became worse than its own past.</li><li>When old and new equipment name their counters differently and the figures must still be comparable.</li><li>In a dispute with a supplier: both sides can repeat the same calculation from the same files.</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It applies your rules and your formulas. A wrong formula gives a wrong result, so read the table Criteria, as applied.</li><li>A cell that carries more traffic than before can lose throughput without any fault. Compare the load before you blame the equipment.</li><li>Not assessed means that nobody has shown that the cell is good. Test those cells by hand.</li><li>The 95 % test tells a real change from daily scatter. It is information only and never changes a pass or a fail.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/32435.htm" target="_blank" rel="noopener">3GPP TS 32.435</a>: the XML format of the counter files</li><li>The acceptance rules are yours; none is built in.</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Acceptance%20Check%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/volte-end-to-end/">SAANO VoLTE End-to-End<small>Takes every dropped voice call of a week and says on which side it was lost: radio, packet core, IMS or the phone itself. Each team gets its own list, with the worst cells or nodes first.</small></a></li><li><a href="/tools/call-failure-explorer/">SAANO Call Failure Explorer<small>Searches two weeks of voice calls for failures that have something in common: the same cell, the same phone model, the same software or the same street. The patterns are ranked by how many failures would go away if you fixed them.</small></a></li><li><a href="/tools/kpi-dashboard/">SAANO KPI Dashboard<small>Works out your KPIs for every cell, site and cluster with your own formulas, then ranks today's cells against their own last seven days. The cell at the top of the list is the one that got worse the most.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="zig bars tick" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

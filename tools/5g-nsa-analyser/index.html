@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO 5G NSA Analyser · Radio KPI and optimisation tools</title>
+<meta name="description" content="Follows each 5G phone on an LTE cell through the steps that should give it 5G, and counts where it is lost. The cells to fix come out as two lists, one for the LTE team and one for the 5G team. Free in your browser on sample data or your own files.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/5g-nsa-analyser/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/5g-nsa-analyser/"><meta property="og:title" content="SAANO 5G NSA Analyser"><meta property="og:description" content="Follows each 5G phone on an LTE cell through the steps that should give it 5G, and counts where it is lost. The cells to fix come out as two lists, one for the LTE team and one for the 5G team. Free in your browser on sample data or your own files."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#7A5A00;--ad:#F0C64A}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO 5G NSA Analyser","url":"https://saano-io.pages.dev/tools/5g-nsa-analyser/","description":"Follows each 5G phone on an LTE cell through the steps that should give it 5G, and counts where it is lost. The cells to fix come out as two lists, one for the LTE team and one for the 5G team. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="5g-nsa-analyser" data-code="OP-04" data-name="5G NSA Analyser" data-accent="#7A5A00" data-layout="paper" data-tiles="boxed" data-type="plain">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-op">Radio performance</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">OP-04 · Radio performance</p>
+<h1><span>SAANO</span> 5G NSA Analyser</h1><p class="val">Follows each 5G phone on an LTE cell through the steps that should give it 5G, and counts where it is lost. The cells to fix come out as two lists, one for the LTE team and one for the 5G team.</p><p class="who">For LTE and 5G optimisation teams in networks where 5G is added to an LTE anchor.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the performance counters of the LTE cells that act as anchors, those of the 5G cells, and the lists of relations and X2 links. A phone must report the 5G cell, be accepted by the 5G node and get through random access before it carries traffic there.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Anchor and NR joined</b><span></span></li><li><b>Time to UTC</b><span></span></li><li><b>Causes decoded</b><span></span></li><li><b>Step per failure</b><span></span></li><li><b>Side assigned</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> When a counter group is not in the export, the page names the group to add and that step stays uncounted. Without the 5G cell file, the losses are counted on the LTE side only.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Anchor PM:</b> 3GPP XML or CSV, every hour: 5G-capable phones, B1 reports, 5G additions tried, done and failed by cause, traffic on LTE and on 5G</li><li><b>NR cell PM (optional):</b> The same hours: addition requests and rejections, random access, releases, traffic</li><li><b>Relations and X2 links (optional):</b> CSV or Excel, two tables: anchor cell with NR cell, and eNB with gNB for the X2 links. Add eNB and gNB columns to the first when cell names do not start with the node number.</li><li><b>Your settings:</b> window, loss that lists a cell</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Anchor Side Fixes (XLSX):</b> LTE cells with the step that loses phones, how many, why and what to check.</li><li><b>NR Side Fixes (XLSX):</b> 5G cells that refuse, fail random access or drop the 5G leg, with their counts.</li><li><b>NR Traffic Share (PNG):</b> The share of anchor traffic carried on 5G, day by day, as a picture.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>When customers see the 5G icon but the traffic on the 5G layer stays low.</li><li>To stop the discussion between the LTE and the 5G team: each lost phone is counted on one side only.</li><li>After new 5G sites are launched, to find anchors that were never given a relation or an X2 link.</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It covers 5G that is anchored on LTE (option 3). Standalone 5G has other steps and other counters.</li><li>Without eNB and gNB columns, a cell is matched to its node by number: cell 1011 belongs to node 101.</li><li>Counters are recognised by their names. Read the steps under How it works to see how many were found.</li><li>It counts events, not people: one phone that tries ten times is ten attempts.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/37340.htm" target="_blank" rel="noopener">3GPP TS 37.340</a>: how a 5G node is added to an LTE connection, step by step</li><li><a href="https://www.3gpp.org/dynareport/36331.htm" target="_blank" rel="noopener">3GPP TS 36.331</a>: the B1 measurement report</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%205G%20NSA%20Analyser%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/interference-hunter/">SAANO Interference Hunter<small>Finds the cells with high uplink interference and says what kind it is: a source outside your network, a bad connector or antenna (PIM), or your own neighbouring cells. For an outside source it also estimates where to search.</small></a></li><li><a href="/tools/overshoot-finder/">SAANO Overshoot Finder<small>Finds cells that serve phones far behind the neighbouring sites, from the timing advance your network already measures. For each one it proposes a downtilt and shows where the edge of the cell should move.</small></a></li><li><a href="/tools/capacity-forecast/">SAANO Capacity Forecast<small>Tells you when each cell will be full, from the way its busy hour has grown so far. The upgrade list comes in date order, with the last day on which each upgrade can be ordered.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="swell page bunch" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
