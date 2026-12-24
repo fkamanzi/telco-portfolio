@@ -1,0 +1,101 @@
+/* PT-07 Hot Spot Lens */
+(function () {
+  /* sample: 210 made-up sites around a town, with two real clusters, one good cluster and three lone bad sites */
+  function sample() {
+    const r = TK.rng(5707), rows = ["site,latitude,longitude,drop_rate_pct,dl_mbps"], la0 = -1.72, lo0 = 29.42, km = 1 / 111.2, S = [];
+    while (S.length < 210) { const town = r() < 0.62, x = town ? r.norm(0, 3.4) : (r() - 0.5) * 26, y = town ? r.norm(0, 2.8) : (r() - 0.5) * 18; if (Math.abs(x) > 13 || Math.abs(y) > 9 || S.some((s) => Math.hypot(s.x - x, s.y - y) < 0.45)) continue; S.push({ x, y }); }
+    const lone = [31, 88, 140];
+    S.forEach((s, i) => { const d = (a, b, q) => Math.exp(-((s.x - a) ** 2 + (s.y - b) ** 2) / (2 * q * q)); let v = 0.7 + r.norm(0, 0.17) + 1.05 * d(-4.2, 2.6, 1.3) + 0.75 * d(5.2, -3.4, 1.5) - 0.42 * d(1.2, 4.6, 1.6); if (lone.includes(i)) v += 1.5 + r() * 0.4; v = Math.max(0.08, v); rows.push([`S${701 + i}`, (la0 + s.y * km).toFixed(5), (lo0 + (s.x * km) / Math.cos((la0 * Math.PI) / 180)).toFixed(5), v.toFixed(3), Math.max(2, 26 - 7 * v + r.norm(0, 3)).toFixed(1)].join(",")); });
+    return { sites: [{ name: "site_kpi_with_coordinates.csv", data: rows.join("\n") }] };
+  }
+  /* two-sided p-value of a normal score: a series near the middle, a continued fraction in the tails */
+  const pval = (z) => { const x = Math.abs(z) / Math.SQRT2; if (x < 2.5) { let t = x, s = x; for (let n = 1; n < 80; n++) { t *= (-x * x) / n; s += t / (2 * n + 1); } return Math.max(0, 1 - (2 / Math.sqrt(Math.PI)) * s); } let f = 0; for (let k = 60; k > 0; k--) f = k / 2 / (x + f); return Math.exp(-x * x) / Math.sqrt(Math.PI) / (x + f); };
+  async function run(ctx) {
+    const o = ctx.opts; ctx.step(0, "run");
+    if (!ctx.files.sites.length) ctx.fail("A table of sites with coordinates and a KPI is needed.", [{ what: "Site KPIs", how: "One row per site or cell: name, latitude, longitude and one or more KPI columns." }]);
+    if (!(o.km > 0)) ctx.fail("The neighbour distance must be above zero.", [{ what: "Neighbours within", how: "About twice the usual distance between sites." }]);
+    const raw = new Map(); let bad = 0, kpi = "", choices = [];
+    for (const f of ctx.files.sites) {
+      const t = await f.table(), i = { s: t.idx([/^(site|cell|node|name|ne)/i, /site|cell/i]), la: t.idx([/^lat/i, /lat/i]), lo: t.idx([/^(lon|lng)/i, /lon/i]) };
+      const nums = t.headers.map((h, k) => [h, k]).filter(([h, k]) => ![i.s, i.la, i.lo].includes(k) && t.rows.slice(0, 40).some((x) => Number.isFinite(TK.num(x[k])))), want = String(o.kpi || "").toLowerCase(), pick = want ? nums.find(([h]) => h.toLowerCase() === want) || nums.find(([h]) => h.toLowerCase().includes(want)) : nums[0];
+      if (i.s < 0 || i.la < 0 || i.lo < 0) ctx.fail(`${f.name} lacks a site, latitude or longitude column.`, [{ what: "Columns", how: "site, latitude, longitude, then KPI columns. Found: " + t.headers.join(", ") }]);
+      if (!pick) ctx.fail(want ? `No KPI column is called ${o.kpi}.` : `${f.name} has no KPI column with numbers.`, [{ what: "KPI column", how: `Columns with numbers: ${nums.map((x) => x[0]).join(", ") || "none"}.` }]);
+      kpi = pick[0]; choices = nums.map((x) => x[0]);
+      t.rows.forEach((x) => { const la = TK.num(x[i.la]), lo = TK.num(x[i.lo]), v = TK.num(x[pick[1]]), s = String(x[i.s]).trim(); if (!s || !(Math.abs(la) <= 90) || !(Math.abs(lo) <= 180) || (la === 0 && lo === 0) || !Number.isFinite(v)) { bad++; return; } if (!raw.has(s)) raw.set(s, { id: s, la, lo, vs: [] }); raw.get(s).vs.push(v); });
+    }
+    const xs = Array.from(raw.values()), n = xs.length; if (n < 30) ctx.fail(`${n === 1 ? "Only 1 site has" : `Only ${n} sites have`} coordinates and a value; the statistic needs thirty or more.`, [{ what: "Sites", how: "Bring a whole town or region, the ordinary sites included: they define what is usual." }]);
+    const sg = o.bad === "low" ? -1 : 1; xs.forEach((x) => { x.v = TK.mean(x.vs); x.y = sg * x.v; });
+    ctx.step(0, bad ? "warn" : "ok", `${n} sites with ${kpi}${bad ? `, ${bad} rows without a value or a place left out` : ""}`);
+    const mu = TK.mean(xs.map((x) => x.y)), S = Math.sqrt(TK.mean(xs.map((x) => x.y * x.y)) - mu * mu); if (!(S > 1e-12)) ctx.fail(`${kpi} has the same value on every site.`, [{ what: "KPI column", how: "Choose a KPI that differs from site to site." }]);
+    /* neighbours through a grid of squares as wide as the distance, so large networks stay quick */
+    const st = o.km / 111, laMax = Math.max(...xs.map((x) => Math.abs(x.la))), sl = st / Math.max(0.05, Math.cos((Math.min(85, laMax) * Math.PI) / 180)), grid = new Map(), key = (a, b) => a + ":" + b;
+    xs.forEach((x, k) => { x.k = k; x.g = [Math.floor(x.la / st), Math.floor(x.lo / sl)]; const q = key(...x.g); if (!grid.has(q)) grid.set(q, []); grid.get(q).push(x); });
+    xs.forEach((x) => { x.nb = []; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) (grid.get(key(x.g[0] + a, x.g[1] + b)) || []).forEach((q) => { if (TK.haversine(x.la, x.lo, q.la, q.lo) <= o.km) x.nb.push(q); }); });
+    xs.forEach((x) => { const w = x.nb.length, d = S * Math.sqrt((n * w - w * w) / (n - 1)); x.z = d > 0 ? (TK.sum(x.nb.map((q) => q.y)) - mu * w) / d : 0; x.p = pval(x.z); x.own = (x.y - mu) / S; x.nm = TK.mean(x.nb.filter((q) => q !== x).map((q) => q.v)); });
+    ctx.step(1, "ok", `Gi* worked out with ${TK.fmt(TK.median(xs.map((x) => x.nb.length - 1)))} neighbours for a typical site`);
+    /* many sites, many tests: Benjamini and Hochberg */
+    const ord = TK.sortBy(xs, (x) => x.p); let cut = -1; ord.forEach((x, i) => { if (x.p <= ((i + 1) / n) * (o.fdr / 100)) cut = i; }); const pc = cut < 0 ? 0 : ord[cut].p;
+    xs.forEach((x) => { const sig = cut >= 0 && x.p <= pc && x.nb.length > 1; x.c = sig ? (x.z > 0 ? "hot" : "good") : "none"; }); xs.forEach((x) => { x.lone = x.c !== "hot" && x.own >= o.lone; });
+    const naive = xs.filter((x) => x.p < 0.05).length, groups = [], seen = new Set();
+    xs.filter((x) => x.c === "hot").forEach((x) => { if (seen.has(x)) return; const g = [x]; seen.add(x); for (let i = 0; i < g.length; i++) g[i].nb.forEach((q) => { if (q.c === "hot" && !seen.has(q)) { seen.add(q); g.push(q); } }); groups.push(g); });
+    const hot = groups.map((g) => { const top = TK.sortBy(g, (x) => x.z, true); return { xs: top, n: g.length, la: TK.mean(g.map((x) => x.la)), lo: TK.mean(g.map((x) => x.lo)), v: TK.mean(g.map((x) => x.v)), z: top[0].z, top: top[0] }; }).sort((a, b) => b.n - a.n || b.z - a.z); hot.forEach((h, i) => { h.id = String.fromCharCode(65 + (i % 26)); h.xs.forEach((x) => { x.h = h.id; }); });
+    const lone = TK.sortBy(xs.filter((x) => x.lone), (x) => x.own, true), good = xs.filter((x) => x.c === "good").length;
+    ctx.step(2, hot.length ? "warn" : "ok", `${hot.length} hot cluster${hot.length === 1 ? "" : "s"} and ${lone.length} lone bad site${lone.length === 1 ? "" : "s"}`);
+    return { xs, n, kpi, choices, sg, mean: sg * mu, S, km: o.km, fdr: o.fdr, lim: o.lone, pc, naive, hot, lone, good, nHot: xs.filter((x) => x.c === "hot").length };
+  }
+  const nv = (v) => TK.fmt(v, Math.abs(v) >= 100 ? 0 : 2);
+  /* own picture: the map with a lens on each cluster */
+  function lens(res, pick) {
+    const w = 940, h = 560, pad = 40, xs = res.xs, la0 = Math.min(...xs.map((x) => x.la)), la1 = Math.max(...xs.map((x) => x.la)), lo0 = Math.min(...xs.map((x) => x.lo)), lo1 = Math.max(...xs.map((x) => x.lo)), kx = Math.cos(((la0 + la1) * Math.PI) / 360), sc = Math.min((w - 2 * pad) / ((lo1 - lo0) * kx || 0.01), (h - 2 * pad - 30) / (la1 - la0 || 0.01)), ox = (w - (lo1 - lo0) * kx * sc) / 2, oy = (h - 30 - (la1 - la0) * sc) / 2, X = (x) => ox + (x.lo - lo0) * kx * sc, Y = (x) => h - 30 - oy - (x.la - la0) * sc, kmPx = sc / 111.2;
+    let g = `<rect width="${w}" height="${h - 30}" rx="10" fill="var(--mapbg)"/>`;
+    res.hot.forEach((c) => { const p = { la: c.la, lo: c.lo }, r = Math.max(26, ...c.xs.map((x) => Math.hypot(X(x) - X(p), Y(x) - Y(p)) + 15)), a = Math.PI / 4; g += `<circle cx="${X(p).toFixed(1)}" cy="${Y(p).toFixed(1)}" r="${r.toFixed(1)}" fill="var(--red)" fill-opacity=".08" stroke="var(--ink)" stroke-width="3"/><line x1="${(X(p) + r * Math.cos(a)).toFixed(1)}" y1="${(Y(p) + r * Math.sin(a)).toFixed(1)}" x2="${(X(p) + (r + 26) * Math.cos(a)).toFixed(1)}" y2="${(Y(p) + (r + 26) * Math.sin(a)).toFixed(1)}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>`; });
+    if (pick) { g += `<circle cx="${X(pick).toFixed(1)}" cy="${Y(pick).toFixed(1)}" r="${(res.km * kmPx).toFixed(1)}" fill="var(--teal)" fill-opacity=".1" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 4"/>`; pick.nb.forEach((q) => { g += `<line x1="${X(pick).toFixed(1)}" y1="${Y(pick).toFixed(1)}" x2="${X(q).toFixed(1)}" y2="${Y(q).toFixed(1)}" stroke="var(--teal)" stroke-width="1.2"/>`; }); }
+    TK.sortBy(xs, (x) => (x.lone ? 3 : x.c === "hot" ? 2 : x.c === "good" ? 1 : 0)).forEach((x) => { const cx = X(x), cy = Y(x), r = 3.5 + Math.min(6, Math.max(0, x.own) * 1.7), t = `<title>${TK.esc(`${x.id}: ${nv(x.v)}, Gi* ${TK.fmt(x.z, 1)}`)}</title>`; g += x.lone ? `<path data-k="${x.k}" d="M${cx.toFixed(1)},${(cy - 10).toFixed(1)} l10,10 l-10,10 l-10,-10 z" fill="var(--purple)" stroke="var(--surface)" stroke-width="1.5">${t}</path>` : `<circle data-k="${x.k}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${x.c === "hot" ? "var(--red)" : x.c === "good" ? "var(--green)" : "var(--muted)"}" opacity="${x.c === "none" ? 0.55 : 0.92}" stroke="var(--surface)" stroke-width="1">${t}</circle>`; });
+    const tag = (px, py, t, c) => { const tw = TK.viz.tw(t, 13, true) + 14, bx = TK.clamp(px - tw / 2, 4, w - tw - 4), by = TK.clamp(py, 4, h - 60); return `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${tw.toFixed(1)}" height="21" rx="5" fill="var(--surface)" stroke="${c}"/><text x="${(bx + tw / 2).toFixed(1)}" y="${(by + 15).toFixed(1)}" text-anchor="middle" class="vl">${TK.esc(t)}</text>`; };
+    res.hot.slice(0, 12).forEach((c) => { const p = { la: c.la, lo: c.lo }, r = Math.max(26, ...c.xs.map((x) => Math.hypot(X(x) - X(p), Y(x) - Y(p)) + 15)); g += tag(X(p), Y(p) - r - 25, `Cluster ${c.id}: ${c.n} site${c.n === 1 ? "" : "s"}`, "var(--red)"); }); res.lone.slice(0, 8).forEach((x) => { g += tag(X(x), Y(x) + 13, x.id, "var(--purple)"); });
+    const kb = [0.5, 1, 2, 5, 10, 20, 50, 100].find((k) => k * kmPx > 70) || 200; g += `<line x1="${w - 16 - kb * kmPx}" x2="${w - 16}" y1="${h - 44}" y2="${h - 44}" stroke="var(--ink)" stroke-width="2"/><text x="${w - 16}" y="${h - 50}" text-anchor="end" class="vs">${kb} km</text>`;
+    let lx = 8; [["var(--red)", "in a hot cluster"], ["var(--purple)", "bad on its own"], ["var(--green)", "in a good cluster"], ["var(--muted)", "nothing unusual around it"]].forEach(([c, t], i) => { g += i === 1 ? `<path d="M${lx},${h - 20} l7,7 l-7,7 l-7,-7 z" fill="${c}"/>` : `<circle cx="${lx}" cy="${h - 13}" r="6" fill="${c}"/>`; g += `<text x="${lx + 13}" y="${h - 9}" class="vs">${t}</text>`; lx += TK.viz.tw(t, 12) + 42; });
+    return TK.viz.svg(w, h, g);
+  }
+  const row = (x) => [x.id, x.la, x.lo, Math.round(x.v * 1e4) / 1e4, Math.round(x.own * 100) / 100, x.nb.length - 1, Number.isFinite(x.nm) ? Math.round(x.nm * 1e4) / 1e4 : "", Math.round(x.z * 100) / 100, Number(x.p.toPrecision(3)), x.c === "hot" ? "hot cluster " + x.h : x.lone ? "bad on its own" : x.c === "good" ? "good cluster" : ""], head = ["site", "latitude", "longitude", "value", "own_score", "neighbours", "neighbour_mean", "gi_star", "p_value", "finding"];
+  const kml = (res) => TK.geo.kml("Hot spots", { styles: [{ id: "hot", color: "#C8322C" }, { id: "lone", color: "#6941C6" }, { id: "good", color: "#1A7F37", scale: 0.7 }], points: res.xs.filter((x) => x.c !== "none" || x.lone).map((x) => ({ name: x.id, desc: `${res.kpi} ${nv(x.v)}, Gi* ${TK.fmt(x.z, 1)}`, style: x.lone ? "lone" : x.c, lat: x.la, lon: x.lo })), polys: [] });
+  TK.tool({
+    code: "PT-07", name: "Hot Spot Lens", cat: "Daily patrol",
+    value: "Tells areas where a KPI is bad together from single bad sites, with the Getis-Ord Gi* statistic, and draws both on a map.",
+    who: "For optimisation engineers choosing between an area study and a site visit.",
+    intro: "Load a KPI per site with coordinates. A cluster points to something shared, such as interference, transport or missing coverage; a lone bad site points to the site itself.",
+    inputs: [
+      { id: "sites", name: "Site KPIs", get: "performance export joined with the site list", fmt: "CSV or Excel: site or cell, latitude, longitude, KPI columns. Several rows per site are averaged.", accept: ".csv,.xlsx,.txt" },
+      { id: "kpi", name: "KPI column", get: "", fmt: "Its name or a part of it. Empty: the first column with numbers.", field: { type: "text", value: "drop_rate_pct", sample: true } },
+      { id: "bad", name: "Bad means", get: "", fmt: "Which end of the KPI you are looking for.", choice: [["high", "high values"], ["low", "low values"]] },
+      { id: "km", name: "Neighbours within", get: "", fmt: "Wide enough for about eight neighbours, small enough to stay local.", field: { value: 1.8, min: 0.05, step: "any", unit: "km", sample: true } },
+      { id: "fdr", name: "False alarms accepted", get: "", fmt: "Share of the marked sites that may be there by luck.", field: { value: 5, min: 0.1, max: 50, step: "any", unit: "%", sample: true } },
+      { id: "lone", name: "Lone site from", get: "", fmt: "Standard deviations worse than the average site.", field: { value: 2.5, min: 1, step: "any", sample: true } },
+    ],
+    steps: ["Read the sites", "Look around each site", "Separate clusters from lone sites"],
+    miss: "Rows without coordinates or without a value are left out and counted. Below thirty sites the tool stops, because the statistic would mean little.",
+    limits: ["A cluster says where, not why.", "The result depends on the neighbour distance: try half and double, and trust a cluster that stays.", "Sites at the edge of the map have fewer neighbours and are harder to mark.", "The normal approximation is weak for a site with only one or two neighbours."],
+    sources: [["Ord and Getis, 1995", "https://doi.org/10.1111/j.1538-4632.1995.tb00912.x", "the Gi* statistic in the standardised form used here, with each site counted among its own neighbours"], ["Benjamini and Hochberg, 1995", "https://doi.org/10.1111/j.2517-6161.1995.tb02031.x", "keeping the share of false alarms under control when every site is tested"]],
+    seo: "Find where a site KPI is bad together and where one site is bad alone: Getis-Ord Gi* hot spots on a map, corrected for testing many sites.",
+    sample, run, useTz: false,
+    facts: (r) => ({ sites: r.n, mean: r.mean, clusters: r.hot.length, hot_sites: r.nHot, largest: r.hot.length ? r.hot[0].xs.map((x) => x.id).sort().join(" ") : "", top_site: r.hot.length ? TK.sortBy(r.hot, (h) => h.z, true)[0].top.id : "", top_gi: r.hot.length ? Math.max(...r.hot.map((h) => h.z)) : 0, lone: r.lone.map((x) => x.id).join(" "), good: r.good, uncorrected: r.naive }),
+    verdict: (r) => `${r.hot.length ? `<b>${r.hot.length} hot cluster${r.hot.length === 1 ? "" : "s"}</b> ${r.hot.length === 1 ? "holds" : "hold"} ${r.nHot} of ${r.n} sites; the largest lies around <b>${r.hot[0].top.id}</b>, where ${r.kpi} averages ${nv(r.hot[0].v)} against ${nv(r.mean)} overall.` : `No cluster stands out among ${r.n} sites at this distance.`} ${r.lone.length ? `<b>${r.lone.length} bad ${r.lone.length === 1 ? "site stands" : "sites stand"} alone</b> (${r.lone.slice(0, 5).map((x) => x.id).join(", ")}${r.lone.length > 5 ? " and others" : ""}): check the site before the area.` : "No single site is far off on its own."}`,
+    render(res, el) {
+      el.append(TK.ui.tiles([{ k: "Hot clusters", v: String(res.hot.length), d: `${res.nHot} sites inside`, state: res.hot.length ? "bad" : "good" }, { k: "Lone bad sites", v: String(res.lone.length), d: "not part of a cluster", state: res.lone.length ? "warn" : "good" }, { k: "In a good cluster", v: String(res.good), d: "better together", state: "good" }, { k: "Average of all sites", v: nv(res.mean), d: res.kpi, state: "info" }]));
+      const pic = TK.h("div.vizbox.pt7"), info = TK.h("p.note"), show = (x) => { pic.innerHTML = lens(res, x); info.textContent = x ? `${x.id}: ${res.kpi} ${nv(x.v)}, ${x.nb.length - 1} neighbour${x.nb.length === 2 ? "" : "s"} within ${TK.fmt(res.km, 1)} km${x.nb.length > 1 ? ` averaging ${nv(x.nm)}` : ""}. Gi* ${TK.fmt(x.z, 1)}. ${x.c === "hot" ? "It is bad together with its neighbours." : x.lone ? (x.nb.length > 1 ? "It is bad, its neighbours are not." : "No neighbour is close enough to compare it with.") : x.c === "good" ? "The whole neighbourhood is better than average." : "Nothing unusual around it."}` : "Press a site to see which neighbours were counted with it. Larger dots have a worse value of their own."; };
+      pic.addEventListener("click", (e) => { const k = e.target.closest && e.target.closest("[data-k]"); show(k ? res.xs[Number(k.dataset.k)] : null); }); show(null);
+      el.append(TK.ui.card(`${res.kpi}: bad together, bad alone`, TK.h("div", pic, info), { svg: lens(res), png: "hot_spot_map" }));
+      if (res.hot.length) el.append(TK.ui.card("Clusters", TK.ui.table(["Cluster", "Sites", "Centre site", "Average", "Highest Gi*", "Members, worst first"], res.hot.map((h) => [h.id, h.n, h.top.id, Math.round(h.v * 100) / 100, Math.round(h.z * 10) / 10, h.xs.slice(0, 12).map((x) => x.id).join(", ") + (h.n > 12 ? ` and ${h.n - 12} more` : "")]), { max: 20 })));
+      if (res.lone.length) el.append(TK.ui.card("Bad on their own", TK.ui.table(["Site", "Value", "Its neighbours average", "Neighbours", "Own score"], res.lone.map((x) => [x.id, x.v, Number.isFinite(x.nm) ? x.nm : "none near", x.nb.length - 1, x.own]), { max: 15 })));
+      el.append(TK.ui.card("Why some sites were not marked", TK.h("p", `Testing ${res.n} sites at the usual 5 % level would mark ${res.naive}, and about ${Math.round(res.n * 0.05)} sites pass that level by luck alone when nothing is wrong. With the correction a site needs a p-value of ${res.pc ? res.pc.toPrecision(2) : "less than any site has"} or lower, which leaves ${res.nHot + res.good}. Of those, about ${TK.fmt(res.fdr, 0)} in 100 may still be luck.`)));
+    },
+    css: `.pt7 [data-k]{cursor:pointer}`,
+    deliver: [
+      { name: "Hot_spot_list", fmt: ["xlsx", "csv"], desc: "Every site with its value, neighbours, Gi*, p-value and finding.", make: (res, fmt) => { const r = TK.sortBy(res.xs, (x) => x.z, true).map(row); return fmt === "csv" ? TK.csv.stringify(head, r) : TK.xlsx.write([{ name: "Sites", headers: head, rows: r }]); } },
+      { name: "Hot_spot_map", fmt: ["kml"], desc: "Marked sites for a map viewer, coloured by finding.", make: (res) => kml(res) },
+      { name: "Hot_spot_note", fmt: ["pdf", "docx"], desc: "The map, the clusters and the lone sites with the method in a few lines.", make: (res, fmt, ctx) => TK.makeDoc({ title: `Hot spots of ${res.kpi}`, subtitle: `${res.hot.length} clusters, ${res.lone.length} lone sites among ${res.n}`, meta: TK.reportMeta(ctx), blocks: [{ svg: lens(res), caption: `Getis-Ord Gi*, neighbours within ${TK.fmt(res.km, 1)} km, ${TK.fmt(res.fdr, 0)} % false alarms accepted` }, { h: "Clusters" }, res.hot.length ? { table: { headers: ["Cluster", "Sites", "Average", "Highest Gi*", "Members"], rows: res.hot.map((h) => [h.id, h.n, h.v, h.z, h.xs.map((x) => x.id).join(", ")]) } } : { p: "No cluster stands out." }, { h: "Bad on their own" }, res.lone.length ? { table: { headers: ["Site", "Value", "Neighbours average", "Own score"], rows: res.lone.map((x) => [x.id, x.v, x.nm, x.own]) } } : { p: "None." }] }, fmt) },
+    ],
+    money: { terms: [{ id: "a", label: "Sites inside clusters, one study each area instead of a visit each", auto: (r) => r.nHot - r.hot.length }, { id: "b", label: "Cost of one site visit", unit: "your currency", ph: "your figure" }], ops: ["×"], expr: "a*b", result: "Visits avoided if the cause is shared" },
+    tech: ["Deciding between an interference study and a site visit", "Checking whether last month's bad area is still an area or one site", "Finding neighbourhoods that do well and copying what is different there"],
+  });
+})();

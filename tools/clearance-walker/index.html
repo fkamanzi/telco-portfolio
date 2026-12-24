@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Clearance Walker · Alarm tools for the NOC</title>
+<meta name="description" content="Order standing alarms by dependency, see which will clear by themselves, and walk the list step by step in your browser.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/clearance-walker/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/clearance-walker/"><meta property="og:title" content="SAANO Clearance Walker"><meta property="og:description" content="Order standing alarms by dependency, see which will clear by themselves, and walk the list step by step in your browser."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#A23B1E;--ad:#FF9A78}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Clearance Walker","url":"https://saano-io.pages.dev/tools/clearance-walker/","description":"Order standing alarms by dependency, see which will clear by themselves, and walk the list step by step in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="clearance-walker" data-code="ALM-02" data-name="Clearance Walker" data-accent="#A23B1E" data-layout="ledger" data-tiles="cap" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-alm">Alarms and faults</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">ALM-02 · Alarms and faults</p>
+<h1><span>SAANO</span> Clearance Walker</h1><p class="val">Puts standing alarms in the order to clear them, cause before effect, and walks you through one step at a time with the alarms that should disappear at each.</p><p class="who">For NOC engineers and field teams working down a long alarm list.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the open alarms and a list of what depends on what. An alarm that hangs under another alarmed object waits for it, so your hands go only to the objects with nothing alarmed above them.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read both files</b><span></span></li><li><b>Look for loops</b><span></span></li><li><b>Order the steps</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> An alarm on an object without dependencies becomes its own step. A missing object column stops the run.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Standing alarms:</b> CSV or Excel: object, alarm name; severity, raise time and ticket number if you have them</li><li><b>Dependencies:</b> CSV or Excel: object, depends_on. One row per pair</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Clearance order (XLSX, CSV):</b> Every alarm with its step and whether it needs hands or should clear by itself.</li><li><b>Field step sheet (PDF, DOCX):</b> One page of steps for the team on site, with room to tick what cleared.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>After a storm: work down two hundred open alarms from the top of the tree</li><li>Night shift handover: say which step you reached and what should be gone</li><li>Dependency list upkeep: loops and self references are named so that somebody can correct them</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It says what should clear, from your dependency list. Only the live alarm list says what did clear.</li><li>An object with two parents waits until both are clear, even where one path would be enough.</li><li>The walk lives in the open page. Reload it and you start from step 1.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li>The order is a topological sort: no object comes before one it depends on. Among the free objects, the one that lets most alarms clear goes first, then the more severe, then the older.</li><li><a href="https://www.itu.int/rec/T-REC-X.733" target="_blank" rel="noopener">ITU-T X.733</a>: the severity names critical, major, minor and warning</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Clearance%20Walker%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/threshold-ladder-audit/">SAANO Threshold Ladder Audit<small>Checks the warning, minor, major and critical thresholds of each counter for wrong order, missing steps and clear values too close to raise, then counts how often each would have fired.</small></a></li><li><a href="/tools/link-fault-doctor/">SAANO Link Fault Doctor<small>Reads both ends of fibre, microwave and Ethernet links against your design and datasheet limits, and says which end, which direction and which part to check first.</small></a></li><li><a href="/tools/escalation-pack/">SAANO Escalation Pack<small>Turns an incident timeline and its evidence files into an escalation your vendor or partner cannot send back: severity by your matrix, SHA-256 of every file, and what is still missing.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="zig bolt tick" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

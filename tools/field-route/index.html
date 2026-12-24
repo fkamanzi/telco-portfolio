@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Field Route · Network patrol tools</title>
+<meta name="description" content="Plan site visits for several field teams: routes with arrival times, opening hours and priorities, compared with driving the list as it stands.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/field-route/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/field-route/"><meta property="og:title" content="SAANO Field Route"><meta property="og:description" content="Plan site visits for several field teams: routes with arrival times, opening hours and priorities, compared with driving the list as it stands."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#6B4FA0;--ad:#C6AEFF}.pt9{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.pt9 [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Field Route","url":"https://saano-io.pages.dev/tools/field-route/","description":"Plan site visits for several field teams: routes with arrival times, opening hours and priorities, compared with driving the list as it stands.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="field-route" data-code="PT-09" data-name="Field Route" data-accent="#6B4FA0" data-layout="bench" data-tiles="rules" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-pt">Daily patrol</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">PT-09 · Daily patrol</p>
+<h1><span>SAANO</span> Field Route</h1><p class="val">Turns a day's list of site visits into a route for each team, with arrival times that respect priority, opening hours and the end of the working day.</p><p class="who">For field coordinators who send several teams out every morning.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the visits and say where the teams start. The result is compared with driving the same sites in the order of your list, so you can see what the planning is worth.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the visits</b><span></span></li><li><b>Place each site</b><span></span></li><li><b>Untangle the routes</b><span></span></li><li><b>Compare with the list</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Sites without coordinates or minutes on site are left out and counted. A site without opening hours can be visited at any time of the day.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Visits of the day:</b> CSV or Excel: site, latitude, longitude, priority (1 is most urgent), minutes on site, open from, open to, job</li><li><b>Your settings:</b> start latitude, start longitude, teams, day starts, day ends, average speed, road factor, aim</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Team sheets (PDF, DOCX):</b> The map and one stop list per team with arrival times, ready to hand out.</li><li><b>Route plan (XLSX, CSV):</b> Every stop with team, order, times and kilometres.</li><li><b>Routes for a map (KML):</b> Lines and stops to open in a map viewer on a phone.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>The morning dispatch of preventive and repair visits</li><li>Checking whether two teams could do the work of three</li><li>Fitting an urgent site into a day that is already planned</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Distances are straight lines times your road factor. Rivers, hills and one-way streets are not known.</li><li>The method finds good routes quickly, not the proven best ones.</li><li>A site that does not fit in the day is listed and stays unplanned; urgent sites are placed first.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li>Nearest insertion: the open site closest to a place already on a route is put in where it costs least. 2-opt: a stretch of a route is driven the other way round whenever that saves kilometres and keeps every opening time.</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Field%20Route%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/experience-pulse/">SAANO Experience Pulse<small>Counts what people went through: minutes without service and minutes on a slow cell, times the users who were there, hour by hour and area by area.</small></a></li><li><a href="/tools/morning-edition/">SAANO Morning Edition<small>Compares last night's alarms, KPIs and changes with the same weekday of earlier weeks and lays the result out as a front page, worst site first.</small></a></li><li><a href="/tools/patrol-calendar/">SAANO Patrol Calendar<small>Works out how often each site or node deserves a check, from how often it fails and how many users it serves, and fits the checks into the hours your team has.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="wave clock flow" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
