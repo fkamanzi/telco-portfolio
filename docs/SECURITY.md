@@ -19,7 +19,7 @@ Anyone on the internet, with no account. The pages are static files on Cloudflar
 
 ## Rules
 
-- A tool page sends nothing out, with one exception that is already there: the trial-code check, which carries a hash of the code, the tool and the time, never the file. The `verify` skill fails on any other call.
+- A tool page sends nothing out, with one exception that is already there: the trial-code check, which carries a hash of the code, the tool and the time, never the file. The `verify-site` skill fails on any other call.
 - Don't add trackers, session recording, fingerprinting, or a script from another site.
 - Never commit a key, a password or a working trial code, and never write down which organisation holds one.
 - Pushing to `site` publishes at once, so it waits for the owner's yes.

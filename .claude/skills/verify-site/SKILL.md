@@ -1,5 +1,5 @@
 ---
-name: verify
+name: verify-site
 description: Check a change to the SAANO site or its browser tools before calling it done, committing it or publishing it. Runs the offline site checks, runs the tool samples against the findings on record, and opens the changed pages. Use after any edit to a page, tool, answer, redirect, script or price, and whenever asked to test, check or verify the site.
 ---
 
@@ -12,7 +12,7 @@ Work from evidence: report what a command printed or a page showed, never what s
 ## 1. Site checks (about 15 seconds)
 
 ```sh
-python3 -I .claude/skills/verify/check_site.py SITE
+python3 -I .claude/skills/verify-site/check_site.py SITE
 ```
 
 Covers internal links, short addresses, sitemap, titles and canonical addresses, structured data, script syntax, tool pages that could send data out, and files that look like they hold a key.
@@ -21,7 +21,7 @@ Covers internal links, short addresses, sitemap, titles and canonical addresses,
 
 ```sh
 npm install --prefix /tmp/saano-verify jsdom
-NODE_PATH=/tmp/saano-verify/node_modules node .claude/skills/verify/check_samples.mjs SITE
+NODE_PATH=/tmp/saano-verify/node_modules node .claude/skills/verify-site/check_samples.mjs SITE
 ```
 
 Add tool names after `SITE` to run only those. A changed finding is a failure until you can say why the new figure is right; only then update `expect` in `tools/checks.json`.

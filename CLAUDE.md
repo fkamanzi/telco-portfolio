@@ -37,4 +37,4 @@ A push to `site` is a publication. Show the owner the change and get a yes first
 
 ## Before you say it is done
 
-Run the `verify` skill (`.claude/skills/verify/`) and report what it printed, including anything it could not check.
+Run the `verify-site` skill (`.claude/skills/verify-site/`) and report what it printed, including anything it could not check.
