@@ -409,6 +409,2113 @@
     "url": "https://www.newtimes.co.rw/article/37861/news/rwanda/inside-rwandas-roadmap-for-2g-3g-switch-off/amp",
     "source": "The New Times, 2 Aug 2026"
    }
+  },
+  {
+   "slug": "config-workbook",
+   "name": "SAANO Config Workbook",
+   "code": "CF-01",
+   "paths": [
+    "config-workbook/index.html"
+   ],
+   "expect": "450 cells from 3 exports hold 5 clashes to correct: a code used twice on one site (1), neighbours that share a code (1), a carrier outside its band"
+  },
+  {
+   "slug": "parameter-audit",
+   "name": "SAANO Parameter Audit",
+   "code": "CF-02",
+   "paths": [
+    "parameter-audit/index.html"
+   ],
+   "expect": "47 of 252 cells need a correction. The largest group is 38 cells in Cluster 12 with hysteresis at 6 dB where the baseline says 3 dB. 9 values are"
+  },
+  {
+   "slug": "config-compare",
+   "name": "SAANO Config Compare",
+   "code": "CF-03",
+   "paths": [
+    "config-compare/index.html"
+   ],
+   "expect": "Between 6 snapshots there are 15 differences and 2 have no change record. On 3307, elec_tilt_deg went from 4° to 9°, and dl_volume_mb fell by 46 %"
+  },
+  {
+   "slug": "licence-check",
+   "name": "SAANO Licence Check",
+   "code": "CF-04",
+   "paths": [
+    "licence-check/index.html"
+   ],
+   "expect": "620 licences are paid for and never switched on, 300 of them for Dynamic spectrum sharing. 365 more are on but showed no use in the period. 8"
+  },
+  {
+   "slug": "change-script",
+   "name": "SAANO Change Script",
+   "code": "CF-05",
+   "paths": [
+    "change-script/index.html"
+   ],
+   "expect": "798 of 800 rows passed every check and have a script line and a rollback line each. 2 rows are held back: cell 1734 (value out of range) and cell"
+  },
+  {
+   "slug": "swap-mapper",
+   "name": "SAANO Swap Mapper",
+   "code": "CF-06",
+   "paths": [
+    "swap-mapper/index.html"
+   ],
+   "expect": "7 of 8 behaviours carry over to 118 new cells, with 12 values on the closest step. The swap team has 3 decisions to take; load balancing between"
+  },
+  {
+   "slug": "kpi-dashboard",
+   "name": "SAANO KPI Dashboard",
+   "code": "OP-01",
+   "paths": [
+    "kpi-dashboard/index.html"
+   ],
+   "expect": "Start with cell 4417: its drop rate went from 0.70 % last week to 1.93 % today. 5 cells are worse than their own last week. The network stands at"
+  },
+  {
+   "slug": "throughput-doctor",
+   "name": "SAANO Throughput Doctor",
+   "code": "OP-02",
+   "paths": [
+    "throughput-doctor/index.html"
+   ],
+   "expect": "5 of 30 cells are under 8 Mbps at the busy hour, and only 2 need more capacity. 2 are full (2207, 4410); 2 have poor radio quality with resources to"
+  },
+  {
+   "slug": "neighbour-audit",
+   "name": "SAANO Neighbour Audit",
+   "code": "OP-03",
+   "paths": [
+    "neighbour-audit/index.html"
+   ],
+   "expect": "Out of 392 relations, 3 are missing and 5 can go. Cells 1051 and 1103 face each other 1.1 km apart and have no relation. 2 pairs need new timing. 1"
+  },
+  {
+   "slug": "5g-nsa-analyser",
+   "name": "SAANO 5G NSA Analyser",
+   "code": "OP-04",
+   "paths": [
+    "5g-nsa-analyser/index.html"
+   ],
+   "expect": "70 % of the attempts by 5G phones in the last 7 days got a 5G leg. The largest loss, 48 % of 70,412, is that the phone never reports a 5G cell; next,"
+  },
+  {
+   "slug": "interference-hunter",
+   "name": "SAANO Interference Hunter",
+   "code": "OP-05",
+   "paths": [
+    "interference-hunter/index.html"
+   ],
+   "expect": "9 of 30 cells have raised uplink interference. On 7 of them it comes from outside your network; 5 point at one place, near -1.9674, 30.0845. Cell"
+  },
+  {
+   "slug": "overshoot-finder",
+   "name": "SAANO Overshoot Finder",
+   "code": "OP-06",
+   "paths": [
+    "overshoot-finder/index.html"
+   ],
+   "expect": "2 of 30 cells reach past their neighbours. Cell 5203 is the worst: 49 % of its connections are farther away than the next sites at 1.8 km. A downtilt"
+  },
+  {
+   "slug": "capacity-forecast",
+   "name": "SAANO Capacity Forecast",
+   "code": "OP-07",
+   "paths": [
+    "capacity-forecast/index.html"
+   ],
+   "expect": "Cell 4410 is over the congestion level already. 6 more cells will get there within 52 weeks, first cell 3120 around 13 Dec 2026. To be in time, order"
+  },
+  {
+   "slug": "acceptance-check",
+   "name": "SAANO Acceptance Check",
+   "code": "OP-08",
+   "paths": [
+    "acceptance-check/index.html"
+   ],
+   "expect": "Do not sign yet: 3 of 64 cells fail. The worst is N71082, where handover success went from 98.95 % to 95.66 %, against a limit of 98.45 %. 2 cells"
+  },
+  {
+   "slug": "volte-end-to-end",
+   "name": "SAANO VoLTE End-to-End",
+   "code": "OP-09",
+   "paths": [
+    "volte-end-to-end/index.html"
+   ],
+   "expect": "Of 3,796 dropped voice calls, 56 % were lost on the radio side, 21 % in the IMS and 14 % in the packet core. 9 cells hold half of the radio drops,"
+  },
+  {
+   "slug": "call-failure-explorer",
+   "name": "SAANO Call Failure Explorer",
+   "code": "OP-10",
+   "paths": [
+    "call-failure-explorer/index.html"
+   ],
+   "expect": "580 of 67,000 calls failed. 3 patterns stand out. The largest is handover failure in cell L4123, 19 times as frequent as elsewhere, with all of its"
+  },
+  {
+   "slug": "code-planner",
+   "name": "SAANO Code Planner",
+   "code": "RF-01",
+   "paths": [
+    "code-planner/index.html"
+   ],
+   "expect": "6 code clashes on 279 cells on air: 2 collisions, 2 confusions, 1 mod-3 clash and 1 PRACH overlap. L40082 and L40092 are neighbours with the same"
+  },
+  {
+   "slug": "link-budget",
+   "name": "SAANO Link Budget",
+   "code": "RF-02",
+   "paths": [
+    "link-budget/index.html"
+   ],
+   "expect": "B20 reaches 2.74 km outdoors at 90 % edge reliability; indoors the shortest is n78 at 0.23 km. The uplink runs out first on all 3 bands. Only B3 is"
+  },
+  {
+   "slug": "coverage-prediction",
+   "name": "SAANO Coverage Prediction",
+   "code": "RF-03",
+   "paths": [
+    "coverage-prediction/index.html"
+   ],
+   "expect": "4 coverage gaps below -110 dBm on B20. The first covers 5.26 km² and 19,239 users, and its core stays weak even if the model is one error margin too"
+  },
+  {
+   "slug": "user-coverage-map",
+   "name": "SAANO User Coverage Map",
+   "code": "RF-04",
+   "paths": [
+    "user-coverage-map/index.html"
+   ],
+   "expect": "5 weak areas. The largest touches 1,039 of 2,400 users on 0.79 km², at a median of -108 dBm. In 5 other places the signal is strong but 4 or more"
+  },
+  {
+   "slug": "new-site-ranker",
+   "name": "SAANO New Site Ranker",
+   "code": "RF-05",
+   "paths": [
+    "new-site-ranker/index.html"
+   ],
+   "expect": "Build R-12 (new housing estate) first: 59 of 100 points, because it closes 0.56 km² of gap, weighted by distance. Next is K-07 (market district) with"
+  },
+  {
+   "slug": "plan-vs-live",
+   "name": "SAANO Plan vs Live",
+   "code": "RF-06",
+   "paths": [
+    "plan-vs-live/index.html"
+   ],
+   "expect": "8 differences on 59 matched cells. 4 are corrections to the database, 1 needs confirming. 3 need a site visit: 6101 (handovers point to about 60°"
+  },
+  {
+   "slug": "drive-test-analyser",
+   "name": "SAANO Drive Test Analyser",
+   "code": "RF-07",
+   "paths": [
+    "drive-test-analyser/index.html"
+   ],
+   "expect": "Sectors 312 and 313 are crossed at site 31: 64 squares served by 312 lie where 313 should point, and 24 the other way. All 6 criteria pass, but"
+  },
+  {
+   "slug": "emf-compliance",
+   "name": "SAANO EMF Compliance",
+   "code": "RF-08",
+   "paths": [
+    "emf-compliance/index.html"
+   ],
+   "expect": "Rooftop terrace (block C) at site 104 is at 199 % of the limit, mostly from antenna 104-3. The other 12 checked places stay below. The limit is met"
+  },
+  {
+   "slug": "alarm-analyser",
+   "name": "SAANO Alarm Analyser",
+   "code": "OM-01",
+   "paths": [
+    "alarm-analyser/index.html"
+   ],
+   "expect": "S214 was down 394 minutes in 6 outages, 25 % of all 1,596 outage minutes on 30 sites. The alarms before it point to power, and 2 field visits did not"
+  },
+  {
+   "slug": "node-fault-timeline",
+   "name": "SAANO Node Fault Timeline",
+   "code": "OM-02",
+   "paths": [
+    "node-fault-timeline/index.html"
+   ],
+   "expect": "BBU-0412, slot 3: the fault came back 59 hours after the swap. Alarms for cooling or temperature came before 2 of 2 faults, so look there before"
+  },
+  {
+   "slug": "vendor-ticket-pack",
+   "name": "SAANO Vendor Ticket Pack",
+   "code": "OM-03",
+   "paths": [
+    "vendor-ticket-pack/index.html"
+   ],
+   "expect": "Do not submit yet: 1 of 7 required items is missing: crash dump of every restart, restart 2 (2026-10-08 14:22 UTC). The files show 3 restarts of"
+  },
+  {
+   "slug": "daily-ran-report",
+   "name": "SAANO Daily RAN Report",
+   "code": "OM-04",
+   "paths": [
+    "daily-ran-report/index.html"
+   ],
+   "expect": "16 cells got worse on 2026-10-10, first of all L1251 (drop rate 1.86 % against 0.64 % in the week before). 3 configuration changes have no change"
+  },
+  {
+   "slug": "sunset-cell-readiness",
+   "name": "SAANO Sunset Readiness",
+   "code": "OM-05",
+   "paths": [
+    "sunset-cell-readiness/index.html"
+   ],
+   "expect": "44 of 96 cells can go in wave 1; 23 follow in wave 2 and 6 in wave 3. 5 cells cannot be switched off yet because of who still depends on them, first"
+  },
+  {
+   "slug": "site-energy-baseline",
+   "name": "SAANO Site Energy Baseline",
+   "code": "OM-06",
+   "paths": [
+    "site-energy-baseline/index.html"
+   ],
+   "expect": "24 sites use 1,026 MWh a year, which makes 445 t of CO2. Letting capacity cells sleep at 23 sites saves about 37.4 MWh a year from the grid. S207"
+  },
+  {
+   "slug": "call-flow-ladder",
+   "name": "SAANO Call Flow Ladder",
+   "code": "CO-02",
+   "paths": [
+    "call-flow-ladder/index.html"
+   ],
+   "expect": "The first failure is Diameter CCA-I · Gx from PCRF-2 to PGW-1 at 01:02:03.181 UTC: 5140 DIAMETER_ERROR_INITIAL_PARAMETERS (Gx). 5 of 6 procedures"
+  },
+  {
+   "slug": "core-kpi-dashboard",
+   "name": "SAANO Core KPI Dashboard",
+   "code": "CO-03",
+   "paths": [
+    "core-kpi-dashboard/index.html"
+   ],
+   "expect": "SMF-2 · internet fell furthest: PDU session success is 96.99 % on 2026-10-11 against 98.90 % before, starting in the hour of 06:00 UTC. It is the"
+  },
+  {
+   "slug": "nf-health",
+   "name": "SAANO NF Health",
+   "code": "CO-04",
+   "paths": [
+    "nf-health/index.html"
+   ],
+   "expect": "SMF-2 is the weakest function with a score of 50: discovery failures at 4.5 %, HTTP/2 errors at 2.5 %, memory at 91 %. Pod smf-2-5f7c9b-x8k2p reaches"
+  },
+  {
+   "slug": "signalling-monitor",
+   "name": "SAANO Signalling Monitor",
+   "code": "CO-05",
+   "paths": [
+    "signalling-monitor/index.html"
+   ],
+   "expect": "2 of 5 peers are over your limits. Partner 07: 2.20 % of requests timed out, 63 % of them in the 12 intervals when its link changed over. Partner 12:"
+  },
+  {
+   "slug": "roaming-check",
+   "name": "SAANO Roaming Check",
+   "code": "CO-06",
+   "paths": [
+    "roaming-check/index.html"
+   ],
+   "expect": "2 of 5 partners are failing. Partner 18: inbound data session is at 58.8 % against 98.4 % before, since 2026-10-05. Its realm"
+  },
+  {
+   "slug": "ims-voice-check",
+   "name": "SAANO IMS Voice Check",
+   "code": "CO-07",
+   "paths": [
+    "ims-voice-check/index.html"
+   ],
+   "expect": "257 of 5,161 calls failed or dropped, and 51 fallbacks failed on top. RAN owns 35 %, EPC owns 24 %, IMS owns 23 %. The largest group is radio contact"
+  },
+  {
+   "slug": "cs-route-analyser",
+   "name": "SAANO CS Route Analyser",
+   "code": "CO-08",
+   "paths": [
+    "cs-route-analyser/index.html"
+   ],
+   "expect": "Transit carrier needs a repair: it blocks 9.5 % of calls where Erlang B gives 0.0 %, with 300 of 900 circuits in service. Operator B needs 51 more"
+  },
+  {
+   "slug": "subscriber-profile-audit",
+   "name": "SAANO Subscriber Profile Audit",
+   "code": "CO-09",
+   "paths": [
+    "subscriber-profile-audit/index.html"
+   ],
+   "expect": "411 of 39,860 profiles checked differ from their plan, and 3 faults explain them all. The largest: IMS APN missing, no VoLTE on 234 Postpaid"
+  },
+  {
+   "slug": "charging-check",
+   "name": "SAANO Charging Check",
+   "code": "CO-10",
+   "paths": [
+    "charging-check/index.html"
+   ],
+   "expect": "176 of 7,800 sessions used data and were not charged: 12.9 GB. The most volume went with \"no answer in time\" towards OCS-2, 4.5 GB in 48 sessions."
+  },
+  {
+   "slug": "signalling-security-audit",
+   "name": "SAANO Signalling Security Audit",
+   "code": "CO-11",
+   "paths": [
+    "signalling-security-audit/index.html"
+   ],
+   "expect": "4 of 9 baseline items have a gap. anyTimeInterrogation, which your baseline never allows from outside, was accepted from 3 outside sources, 299"
+  },
+  {
+   "slug": "cloud-platform-watch",
+   "name": "SAANO Cloud Platform Watch",
+   "code": "CO-12",
+   "paths": [
+    "cloud-platform-watch/index.html"
+   ],
+   "expect": "2 dips found. SMF set B dipped at 02:17 UTC, 3 minutes after NodeHasInsufficientMemory on worker-07: a platform fault. SMF set A dipped at 04:40 UTC"
+  },
+  {
+   "slug": "root-alarm-finder",
+   "name": "SAANO Root Alarm Finder",
+   "code": "CO-13",
+   "paths": [
+    "root-alarm-finder/index.html"
+   ],
+   "expect": "312 alarms in 4 min have one root: AGG-RTR-B · Port down: ge-0/1/0 uplink to core site B. It was raised 4 s before the first child, and 304 of the"
+  },
+  {
+   "slug": "core-config-compare",
+   "name": "SAANO Core Config Compare",
+   "code": "CO-14",
+   "paths": [
+    "core-config-compare/index.html"
+   ],
+   "expect": "4 differences in 2 pairs, 3 of them critical for a failover. First comes s6a › peers › peer[HSS-2], which is on MME-1 and not on MME-2. 2 came from"
+  },
+  {
+   "slug": "counter-and-alarm-lookup",
+   "name": "SAANO Counter and Alarm Lookup",
+   "code": "CO-15",
+   "paths": [
+    "counter-and-alarm-lookup/index.html"
+   ],
+   "expect": "10 definitions read from 4 documents. 2 of 3 questions answered with a quotation; the closest match for the first is attach_fail_net. No passage"
+  },
+  {
+   "slug": "mop-builder",
+   "name": "SAANO MOP Builder",
+   "code": "CO-16",
+   "paths": [
+    "mop-builder/index.html"
+   ],
+   "expect": "CHG-2026-0412: 6 steps from the vendor's procedure on 2 nodes, with a gate after each. Not ready for the change board: rollback not documented by the"
+  },
+  {
+   "slug": "rca-pack",
+   "name": "SAANO RCA Pack",
+   "code": "CO-17",
+   "paths": [
+    "rca-pack/index.html"
+   ],
+   "expect": "Cause proven: CHG-2026-0405 on FW-CORE-2. It started 1 min 53 s before the first deviation: PFCP requests from SMF-1 to UPF-2 unanswered from"
+  },
+  {
+   "slug": "lab-rehearsal",
+   "name": "SAANO Lab Rehearsal",
+   "code": "CO-18",
+   "paths": [
+    "lab-rehearsal/index.html"
+   ],
+   "expect": "CHG-2026-0405-R1 works in the lab. The fault came back as in the incident (30 of 30 sessions failed), the first session returned 6 s after the fix,"
+  },
+  {
+   "slug": "daily-core-report",
+   "name": "SAANO Daily Core Report",
+   "code": "CO-19",
+   "paths": [
+    "daily-core-report/index.html"
+   ],
+   "expect": "SMF-2 is worst: PDU session success is 1.1 points below normal since 23:00 UTC. 1 of 41 changed settings has no change record. UDM-1 fills up first,"
+  },
+  {
+   "slug": "network-scorecard",
+   "name": "SAANO Network Scorecard",
+   "code": "MG-01",
+   "paths": [
+    "network-scorecard/index.html"
+   ],
+   "expect": "Availability · all sites missed its target in September 2026: 99.71 % against 99.80 %, for 3 months in a row. The other 4 KPIs with a target met"
+  },
+  {
+   "slug": "vendor-scorecard",
+   "name": "SAANO Vendor Scorecard",
+   "code": "MG-02",
+   "paths": [
+    "vendor-scorecard/index.html"
+   ],
+   "expect": "Vendor C missed 3 of 12 contract clauses, and Vendor B missed 1. 1 clause could not be measured from the counters loaded. Vendor B reported drop rate"
+  },
+  {
+   "slug": "outage-cost",
+   "name": "SAANO Outage Cost",
+   "code": "MG-03",
+   "paths": [
+    "outage-cost/index.html"
+   ],
+   "expect": "250 outages put 54,449 of revenue at risk at your rates over 30 days. Hub S214 and the 9 sites behind it account for 39 % of it, and power faults are"
+  },
+  {
+   "slug": "capex-planner",
+   "name": "SAANO Capex Planner",
+   "code": "MG-04",
+   "paths": [
+    "capex-planner/index.html"
+   ],
+   "expect": "The budget pays for 25 of 28 priced needs and uses 65.0 of 80.0. 14 sites are already past your 70 % trigger. Every dated need that is priced is"
+  },
+  {
+   "slug": "regulator-qos-pack",
+   "name": "SAANO Regulator QoS Pack",
+   "code": "MG-05",
+   "paths": [
+    "regulator-qos-pack/index.html"
+   ],
+   "expect": "Network availability is in breach in Region West for Q3 2026. 3 of 6 obligations are met, and Road coverage is at risk. Voice quality (MOS) was not"
+  },
+  {
+   "slug": "ticket-and-mttr-insight",
+   "name": "SAANO Ticket and MTTR Insight",
+   "code": "MG-06",
+   "paths": [
+    "ticket-and-mttr-insight/index.html"
+   ],
+   "expect": "Site power took 28 % of the 1,991 engineer hours in Q3 2026, over 559 incidents. 12 sites with repeating site power faults and 157 duplicate tickets"
+  },
+  {
+   "slug": "rollout-tracker",
+   "name": "SAANO Rollout Tracker",
+   "code": "MG-07",
+   "paths": [
+    "rollout-tracker/index.html"
+   ],
+   "expect": "Of 320 sites planned for Phase 2, 198 are on air and 152 accepted by 2026-10-11. 43 sites are built but not on air, most often held up by power (29)."
+  },
+  {
+   "slug": "voice-doc-copilot",
+   "name": "SAANO Voice Doc Copilot",
+   "code": "VOICE-01",
+   "paths": [
+    "voice-doc-copilot/index.html"
+   ],
+   "expect": "4 of 5 questions are answered by a passage in the 6 documents loaded. \"Does our IMS release support video calls over 5G?\" is covered only for release"
+  },
+  {
+   "slug": "launch-gate",
+   "name": "SAANO Launch Gate",
+   "code": "VOICE-02",
+   "paths": [
+    "launch-gate/index.html"
+   ],
+   "expect": "No-go for Cluster 4: 12 of 13 lines pass. Emergency calls from 5G set up failed with 0 of 6 (0.0 %) against 100 %."
+  },
+  {
+   "slug": "device-readiness-map",
+   "name": "SAANO Device Readiness Map",
+   "code": "VOICE-03",
+   "paths": [
+    "device-readiness-map/index.html"
+   ],
+   "expect": "33 % of the 1,178 voice users make VoNR calls today. Model B is the first model to fix: 294 users are on 5G SA and none makes a VoNR call. Model F"
+  },
+  {
+   "slug": "config-auditor",
+   "name": "SAANO Config Auditor",
+   "code": "VOICE-04",
+   "paths": [
+    "config-auditor/index.html"
+   ],
+   "expect": "4 mismatches on 15 nodes. The largest is Voice bearer DSCP at 34 instead of 46 on 12 eNB nodes in Cluster 3, which carry 48,495 voice calls a day. 7"
+  },
+  {
+   "slug": "kpi-book-and-watch",
+   "name": "SAANO KPI Book and Watch",
+   "code": "VOICE-05",
+   "paths": [
+    "kpi-book-and-watch/index.html"
+   ],
+   "expect": "2 of 6 voice KPIs got worse than their last seven days allow on 2026-10-11. The largest move is VoLTE call setup success in South: 98.2 % against a"
+  },
+  {
+   "slug": "call-flow-tracer",
+   "name": "SAANO Call-Flow Tracer",
+   "code": "VOICE-06",
+   "paths": [
+    "call-flow-tracer/index.html"
+   ],
+   "expect": "1 of 2 calls failed. The first failure is S1AP E-RAB Setup Response from ENB-S04 for cell S04-3: radioNetwork: radio-resources-not-available. 5"
+  },
+  {
+   "slug": "automated-rca",
+   "name": "SAANO Automated RCA",
+   "code": "VOICE-07",
+   "paths": [
+    "automated-rca/index.html"
+   ],
+   "expect": "CHG0031187 on AGG-R2 caused the incident, proven by its rollback: 5 of 5 checks passed. The first fault was Rx requests from P-CSCF-1 to PCRF-1"
+  },
+  {
+   "slug": "change-guard",
+   "name": "SAANO Change Guard",
+   "code": "VOICE-08",
+   "paths": [
+    "change-guard/index.html"
+   ],
+   "expect": "CR-2047 stays open until the T+7 d check on 2026-10-15. SRVCC success in East, a neighbour of the changed segment, is 96.13 % at T+24 h against a"
+  },
+  {
+   "slug": "proof-lab",
+   "name": "SAANO Proof Lab",
+   "code": "VOICE-09",
+   "paths": [
+    "proof-lab/index.html"
+   ],
+   "expect": "The fix held in the lab. The lab failed in the same way as production: Cx UAR answered 3002, with 60 of 64 registrations lost. After the fix 64 of 64"
+  },
+  {
+   "slug": "capacity-and-business-case",
+   "name": "SAANO Capacity and Business Case",
+   "code": "VOICE-10",
+   "paths": [
+    "capacity-and-business-case/index.html"
+   ],
+   "expect": "Radio VoLTE bearers run out in 6 cells, first in Nov 2026, so order 96 bearers now. SBC sessions reach the licence in Sep 2027, so order 10,000"
+  },
+  {
+   "slug": "morning-edition",
+   "name": "SAANO Morning Edition",
+   "code": "PT-01",
+   "paths": [
+    "morning-edition/index.html"
+   ],
+   "expect": "5 of 36 sites had an unusual night. The lead: Site down at S114, 3 h 25 min under alarm. 2 alarms are still open."
+  },
+  {
+   "slug": "patrol-calendar",
+   "name": "SAANO Patrol Calendar",
+   "code": "PT-02",
+   "paths": [
+    "patrol-calendar/index.html"
+   ],
+   "expect": "S249 carries the most risk and is checked every 3 weeks. With 22.9 planned hours a week this calendar leaves 37 % less risk unseen than the same"
+  },
+  {
+   "slug": "heal-monitor",
+   "name": "SAANO Heal Monitor",
+   "code": "PT-03",
+   "paths": [
+    "heal-monitor/index.html"
+   ],
+   "expect": "The log reports 94 % success; 36 % held for 24 hours. Restart process hides more than it heals for \"process memory high\": 138 of 164 successes came"
+  },
+  {
+   "slug": "heal-loop",
+   "name": "SAANO Heal Loop",
+   "code": "PT-04",
+   "paths": [
+    "heal-loop/index.html"
+   ],
+   "expect": "Of 199 proposed fixes your gates allow 79, hold 57 and block 63. 14 wrong fixes pass all five gates, and 78 right ones do not."
+  },
+  {
+   "slug": "storm-reader",
+   "name": "SAANO Storm Reader",
+   "code": "PT-05",
+   "paths": [
+    "storm-reader/index.html"
+   ],
+   "expect": "3 storms hold 30 % of 2,455 alarms. The largest began at 2026-10-26 19:12: 351 alarms from 118 nodes in 15 minutes, half of them within the first 4"
+  },
+  {
+   "slug": "countdown-board",
+   "name": "SAANO Countdown Board",
+   "code": "PT-06",
+   "paths": [
+    "countdown-board/index.html"
+   ],
+   "expect": "2 items are already past, first of all TLS certificate, API gateway. Next: TLS certificate, SBC-1, 9 days left. For 3 items the renewal should"
+  },
+  {
+   "slug": "hot-spot-lens",
+   "name": "SAANO Hot Spot Lens",
+   "code": "PT-07",
+   "paths": [
+    "hot-spot-lens/index.html"
+   ],
+   "expect": "2 hot clusters hold 21 of 210 sites; the largest lies around S856, where drop_rate_pct averages 1.34 against 0.80 overall. 2 bad sites stand alone"
+  },
+  {
+   "slug": "what-changed",
+   "name": "SAANO What Changed",
+   "code": "PT-08",
+   "paths": [
+    "what-changed/index.html"
+   ],
+   "expect": "Look first at CHG-3376, a routing policy change on RTR-4, 1.3 hours before the first bad sample (score 77 of 100). Next comes CHG-3373 with 61. 3"
+  },
+  {
+   "slug": "field-route",
+   "name": "SAANO Field Route",
+   "code": "PT-09",
+   "paths": [
+    "field-route/index.html"
+   ],
+   "expect": "20 sites in 285 km with 3 teams, the last one back at 16:53. Driven in the order of the list they would take 433 km, so the plan saves 34 % and keeps"
+  },
+  {
+   "slug": "experience-pulse",
+   "name": "SAANO Experience Pulse",
+   "code": "PT-10",
+   "paths": [
+    "experience-pulse/index.html"
+   ],
+   "expect": "People spent 7.44 million minutes without service or on a slow cell, 89 % of it slow. Market carries 85 %, with cell C1004 first. The worst hour"
+  },
+  {
+   "slug": "evidence-locker",
+   "name": "SAANO Evidence Locker",
+   "code": "AU-01",
+   "paths": [
+    "evidence-locker/index.html"
+   ],
+   "expect": "2 files no longer hold: 1 changed and 1 missing out of 12 sealed. The list itself was also touched: 1 row does not hold (9)."
+  },
+  {
+   "slug": "request-list",
+   "name": "SAANO Request List",
+   "code": "AU-02",
+   "paths": [
+    "request-list/index.html"
+   ],
+   "expect": "8 of 18 requests are complete, 2 of them late. 6 are overdue, and Field operations holds 2 of them, 62 items short. The next reminder goes out on"
+  },
+  {
+   "slug": "change-matcher",
+   "name": "SAANO Change Matcher",
+   "code": "AU-03",
+   "paths": [
+    "change-matcher/index.html"
+   ],
+   "expect": "79.4 % of 204 changing commands are covered by an approved ticket. 28 commands had no ticket at all, the largest share (18) by vendor-1. 3 ran"
+  },
+  {
+   "slug": "role-miner",
+   "name": "SAANO Role Miner",
+   "code": "AU-04",
+   "paths": [
+    "role-miner/index.html"
+   ],
+   "expect": "8 roles explain 86.7 % of 398 rights held by 84 users; 53 fall outside. 5 people hold duties that must stay apart. 11 accounts have not been used for"
+  },
+  {
+   "slug": "drift-radar",
+   "name": "SAANO Drift Radar",
+   "code": "AU-05",
+   "paths": [
+    "drift-radar/index.html"
+   ],
+   "expect": "9 nodes of 71 differ from their peers, in 22 settings altogether. The furthest out is RT-19, off in 7 of 15 settings. RT-07, RT-08, RT-19 share the"
+  },
+  {
+   "slug": "kpi-reperform",
+   "name": "SAANO KPI Reperform",
+   "code": "AU-06",
+   "paths": [
+    "kpi-reperform/index.html"
+   ],
+   "expect": "67 of 84 reported values are reproduced from the counters; 17 are not. The most frequent cause that fits is average of the cell ratios, on 7 values."
+  },
+  {
+   "slug": "asset-hunt",
+   "name": "SAANO Asset Hunt",
+   "code": "AU-07",
+   "paths": [
+    "asset-hunt/index.html"
+   ],
+   "expect": "30 assets in the books cannot be found, worth USD 82,710 or 6.9 % of the register. S139 misses the most value, with 2 assets not found. 18 units work"
+  },
+  {
+   "slug": "psap-route-check",
+   "name": "SAANO PSAP Route Check",
+   "code": "AU-08",
+   "paths": [
+    "psap-route-check/index.html"
+   ],
+   "expect": "Emergency calls from 15 cells of 205 do not reach the answer point of their zone; 19,270 people live or work there. 6 go to the wrong point, 7 to a"
+  },
+  {
+   "slug": "clone-catcher",
+   "name": "SAANO Clone Catcher",
+   "code": "AU-09",
+   "paths": [
+    "clone-catcher/index.html"
+   ],
+   "expect": "4 identities behave like two cards, out of 64."
+  },
+  {
+   "slug": "area-experience-audit",
+   "name": "SAANO Area Experience Audit",
+   "code": "AU-10",
+   "paths": [
+    "area-experience-audit/index.html"
+   ],
+   "expect": "4 areas pass the 97 % target only because of the way it was averaged: Industrial park, Stadium, University, Old town. Over all areas the real figure"
+  },
+  {
+   "slug": "flow-map",
+   "name": "SAANO Flow Map",
+   "code": "CDR-01",
+   "paths": [
+    "flow-map/index.html"
+   ],
+   "expect": "3,080 trips by 525 of 760 people. The largest flow is Market to Lakeside with 157 trips; mornings are led by Northgate to Market, evenings by Market"
+  },
+  {
+   "slug": "home-anchor",
+   "name": "SAANO Home Anchor",
+   "code": "CDR-02",
+   "paths": [
+    "home-anchor/index.html"
+   ],
+   "expect": "350 of 430 people have a home place; 19 % have none that holds for 10 nights. Most sleep in Kite Hill (69), and most spend the working day in Centre"
+  },
+  {
+   "slug": "churn-weather",
+   "name": "SAANO Churn Weather",
+   "code": "CDR-03",
+   "paths": [
+    "churn-weather/index.html"
+   ],
+   "expect": "About 64 of 860 subscribers are likely to leave in the 30 days after 2026-11-30. Data heavy has the worst weather, at 15.9 % risk. The model ranks"
+  },
+  {
+   "slug": "bypass-web",
+   "name": "SAANO Bypass Web",
+   "code": "CDR-04",
+   "paths": [
+    "bypass-web/index.html"
+   ],
+   "expect": "24 numbers are suspected beyond the 18 known, tied into 5 webs; the largest has 12 numbers around cell S303-2. They carried 24,103 minutes in 3 days."
+  },
+  {
+   "slug": "leak-seismograph",
+   "name": "SAANO Leak Seismograph",
+   "code": "CDR-05",
+   "paths": [
+    "leak-seismograph/index.html"
+   ],
+   "expect": "The costliest quake began on 2026-11-24 00:00 between rating and billing and lasted 9 hours: the records arrived, but RWF 356,295 of their value did"
+  },
+  {
+   "slug": "demand-terrain",
+   "name": "SAANO Demand Terrain",
+   "code": "CDR-06",
+   "paths": [
+    "demand-terrain/index.html"
+   ],
+   "expect": "Traffic goes from 28,073 to 28,510 GB a week in 12 weeks (+1.6 %). 5 of 36 cells are forecast above their limit, first S411-1 in the week of"
+  },
+  {
+   "slug": "silent-zones",
+   "name": "SAANO Silent Zones",
+   "code": "CDR-07",
+   "paths": [
+    "silent-zones/index.html"
+   ],
+   "expect": "2 silent zones found. In the largest, around cell S525, 63 people had 88 bad calls: 9.5 % of the calls there, against 3.0 % on average. The main sign"
+  },
+  {
+   "slug": "sunset-planner",
+   "name": "SAANO Sunset Planner",
+   "code": "CDR-08",
+   "paths": [
+    "sunset-planner/index.html"
+   ],
+   "expect": "275 of 747 people who use 3G would lose calls or data, or fall back to slow data, if it closed today. Wave 1 can close 10 sectors and harm 45; taken"
+  },
+  {
+   "slug": "visitor-arcs",
+   "name": "SAANO Visitor Arcs",
+   "code": "CDR-09",
+   "paths": [
+    "visitor-arcs/index.html"
+   ],
+   "expect": "Sample partner B (001-02) has almost vanished: its visitors fell by 60 % or more on 2026-11-26 and have not come back, about SDR 209 missed so far. 2"
+  },
+  {
+   "slug": "cdr-autopilot",
+   "name": "SAANO CDR Autopilot",
+   "code": "CDR-10",
+   "paths": [
+    "cdr-autopilot/index.html"
+   ],
+   "expect": "3 of 7 controls failed on 2026-12-03: Record numbers complete (1.93 % against 0.5 %), Charge follows price list (1.98 % against 0.5 %), Very short"
+  },
+  {
+   "slug": "pci-clash",
+   "name": "SAANO PCI Clash",
+   "code": "DEC-01",
+   "paths": [
+    "pci-clash/index.html"
+   ],
+   "expect": "Use identity 3: mod 3 shared with 8, mod 4 with 5, mod 30 with 0 of 27 neighbour cells. 860 of 900 allowed identities are free of collision and"
+  },
+  {
+   "slug": "ussd-text-fit",
+   "name": "SAANO USSD Text Fit",
+   "code": "DEC-02",
+   "paths": [
+    "ussd-text-fit/index.html"
+   ],
+   "expect": "6 of 15 screens are cut before the end. 5 are sent as 16 bit text because of 16 different characters, which drops the limit from 182 to 80. Plain"
+  },
+  {
+   "slug": "backoff-watch",
+   "name": "SAANO Backoff Watch",
+   "code": "DEC-03",
+   "paths": [
+    "backoff-watch/index.html"
+   ],
+   "expect": "24 of 115 devices came back before their wait was over, with 106 early requests. Worst is Tracker model C, which broke 89 % of its waits. 28 waits"
+  },
+  {
+   "slug": "callback-gap",
+   "name": "SAANO Callback Gap",
+   "code": "DEC-04",
+   "paths": [
+    "callback-gap/index.html"
+   ],
+   "expect": "2 ranges rang 1,128 customers once, and 185 customers called back at a cost of RWF 288,374. Half of the callbacks came within 17 min. A block 30"
+  },
+  {
+   "slug": "codec-match",
+   "name": "SAANO Codec Match",
+   "code": "DEC-05",
+   "paths": [
+    "codec-match/index.html"
+   ],
+   "expect": "31 of 61 connected calls are transcoded on the way. 41 keep wideband or better from end to end. In 6 calls the answer does not respect the offer,"
+  },
+  {
+   "slug": "float-forecast",
+   "name": "SAANO Float Forecast",
+   "code": "DEC-06",
+   "paths": [
+    "float-forecast/index.html"
+   ],
+   "expect": "On Sunday 2026-11-22, 7 of 12 agents run short, the first being Agent 208 before the day starts. Top-ups of RWF 2,680,000 for 10 agents cover 90 % of"
+  },
+  {
+   "slug": "diameter-overload",
+   "name": "SAANO Diameter Overload",
+   "code": "DEC-07",
+   "paths": [
+    "diameter-overload/index.html"
+   ],
+   "expect": "The clients were asked to drop 28.0 % of their requests and dropped 21.1 %. mme-3 dropped too little. scscf-1 dropped important requests before the"
+  },
+  {
+   "slug": "free-app-check",
+   "name": "SAANO Free App Check",
+   "code": "DEC-08",
+   "paths": [
+    "free-app-check/index.html"
+   ],
+   "expect": "Customers paid for 119.3 GB of an app that is meant to be free, 26 % of its traffic and worth RWF 178,924; 3 hosts are missing from the free list."
+  },
+  {
+   "slug": "nrf-cache-check",
+   "name": "SAANO NRF Cache Check",
+   "code": "DEC-09",
+   "paths": [
+    "nrf-cache-check/index.html"
+   ],
+   "expect": "56 calls went to an instance that had left service, and all of them failed. smf-1 made the most, and smsf-1 went on longest: 31 min after udm-2 was"
+  },
+  {
+   "slug": "esim-download-funnel",
+   "name": "SAANO eSIM Download Funnel",
+   "code": "DEC-10",
+   "paths": [
+    "esim-download-funnel/index.html"
+   ],
+   "expect": "79.6 % of 504 downloads ended with a profile on the phone. Most are lost at install; the most common reason is"
+  },
+  {
+   "slug": "cdr-value-brief",
+   "name": "SAANO CDR Value Brief",
+   "code": "EX-01",
+   "paths": [
+    "cdr-value-brief/index.html"
+   ],
+   "expect": "In the expected case the work is worth USD 0.17 M over 3 years and pays for itself in month 27. The careful case gives minus USD 1.56 M, the hopeful"
+  },
+  {
+   "slug": "mnp-value-brief",
+   "name": "SAANO MNP Value Brief",
+   "code": "EX-02",
+   "paths": [
+    "mnp-value-brief/index.html"
+   ],
+   "expect": "Portability is worth USD 0.64 M to you over 5 years: 413,250 customers won, 239,250 lost. It breaks even when 1.26 % of your customers port away in a"
+  },
+  {
+   "slug": "identity-clash",
+   "name": "SAANO Identity Clash",
+   "code": "INT-01",
+   "paths": [
+    "identity-clash/index.html"
+   ],
+   "expect": "16 of 61 planned identities cannot be used as written: 6 taken today, 2 planned twice, 1 overlapping a range, 1 clashing after the 5G to 4G mapping,"
+  },
+  {
+   "slug": "cic-align",
+   "name": "SAANO CIC Align",
+   "code": "INT-02",
+   "paths": [
+    "cic-align/index.html"
+   ],
+   "expect": "95 of 360 circuits cannot be used as they are: 16 missing at end B, 45 with a different CIC at each end, 15 with a direction that does not match, 15"
+  },
+  {
+   "slug": "gt-route-guard",
+   "name": "SAANO GT Route Guard",
+   "code": "INT-03",
+   "paths": [
+    "gt-route-guard/index.html"
+   ],
+   "expect": "Numbers under 250788, 25078805 run in a circle between STP-1 and STP-3. 4 of 10 ranges cannot be fully reached from every STP. 17 entries have no"
+  },
+  {
+   "slug": "realm-route-guard",
+   "name": "SAANO Realm Route Guard",
+   "code": "INT-04",
+   "paths": [
+    "realm-route-guard/index.html"
+   ],
+   "expect": "28 of 144 requests do not arrive: 2 in a loop, 18 without a route, 8 at the wrong peer. Partner E is hit most. 2 realm names are written wrongly."
+  },
+  {
+   "slug": "pool-shift-planner",
+   "name": "SAANO Pool Shift Planner",
+   "code": "INT-05",
+   "paths": [
+    "pool-shift-planner/index.html"
+   ],
+   "expect": "MME-3 is empty enough to stop after 9 hours. The fullest of the others, MME-5, reaches 93 %, above your limit of 80 %. If MME-7 fails while MME-3 is"
+  },
+  {
+   "slug": "rehome-batch-planner",
+   "name": "SAANO Rehome Batch Planner",
+   "code": "INT-06",
+   "paths": [
+    "rehome-batch-planner/index.html"
+   ],
+   "expect": "96 sites move in 8 nights, from 2026-11-02 to 2026-11-18, starting at 02:00. Neighbours with 7 % of the handovers are apart for some nights; moving"
+  },
+  {
+   "slug": "upf-open-guard",
+   "name": "SAANO UPF Open Guard",
+   "code": "INT-07",
+   "paths": [
+    "upf-open-guard/index.html"
+   ],
+   "expect": "Not open. 8 reasons keep 5 gates closed: N3, N4, Rules, Addresses, N6. 13 of 17 tests passed and are recent enough, and the fullest pool (internet,"
+  },
+  {
+   "slug": "cnf-fit-check",
+   "name": "SAANO CNF Fit Check",
+   "code": "INT-08",
+   "paths": [
+    "cnf-fit-check/index.html"
+   ],
+   "expect": "1 of 63 pods finds no place on 8 workers: upf-data. Losing wk-f1 would leave 2 pods out; 2 more workers like wk-f1 would cover the loss of any one."
+  },
+  {
+   "slug": "uat-gate-pack",
+   "name": "SAANO UAT Gate Pack",
+   "code": "INT-09",
+   "paths": [
+    "uat-gate-pack/index.html"
+   ],
+   "expect": "Not ready to sign. 3 of 8 exit criteria are not met: critical tests passed (4 more must pass); requirements tested (test 1 more); closed without a"
+  },
+  {
+   "slug": "touch-list",
+   "name": "SAANO Touch List",
+   "code": "INT-10",
+   "paths": [
+    "touch-list/index.html"
+   ],
+   "expect": "10 nodes depend on MGW-1, up to 3 steps away. 8 of them stop with it, including the services Voice 4G, Voice mail. Tell 6 owners and run 5 tests, 55"
+  },
+  {
+   "slug": "closed-loop-audit",
+   "name": "SAANO Closed Loop Audit",
+   "code": "AIR-01",
+   "paths": [
+    "closed-loop-audit/index.html"
+   ],
+   "expect": "3 settings swing back and forth, led by S102-3 transmit power with 15 turns; one loop undid another 8 times. Of 195 actions, 4 carried no evidence"
+  },
+  {
+   "slug": "rtt-health-bands",
+   "name": "SAANO RTT Health Bands",
+   "code": "AIR-02",
+   "paths": [
+    "rtt-health-bands/index.html"
+   ],
+   "expect": "3 of 11 paths are sick; the worst is KGL-peering south with 65 % of its samples above the band. 3 slow paths are only far away. The largest step is"
+  },
+  {
+   "slug": "inference-pulse",
+   "name": "SAANO Inference Pulse",
+   "code": "AIR-03",
+   "paths": [
+    "inference-pulse/index.html"
+   ],
+   "expect": "29 of 72 hours missed a target; the worst began at 2026-11-26 12:00 UTC with 2,110 ms to the first token. 68.1 % of requests met everything. Of 572"
+  },
+  {
+   "slug": "gpu-headroom",
+   "name": "SAANO GPU Headroom",
+   "code": "AIR-04",
+   "paths": [
+    "gpu-headroom/index.html"
+   ],
+   "expect": "The work on 12 cards can be packed onto 7, which frees 5 with 60 days of growth kept free. 4 loads outgrow a whole card in that time and must be"
+  },
+  {
+   "slug": "uplink-experience-guard",
+   "name": "SAANO Uplink Experience Guard",
+   "code": "AIR-05",
+   "paths": [
+    "uplink-experience-guard/index.html"
+   ],
+   "expect": "Users were below the rate they need for 22.7 % of the time, and in 47 % of that the phone was already at full power. The first 5 cells, starting with"
+  },
+  {
+   "slug": "benchmark-gap-map",
+   "name": "SAANO Benchmark Gap Map",
+   "code": "AIR-06",
+   "paths": [
+    "benchmark-gap-map/index.html"
+   ],
+   "expect": "Of 48 gaps with Reference desk, 11 are real: 7 behind and 4 ahead. The clearest is Ticket model A on Local call notes, −29.2 points. Reading the raw"
+  },
+  {
+   "slug": "server-numa-fit",
+   "name": "SAANO Server NUMA Fit",
+   "code": "CLD-01",
+   "paths": [
+    "server-numa-fit/index.html"
+   ],
+   "expect": "All 27 machines fit. 26 stay on one socket and 1 is split. Today 9 cross sockets. After the plan 2 more of 8 vCPUs and 32 GB fit."
+  },
+  {
+   "slug": "flavor-pinning-check",
+   "name": "SAANO Flavor Pinning Check",
+   "code": "CLD-02",
+   "paths": [
+    "flavor-pinning-check/index.html"
+   ],
+   "expect": "4 of 11 functions run on a flavour that lacks something they ask for, first Signalling router on sig.small. 5 flavours contradict themselves. 13 of"
+  },
+  {
+   "slug": "cluster-health-gate",
+   "name": "SAANO Cluster Health Gate",
+   "code": "CLD-03",
+   "paths": [
+    "cluster-health-gate/index.html"
+   ],
+   "expect": "No-go. 6 of 9 checks stop the change: nodes ready, pods healthy, pods waiting, recent restarts, node pressure, room to lose a node. 8 pods are"
+  },
+  {
+   "slug": "cnf-resilience-audit",
+   "name": "SAANO CNF Resilience Audit",
+   "code": "CLD-04",
+   "paths": [
+    "cnf-resilience-audit/index.html"
+   ],
+   "expect": "If wrk-2 goes, nrf stops. Across 9 workloads 10 protections are missing and 14 are weak. 1 disruption budget protects nothing."
+  },
+  {
+   "slug": "platform-alarm-triage",
+   "name": "SAANO Platform Alarm Triage",
+   "code": "CLD-05",
+   "paths": [
+    "platform-alarm-triage/index.html"
+   ],
+   "expect": "57 alerts are 6 incidents. The largest begins with CephSlowOperations (kgl-1) and it explains 21 of the 25 alerts around it. 3 inhibition rules would"
+  },
+  {
+   "slug": "backup-cert-watch",
+   "name": "SAANO Backup Cert Watch",
+   "code": "CLD-06",
+   "paths": [
+    "backup-cert-watch/index.html"
+   ],
+   "expect": "1 certificate has expired (portal.example.test); the next is amf.core.example.test on 2026-12-22. 2 do not match a loaded issuer. 4 of 11 backup jobs"
+  },
+  {
+   "slug": "revenue-at-risk",
+   "name": "SAANO Revenue At Risk",
+   "code": "EXE-01",
+   "paths": [
+    "revenue-at-risk/index.html"
+   ],
+   "expect": "8 nodes can stop a paying service alone, and 71 % of revenue rests on at least one of them. The heaviest is FW-1: RWF 1,750,000 an hour. A second"
+  },
+  {
+   "slug": "license-value-ledger",
+   "name": "SAANO License Value Ledger",
+   "code": "EXE-02",
+   "paths": [
+    "license-value-ledger/index.html"
+   ],
+   "expect": "You pay RWF 3.05 bn a year for 30 licence lines, and RWF 672.4 m of it is open to negotiation, most of all on Planning software. 1 line is already"
+  },
+  {
+   "slug": "capacity-runway",
+   "name": "SAANO Capacity Runway",
+   "code": "EXE-03",
+   "paths": [
+    "capacity-runway/index.html"
+   ],
+   "expect": "8 of 10 resources run out within 36 months. For Fibre ring north the last order date has already passed. The orders of the next eight quarters come"
+  },
+  {
+   "slug": "energy-cost-lens",
+   "name": "SAANO Energy Cost Lens",
+   "code": "EXE-04",
+   "paths": [
+    "energy-cost-lens/index.html"
+   ],
+   "expect": "Energy costs RWF 31.4 m a month for 72 sites, or 25.0 per GB. 9 sites cost over 35 % more than peers of the same size; bringing the worst 5 back in"
+  },
+  {
+   "slug": "board-risk-register",
+   "name": "SAANO Board Risk Register",
+   "code": "EXE-05",
+   "paths": [
+    "board-risk-register/index.html"
+   ],
+   "expect": "The 16 risks carry an expected loss of RWF 1.66 bn for the year, up from 1.39 bn last quarter. 8 risks are outside the board's lines; the largest"
+  },
+  {
+   "slug": "growth-feature-map",
+   "name": "SAANO Growth Feature Map",
+   "code": "EXE-06",
+   "paths": [
+    "growth-feature-map/index.html"
+   ],
+   "expect": "7 of 17 features fit in 90 person-weeks and bring RWF 1.07 bn a year, 49 % of everything on the list for 36 % of the effort. Start with Text messages"
+  },
+  {
+   "slug": "storm-root-finder",
+   "name": "SAANO Storm Root Finder",
+   "code": "ALM-01",
+   "paths": [
+    "storm-root-finder/index.html"
+   ],
+   "expect": "Check AGG-2 first. It sits above 119 of the 136 alarms in the burst (88 %), and 59 of the 61 objects at or below it raised one. A separate cause at"
+  },
+  {
+   "slug": "clearance-walker",
+   "name": "SAANO Clearance Walker",
+   "code": "ALM-02",
+   "paths": [
+    "clearance-walker/index.html"
+   ],
+   "expect": "Start with RECTIFIER-W: 35 of the 45 alarms should go with that step. The whole list takes 5 steps, and 39 alarms need no hands at all. One loop in"
+  },
+  {
+   "slug": "threshold-ladder-audit",
+   "name": "SAANO Threshold Ladder Audit",
+   "code": "ALM-03",
+   "paths": [
+    "threshold-ladder-audit/index.html"
+   ],
+   "expect": "8 of 12 ladders have a fault; 1 step is out of order. Over 10 days they would have made 301 alarms, 108 of them from RECT-02, Battery voltage V."
+  },
+  {
+   "slug": "link-fault-doctor",
+   "name": "SAANO Link Fault Doctor",
+   "code": "ALM-04",
+   "paths": [
+    "link-fault-doctor/index.html"
+   ],
+   "expect": "7 of 36 links need attention, and 2 are below the receive limit. First MW-207: loss in one direction, end B, margin -6.5 dB."
+  },
+  {
+   "slug": "escalation-pack",
+   "name": "SAANO Escalation Pack",
+   "code": "ALM-05",
+   "paths": [
+    "escalation-pack/index.html"
+   ],
+   "expect": "This is S1 by your matrix: 34 % of users for 161 minutes. 5 of 12 items would get the case sent back: configuration before the change, topology"
+  },
+  {
+   "slug": "alarm-noise-profiler",
+   "name": "SAANO Alarm Noise Profiler",
+   "code": "ALM-06",
+   "paths": [
+    "alarm-noise-profiler/index.html"
+   ],
+   "expect": "Each operator gets 1.2 alarms in ten minutes, 169 a day; 4 of 8 public benchmarks are not met. The loudest source is S118, Backhaul degraded with 17"
+  },
+  {
+   "slug": "festive-peak-forecaster",
+   "name": "SAANO Festive Peak Forecaster",
+   "code": "FES-01",
+   "paths": [
+    "festive-peak-forecaster/index.html"
+   ],
+   "expect": "Plan for SMS on New Year's Day: 1,395 messages/s in the busiest hour, 2.7 times a normal one, and up to 1,480. The same method would have missed last"
+  },
+  {
+   "slug": "headroom-board",
+   "name": "SAANO Headroom Board",
+   "code": "FES-02",
+   "paths": [
+    "headroom-board/index.html"
+   ],
+   "expect": "9 of 13 pools go over 80 % at the expected peak with one unit lost, and 4 could not carry it at all. The weakest is USSD-1, which has a single unit."
+  },
+  {
+   "slug": "storm-brake-audit",
+   "name": "SAANO Storm Brake Audit",
+   "code": "FES-03",
+   "paths": [
+    "storm-brake-audit/index.html"
+   ],
+   "expect": "SUB-DB brakes first, at 1,194 requests a second. That is the wrong way round: MME-POOL, DRA-PAIR, HSS-FE sit nearer to the users and should refuse"
+  },
+  {
+   "slug": "scale-out-ready",
+   "name": "SAANO Scale Out Ready",
+   "code": "FES-04",
+   "paths": [
+    "scale-out-ready/index.html"
+   ],
+   "expect": "2 of 7 functions get their new capacity too late. The worst is Message centre: it needs a head start of 27.5 min, so order its first step by 23:19"
+  },
+  {
+   "slug": "freeze-gate",
+   "name": "SAANO Freeze Gate",
+   "code": "FES-05",
+   "paths": [
+    "freeze-gate/index.html"
+   ],
+   "expect": "Of 22 changes, 9 can go, 10 must wait and 3 are refused. 3 changes rely on an exception that does not hold. Watch 2027-01-04: 10 held changes could"
+  },
+  {
+   "slug": "midnight-watch",
+   "name": "SAANO Midnight Watch",
+   "code": "FES-06",
+   "paths": [
+    "midnight-watch/index.html"
+   ],
+   "expect": "Charging requests broke first: below its band from 00:06, certain at 00:08, -42 % against the expected count. 3 more services followed, the next 3"
+  },
+  {
+   "slug": "paging-split",
+   "name": "SAANO Paging Split",
+   "code": "PGS-01",
+   "paths": [
+    "paging-split/index.html"
+   ],
+   "expect": "SMS uses 38 % of the paging channel, ahead of data with 35 %. 89.8 % of searches are answered, and 26 % of the channel goes to phones that never"
+  },
+  {
+   "slug": "paging-policy-designer",
+   "name": "SAANO Paging Policy Designer",
+   "code": "PGS-02",
+   "paths": [
+    "paging-policy-designer/index.html"
+   ],
+   "expect": "The proposed policies need 72 % fewer cell pages than today for the same calls and messages. The largest cut is for voice call: neighbour cells, then"
+  },
+  {
+   "slug": "marking-chain-check",
+   "name": "SAANO Marking Chain Check",
+   "code": "PGS-03",
+   "paths": [
+    "marking-chain-check/index.html"
+   ],
+   "expect": "3 of 7 services do not always reach their paging priority. The mark is lost at SMF-2 for mission critical talk. Marks are mixed at RTR-7, UPF-2,"
+  },
+  {
+   "slug": "sms-paging-path",
+   "name": "SAANO SMS Paging Path",
+   "code": "PGS-04",
+   "paths": [
+    "sms-paging-path/index.html"
+   ],
+   "expect": "A message sent as SMS over MAP costs 243 cell pages, against 22.3 as SMS over 5G NAS, 10.9 times as much. For 66 messages two paths paged the same"
+  },
+  {
+   "slug": "paging-load-budget",
+   "name": "SAANO Paging Load Budget",
+   "code": "PGS-05",
+   "paths": [
+    "paging-load-budget/index.html"
+   ],
+   "expect": "3 of 12 tracking areas block more than 1.0 % of their pages. Worst is TA-107 with 14.02 % blocked. Splitting them takes 3 more areas: TA-107 into 2,"
+  },
+  {
+   "slug": "paging-change-proof",
+   "name": "SAANO Paging Change Proof",
+   "code": "PGS-06",
+   "paths": [
+    "paging-change-proof/index.html"
+   ],
+   "expect": "The change is a trade: better on pages for each search (-0.34), worse on time to answer (+101 ms). No proven effect on searches answered. Based on 9"
+  },
+  {
+   "slug": "shed-order-proof",
+   "name": "SAANO Shed Order Proof",
+   "code": "SEG-01",
+   "paths": [
+    "shed-order-proof/index.html"
+   ],
+   "expect": "The agreed order was broken in 45 of 90 minutes of shedding. 33,922 requests were refused while less important traffic was served, and Registrations"
+  },
+  {
+   "slug": "ddn-throttle-planner",
+   "name": "SAANO DDN Throttle Planner",
+   "code": "SEG-02",
+   "paths": [
+    "ddn-throttle-planner/index.html"
+   ],
+   "expect": "Set a delay of 200 ms and a throttling factor of 35 %. The worst second falls from 93 % to 80 % MME load. The delay makes 3,165 notifications"
+  },
+  {
+   "slug": "signalling-priority-matrix",
+   "name": "SAANO Signalling Priority Matrix",
+   "code": "SEG-03",
+   "paths": [
+    "signalling-priority-matrix/index.html"
+   ],
+   "expect": "Your plan puts 4 pairs of classes in the wrong order on Diameter and 5G SBI, and the translations reverse 5 and merge 14; MME-1 (GTP-C to Diameter)"
+  },
+  {
+   "slug": "slice-isolation-lens",
+   "name": "SAANO Slice Isolation Lens",
+   "code": "SEG-04",
+   "paths": [
+    "slice-isolation-lens/index.html"
+   ],
+   "expect": "Video events disturbs Payments: when it is busy, the delay of Payments goes from 21 to 57 ms, 10 min later. No other pair is linked. Broadband and"
+  },
+  {
+   "slug": "device-class-splitter",
+   "name": "SAANO Device Class Splitter",
+   "code": "SEG-05",
+   "paths": [
+    "device-class-splitter/index.html"
+   ],
+   "expect": "Unknown and IoT deserve a separate policy. Unknown devices are 5 % of the total and make 13 % of the signalling. 2 type codes are missing from your"
+  },
+  {
+   "slug": "priority-admission-check",
+   "name": "SAANO Priority Admission Check",
+   "code": "SEG-06",
+   "paths": [
+    "priority-admission-check/index.html"
+   ],
+   "expect": "Operator voice should be protected but can be pushed out by Emergency call, Public safety voice. Of 37 requests into the cell, 11 are refused and 22"
+  },
+  {
+   "slug": "prb-class-split",
+   "name": "SAANO PRB Class Split",
+   "code": "PRB-01",
+   "paths": [
+    "prb-class-split/index.html"
+   ],
+   "expect": "Video streaming fills 49 % of the busiest hour, 20:00 UTC, when the network runs at 54 %. 4 of 34 cells reach 80 %, led by S101-3. Taking 15 % off"
+  },
+  {
+   "slug": "slice-prb-quota-planner",
+   "name": "SAANO Slice PRB Quota Planner",
+   "code": "PRB-02",
+   "paths": [
+    "slice-prb-quota-planner/index.html"
+   ],
+   "expect": "The policy breaks 2 rules. Minimums of Broadband 5 %, Home internet 10 %, Factory control 25 %, Live event 15 % cut weighted unserved demand by 53 %."
+  },
+  {
+   "slug": "voice-prb-guard",
+   "name": "SAANO Voice PRB Guard",
+   "code": "PRB-03",
+   "paths": [
+    "voice-prb-guard/index.html"
+   ],
+   "expect": "With AMR-WB 12.65 kbit/s, a call at the cell edge takes 7.6 times the blocks of one in good coverage. 2 of 28 cells keep too few blocks for voice;"
+  },
+  {
+   "slug": "umts-code-power-split",
+   "name": "SAANO UMTS Code/Power Split",
+   "code": "PRB-04",
+   "paths": [
+    "umts-code-power-split/index.html"
+   ],
+   "expect": "5 of 18 cells have room for fewer than 20 more calls: 3 cells will run out of codes and 2 cells out of power. The tightest is U301-3 with 0 left, its"
+  },
+  {
+   "slug": "gsm-timeslot-split",
+   "name": "SAANO GSM Timeslot Split",
+   "code": "PRB-05",
+   "paths": [
+    "gsm-timeslot-split/index.html"
+   ],
+   "expect": "14 of 32 cells refuse more than 2 % of calls, G402-1 most with 33 %. A new split alone cures 10 cells. 5 need hardware: 5 transceivers in all."
+  },
+  {
+   "slug": "layer-steer-planner",
+   "name": "SAANO Layer Steer Planner",
+   "code": "PRB-06",
+   "paths": [
+    "layer-steer-planner/index.html"
+   ],
+   "expect": "6 of 14 sectors have a layer above 70 %. Steering 80 Mbit/s to emptier layers brings 3 of them under it. S502-1 goes from 180 % to 83 % on its"
+  },
+  {
+   "slug": "default-drift-scanner",
+   "name": "SAANO Default Drift Scanner",
+   "code": "CMP-01",
+   "paths": [
+    "default-drift-scanner/index.html"
+   ],
+   "expect": "58 settings of 462 checked do not meet the baseline: 49 left at the factory value, 7 drifted and 2 running on an approval that has ended. Transport"
+  },
+  {
+   "slug": "emergency-path-readiness",
+   "name": "SAANO Emergency Path Readiness",
+   "code": "CMP-02",
+   "paths": [
+    "emergency-path-readiness/index.html"
+   ],
+   "expect": "24 of 42 combinations of technology, zone and SIM condition are proven ready. 12 fail, 4 have no test in date and 2 have too few. The first to repair"
+  },
+  {
+   "slug": "hardening-sprint-planner",
+   "name": "SAANO Hardening Sprint Planner",
+   "code": "CMP-03",
+   "paths": [
+    "hardening-sprint-planner/index.html"
+   ],
+   "expect": "The plan removes 99 % of the plannable risk in 6 sprints, and 63 % of it in the first; working in order of arrival would remove 22 % in the first and"
+  },
+  {
+   "slug": "interconnect-shield-check",
+   "name": "SAANO Interconnect Shield Check",
+   "code": "CMP-04",
+   "paths": [
+    "interconnect-shield-check/index.html"
+   ],
+   "expect": "37 of 387 messages that should have been stopped went through. The weakest place is GTP, category 3, where 94 % got past. 7 allowed messages were"
+  },
+  {
+   "slug": "manual-defect-tracker",
+   "name": "SAANO Manual Defect Tracker",
+   "code": "CMP-05",
+   "paths": [
+    "manual-defect-tracker/index.html"
+   ],
+   "expect": "36 entries describe 32 different defects. 19 are still in the newest version, 2 of them after a correction, and 5 have not been checked there. 4"
+  },
+  {
+   "slug": "scas-readiness-matrix",
+   "name": "SAANO SCAS Readiness Matrix",
+   "code": "CMP-06",
+   "paths": [
+    "scas-readiness-matrix/index.html"
+   ],
+   "expect": "22 of 48 needed reports count today (46 %). 8 are missing, 14 stale and 4 failed or passed only in part. Begin with AMF-1 and TS 33.512. 1 product"
+  },
+  {
+   "slug": "country-compliance-pack",
+   "name": "SAANO Country Compliance Pack",
+   "code": "CMP-07",
+   "paths": [
+    "country-compliance-pack/index.html"
+   ],
+   "expect": "1 obligation is overdue and 21 to come are not ready, 6 of them due within 45 days. 19 documents are missing, 3 will have run out by the day they are"
+  },
+  {
+   "slug": "advisory-composer",
+   "name": "SAANO Advisory Composer",
+   "code": "CMP-08",
+   "paths": [
+    "advisory-composer/index.html"
+   ],
+   "expect": "The flaw scores 9.8, critical. 8 versions are affected, and 2 of them have no corrected version, so the workaround is all their users have. Of 33"
+  },
+  {
+   "slug": "evidence-trail-explorer",
+   "name": "SAANO Evidence Trail Explorer",
+   "code": "CMP-09",
+   "paths": [
+    "evidence-trail-explorer/index.html"
+   ],
+   "expect": "9 of 19 claims stand on thin ground: 8 on a single source and 1 on nothing. The heaviest source is E04, which 3 claims lead back to. 1 file no longer"
+  },
+  {
+   "slug": "audit-sampling-planner",
+   "name": "SAANO Audit Sampling Planner",
+   "code": "CMP-10",
+   "paths": [
+    "audit-sampling-planner/index.html"
+   ],
+   "expect": "Check 123 of 3,200 items. The list passes with at most 2 errors. 4 errors in 123 checked items means that up to 7.19 % of the list may be wrong at 95"
+  },
+  {
+   "slug": "clause-coverage-heatmap",
+   "name": "SAANO Clause Coverage Heatmap",
+   "code": "CMP-11",
+   "paths": [
+    "clause-coverage-heatmap/index.html"
+   ],
+   "expect": "25 of 47 clauses have enough current evidence. 6 clauses have none and 6 rest on one weak item; start with 10.3 Second site tested. 39 % of the hours"
+  },
+  {
+   "slug": "severity-calibrator",
+   "name": "SAANO Severity Calibrator",
+   "code": "CMP-12",
+   "paths": [
+    "severity-calibrator/index.html"
+   ],
+   "expect": "Agreement is fair (Fleiss kappa 0.25). Reviewer B rates higher than the group; Reviewer D rates lower. 16 findings are 2 or more levels apart and"
+  },
+  {
+   "slug": "rura-obligation-map",
+   "name": "SAANO RURA Obligation Map",
+   "code": "CMP-13",
+   "paths": [
+    "rura-obligation-map/index.html"
+   ],
+   "expect": "1 obligation is overdue: Q-22 (send the monthly KPI report from the network systems), 7 days late. 3 of 29 have no owner and 5 have no evidence. The"
+  },
+  {
+   "slug": "qos-kpi-definition-check",
+   "name": "SAANO QoS KPI Definition Check",
+   "code": "CMP-14",
+   "paths": [
+    "qos-kpi-definition-check/index.html"
+   ],
+   "expect": "8 of 9 KPIs depart from the public definition. The largest gap is 3G bearer set-up: you report 93.56 %, the definition gives 96.55 %, mostly because"
+  },
+  {
+   "slug": "consumer-harm-meter",
+   "name": "SAANO Consumer Harm Meter",
+   "code": "CMP-15",
+   "paths": [
+    "consumer-harm-meter/index.html"
+   ],
+   "expect": "Fibre cut on the hill road in Hilltown did the most harm: 417,300 person-hours without service, 17 % of all harm points. The largest event for the"
+  },
+  {
+   "slug": "licensee-inspection-planner",
+   "name": "SAANO Licensee Inspection Planner",
+   "code": "CMP-16",
+   "paths": [
+    "licensee-inspection-planner/index.html"
+   ],
+   "expect": "34 visits fit into the 72 team days and cover 75 % of the risk. Visiting whoever waited longest would cover 64 %, so the order is worth 11 points. 12"
+  },
+  {
+   "slug": "next-release-errata",
+   "name": "SAANO Next Release Errata",
+   "code": "CMP-17",
+   "paths": [
+    "next-release-errata/index.html"
+   ],
+   "expect": "Release 8.2.1 carries 15 known issues, and 11 touch what you will use. 3 serious issues have no way round: KI-101 calls drop when both links fail"
+  },
+  {
+   "slug": "standards-drift-radar",
+   "name": "SAANO Standards Drift Radar",
+   "code": "CMP-18",
+   "paths": [
+    "standards-drift-radar/index.html"
+   ],
+   "expect": "12 of 18 references need a correction: 1 withdrawn, 1 to a draft, 4 outside Release 17, 4 behind in the same release, 2 without a version. 3"
+  },
+  {
+   "slug": "attack-surface-atlas",
+   "name": "SAANO Attack Surface Atlas",
+   "code": "CYB-01",
+   "paths": [
+    "attack-surface-atlas/index.html"
+   ],
+   "expect": "41 of 133 assets can be reached from outside, 21 of them from the internet. 5 of those have gone more than 90 days without a patch and 3 have no"
+  },
+  {
+   "slug": "crypto-quantum-clock",
+   "name": "SAANO Crypto Quantum Clock",
+   "code": "CYB-02",
+   "paths": [
+    "crypto-quantum-clock/index.html"
+   ],
+   "expect": "Against 2035, 10 of 13 public-key systems are already late. The worst is Lawful request archive, which should have started in 2013.5. With 3"
+  },
+  {
+   "slug": "detection-coverage-navigator",
+   "name": "SAANO Detection Coverage Navigator",
+   "code": "CYB-03",
+   "paths": [
+    "detection-coverage-navigator/index.html"
+   ],
+   "expect": "Proved rules cover 43 % of your threat weight: 13 of 31 techniques. 5 have a rule that nothing proves and 13 have no working rule, the heaviest being"
+  },
+  {
+   "slug": "component-exposure-ledger",
+   "name": "SAANO Component Exposure Ledger",
+   "code": "CYB-04",
+   "paths": [
+    "component-exposure-ledger/index.html"
+   ],
+   "expect": "17 affected component versions sit in your products and reach 8 of 8 systems, 2 of them facing the internet. Begin with sample-log-writer 3.0.4 on"
+  },
+  {
+   "slug": "privilege-path-mapper",
+   "name": "SAANO Privilege Path Mapper",
+   "code": "CYB-05",
+   "paths": [
+    "privilege-path-mapper/index.html"
+   ],
+   "expect": "29 of the 49 accounts that reach a critical system were never approved. Taking grp-project-2024 out of grp-platform closes 46 of 74 ways in, and 4"
+  },
+  {
+   "slug": "attack-chain-breaker",
+   "name": "SAANO Attack Chain Breaker",
+   "code": "CYB-06",
+   "paths": [
+    "attack-chain-breaker/index.html"
+   ],
+   "expect": "16 chains lead to something that must not happen, and 12 are open today. 4 controls (C11, C13, C14, C15) at 46 million RWF break them all, against"
+  },
+  {
+   "slug": "purple-team-planner",
+   "name": "SAANO Purple Team Planner",
+   "code": "CYB-07",
+   "paths": [
+    "purple-team-planner/index.html"
+   ],
+   "expect": "16 of 19 exercises fit into 6 weeks. If each ends with a detection that fires, the proved share of your threat weight goes from 22 % to 92 %. 3 do"
+  },
+  {
+   "slug": "detection-rule-drafter",
+   "name": "SAANO Detection Rule Drafter",
+   "code": "CYB-08",
+   "paths": [
+    "detection-rule-drafter/index.html"
+   ],
+   "expect": "The rule raises 10 of 980 lines. It catches 7 of the 9 lines labelled as suspicious, raises 3 false alarms and misses 2. Look at line 508 to see what"
+  },
+  {
+   "slug": "containment-playbooks",
+   "name": "SAANO Containment Playbooks",
+   "code": "CYB-09",
+   "paths": [
+    "containment-playbooks/index.html"
+   ],
+   "expect": "The plan has 15 steps and contains the incident after 105 minutes if they run one after the other. 2 of 5 nodes can leave without customers noticing."
+  },
+  {
+   "slug": "threat-exposure-brief",
+   "name": "SAANO Threat Exposure Brief",
+   "code": "CYB-10",
+   "paths": [
+    "threat-exposure-brief/index.html"
+   ],
+   "expect": "15 of 55 open findings are past their limit. Self-care app is the most exposed service: 8 late, the oldest open for 275 days. Since 2026-06-30 the"
+  },
+  {
+   "slug": "ciso-risk-board",
+   "name": "SAANO CISO Risk Board",
+   "code": "CYB-11",
+   "paths": [
+    "ciso-risk-board/index.html"
+   ],
+   "expect": "An average year costs 1,222 million RWF, and one year in twenty costs more than 4,265 million RWF. The chance of losing more than you can bear is 9.3"
+  },
+  {
+   "slug": "vendor-security-questions",
+   "name": "SAANO Vendor Security Questions",
+   "code": "CYB-12",
+   "paths": [
+    "vendor-security-questions/index.html"
+   ],
+   "expect": "Supplier A is a high-risk supplier with 10 of 11 points. Its answers reach 71 % of the weight. 2 red flags (A2, D3) have to be settled before you"
+  },
+  {
+   "slug": "cdr-chain-integrity",
+   "name": "SAANO CDR Chain Integrity",
+   "code": "BIL-01",
+   "paths": [
+    "cdr-chain-integrity/index.html"
+   ],
+   "expect": "2,761 records never reached billing, 0.82 % of what the nodes wrote. 3 files were never collected, which is 70 % of the loss; the weakest chain is"
+  },
+  {
+   "slug": "partial-record-stitcher",
+   "name": "SAANO Partial Record Stitcher",
+   "code": "BIL-02",
+   "paths": [
+    "partial-record-stitcher/index.html"
+   ],
+   "expect": "1,814 MB did not reach the bill, worth RWF 2,721. Most of it comes from GW-3. 25 of 358 sessions are broken: 11 parts are missing in the middle and 4"
+  },
+  {
+   "slug": "tariff-clock-guard",
+   "name": "SAANO Tariff Clock Guard",
+   "code": "BIL-03",
+   "paths": [
+    "tariff-clock-guard/index.html"
+   ],
+   "expect": "190 of 3,890 records were rated in the wrong band. 127 of them follow the node's clock; MSC-2, 412 seconds slow, has the most. In those records"
+  },
+  {
+   "slug": "quota-storm-planner",
+   "name": "SAANO Quota Storm Planner",
+   "code": "BIL-04",
+   "paths": [
+    "quota-storm-planner/index.html"
+   ],
+   "expect": "At 50 MB the busy hour (20) needs 73 requests a second against a capacity of 500. After an outage the first renewals peak at 542 a second, more than"
+  },
+  {
+   "slug": "rating-group-triangulator",
+   "name": "SAANO Rating Group Triangulator",
+   "code": "BIL-05",
+   "paths": [
+    "rating-group-triangulator/index.html"
+   ],
+   "expect": "4 rating groups carry traffic without a price (85, 95, 80, 99): 1.04 TB, worth RWF 520,375 at your reference price. The default group takes 11.5 % of"
+  },
+  {
+   "slug": "camel-reach-map",
+   "name": "SAANO CAMEL Reach Map",
+   "code": "IN-01",
+   "paths": [
+    "camel-reach-map/index.html"
+   ],
+   "expect": "At least 9,759 of 22,517 prepaid roamers use a service that cannot be charged live. Partner 03 is the largest case with 3,174. For 9,385 of the cases"
+  },
+  {
+   "slug": "scp-outage-simulator",
+   "name": "SAANO SCP Outage Simulator",
+   "code": "IN-02",
+   "paths": [
+    "scp-outage-simulator/index.html"
+   ],
+   "expect": "In this outage 67,041 calls are refused and 1,770 run without charging. That costs RWF 3,184,646 against a normal period. Setting Local call and"
+  },
+  {
+   "slug": "cap-dialogue-ladder",
+   "name": "SAANO CAP Dialogue Ladder",
+   "code": "IN-03",
+   "paths": [
+    "cap-dialogue-ladder/index.html"
+   ],
+   "expect": "10 of 180 dialogues have a fault. The most common is \"time differs\" with 3. 294 seconds of talk were not reported for charging, worth RWF 176."
+  },
+  {
+   "slug": "scp-route-guard",
+   "name": "SAANO SCP Route Guard",
+   "code": "IN-04",
+   "paths": [
+    "scp-route-guard/index.html"
+   ],
+   "expect": "2 of 12 triggers have no working route: MSC-2 Text message, TAS-1 Forwarded call. 59,735 attempts an hour, 26.4 % of the total, are sent down a path"
+  },
+  {
+   "slug": "volte-prepaid-parity",
+   "name": "SAANO VoLTE Prepaid Parity",
+   "code": "IN-05",
+   "paths": [
+    "volte-prepaid-parity/index.html"
+   ],
+   "expect": "5 of 12 scenarios do not behave the same on VoLTE, first of all Balance ends during the call (announcement, cut-off). At your traffic, VoLTE charges"
+  },
+  {
+   "slug": "sms-delivery-funnel",
+   "name": "SAANO SMS Delivery Funnel",
+   "code": "VAS-01",
+   "paths": [
+    "sms-delivery-funnel/index.html"
+   ],
+   "expect": "87.2 % of 6,500 messages reached the phone; 833 were lost on the way, most often because of \"phone off\" (336). Promotions has the lowest delivery,"
+  },
+  {
+   "slug": "ussd-session-doctor",
+   "name": "SAANO USSD Session Doctor",
+   "code": "VAS-02",
+   "paths": [
+    "ussd-session-doctor/index.html"
+   ],
+   "expect": "75.1 % of 1,500 sessions finish. Most people are lost at Choose bundle: 90, mostly running out of time. The network ends 82 sessions and the timer"
+  },
+  {
+   "slug": "crbt-path-check",
+   "name": "SAANO CRBT Path Check",
+   "code": "VAS-03",
+   "paths": [
+    "crbt-path-check/index.html"
+   ],
+   "expect": "92.2 % of 816 calls to lines with the service gave the caller the right tone. The most common fault is \"caller cannot hear it\" (28), and TAS-1 is the"
+  },
+  {
+   "slug": "forwarding-loop-audit",
+   "name": "SAANO Forwarding Loop Audit",
+   "code": "VAS-04",
+   "paths": [
+    "forwarding-loop-audit/index.html"
+   ],
+   "expect": "4 loops hold 10 numbers; in 2 of them every call goes round. The longest chain has 7 steps, and 2 are longer than 5. 40 forwardings lead to costly"
+  },
+  {
+   "slug": "supp-service-parity",
+   "name": "SAANO Supp Service Parity",
+   "code": "VAS-05",
+   "paths": [
+    "supp-service-parity/index.html"
+   ],
+   "expect": "221 of 883 subscribers would see a service change on VoLTE. The largest group is call waiting for Prepaid, with 94 of 551 entries. 32 call bars are"
+  },
+  {
+   "slug": "delivery-timer-collision",
+   "name": "SAANO Delivery Timer Collision",
+   "code": "SMS-01",
+   "paths": [
+    "delivery-timer-collision/index.html"
+   ],
+   "expect": "3 of 10 waits end too early. The worst is 4G by the MME: the SMSC stops after 30 s, but the message can still be confirmed until 46 s. 1 retry starts"
+  },
+  {
+   "slug": "cause-code-translator",
+   "name": "SAANO Cause Code Translator",
+   "code": "SMS-02",
+   "paths": [
+    "cause-code-translator/index.html"
+   ],
+   "expect": "The largest cause is MAP user error 6, Absent subscriber SM: the phone is off or out of coverage. It explains 26 % of 22,605 failures. For 6,263 of"
+  },
+  {
+   "slug": "sms-firewall-gate-check",
+   "name": "SAANO SMS Firewall Gate Check",
+   "code": "SMS-03",
+   "paths": [
+    "sms-firewall-gate-check/index.html"
+   ],
+   "expect": "3 of 4 categories miss your limits: Category 2, Category 3, SMS rules. 18 of 125 tests that should have been stopped came through, 7 of them with"
+  },
+  {
+   "slug": "charging-outage-leak-meter",
+   "name": "SAANO Charging Outage Leak Meter",
+   "code": "SMS-04",
+   "paths": [
+    "charging-outage-leak-meter/index.html"
+   ],
+   "expect": "Charging was away for 554 minutes. In that time 88,555 SMS went out unbilled and 58,753 were refused, worth RWF 1,238,069 at your price. The"
+  },
+  {
+   "slug": "grey-route-detector",
+   "name": "SAANO Grey Route Detector",
+   "code": "SMS-05",
+   "paths": [
+    "grey-route-detector/index.html"
+   ],
+   "expect": "5 of 205 judged senders behave like business traffic on the person to person route. They sent 2,950 messages, 27.6 % of the route, and the 2,337"
+  },
+  {
+   "slug": "public-warning-readiness",
+   "name": "SAANO Public Warning Readiness",
+   "code": "SMS-06",
+   "paths": [
+    "public-warning-readiness/index.html"
+   ],
+   "expect": "A warning sent now would reach cells serving 65.1 % of the population in your list. The largest gap is cells without cell broadcast, 103,240 people."
+  },
+  {
+   "slug": "local-language-sms-cost",
+   "name": "SAANO Local Language SMS Cost",
+   "code": "SMS-07",
+   "paths": [
+    "local-language-sms-cost/index.html"
+   ],
+   "expect": "These 9 campaigns send 6,794,000 SMS parts. Plain characters bring that to 4,150,000 and save RWF 31,728,000, 39 %. The costliest is Christmas offer:"
+  },
+  {
+   "slug": "sms-ussd-kpi-coverage",
+   "name": "SAANO SMS USSD KPI Coverage",
+   "code": "SMS-08",
+   "paths": [
+    "sms-ussd-kpi-coverage/index.html"
+   ],
+   "expect": "Your data feeds 8 of 11 parameters in full and 1 in part; 2 cannot be given. The most useful column to add is read_at for SMS. From 400 test"
+  },
+  {
+   "slug": "festive-peak-storm-planner",
+   "name": "SAANO Festive Peak Storm Planner",
+   "code": "SMS-09",
+   "paths": [
+    "festive-peak-storm-planner/index.html"
+   ],
+   "expect": "As planned, a message sent at 00:14 waits 24 min for its first delivery attempt, and the backlog reaches 917,859. To keep every wait within 10 min"
+  },
+  {
+   "slug": "swap-signal-finder",
+   "name": "SAANO Swap Signal Finder",
+   "code": "LC-01",
+   "paths": [
+    "swap-signal-finder/index.html"
+   ],
+   "expect": "36 swaps of 430 scored 6 or more. Half of those that lost money saw the first of it leave within 22 min. Agent 107 has more high scores than chance"
+  },
+  {
+   "slug": "old-sim-afterlife",
+   "name": "SAANO Old SIM Afterlife",
+   "code": "LC-02",
+   "paths": [
+    "old-sim-afterlife/index.html"
+   ],
+   "expect": "86 old SIMs of 300 still worked after the change, half of them for longer than 19 h. 32 received SMS, where one-time codes also arrive; 9 were still"
+  },
+  {
+   "slug": "empty-field-reader",
+   "name": "SAANO Empty Field Reader",
+   "code": "LC-03",
+   "paths": [
+    "empty-field-reader/index.html"
+   ],
+   "expect": "The weakest field is contact person phone: 65 % of lines have something in it, but only 54 % hold a usable value. \"Reach the holder\" cannot be met"
+  },
+  {
+   "slug": "subscriber-db-blackout",
+   "name": "SAANO Subscriber DB Blackout",
+   "code": "LC-04",
+   "paths": [
+    "subscriber-db-blackout/index.html"
+   ],
+   "expect": "After 75 min without the database, 726,489 subscribers (61 %) are out of service, and nobody can be called from the first minute. The return asks for"
+  },
+  {
+   "slug": "barred-but-working",
+   "name": "SAANO Barred But Working",
+   "code": "LC-05",
+   "paths": [
+    "barred-but-working/index.html"
+   ],
+   "expect": "103 barred lines of 347 still work in the network, with traffic worth RWF 110,188 in 9 days. Most of it is data, and GW-2 carries 81 % of the value."
+  },
+  {
+   "slug": "paid-but-still-cut",
+   "name": "SAANO Paid But Still Cut",
+   "code": "LC-06",
+   "paths": [
+    "paid-but-still-cut/index.html"
+   ],
+   "expect": "44 customers have paid and are still cut, the longest for 10.7 days. The others waited a median of 1.2 h, and \"posted\" is the slowest step with 68 %"
+  },
+  {
+   "slug": "number-quarantine-gate",
+   "name": "SAANO Number Quarantine Gate",
+   "code": "LC-07",
+   "paths": [
+    "number-quarantine-gate/index.html"
+   ],
+   "expect": "823 of 1,200 waiting numbers can go out today: 3 blocks in full, 6 in part, 3 on hold. 100 numbers are old enough under the 90-day rule and still"
+  },
+  {
+   "slug": "eir-fail-open-lab",
+   "name": "SAANO EIR Fail Open Lab",
+   "code": "LC-08",
+   "paths": [
+    "eir-fail-open-lab/index.html"
+   ],
+   "expect": "Over a day with 90 minutes of outage, letting everyone in admits 178 barred phone checks and refusing everyone turns away 44,341 legitimate ones."
+  },
+  {
+   "slug": "device-data-trail",
+   "name": "SAANO Device Data Trail",
+   "code": "LC-09",
+   "paths": [
+    "device-data-trail/index.html"
+   ],
+   "expect": "30 of 779 IMEI entries (3.9 %) have a fault in the number itself. 4 devices appear on more than 5 SIMs; the first one carried 31, up to 12 of them on"
+  },
+  {
+   "slug": "mobile-money-pin-path",
+   "name": "SAANO Mobile Money PIN Path",
+   "code": "USS-01",
+   "paths": [
+    "mobile-money-pin-path/index.html"
+   ],
+   "expect": "The PIN can be read on 4 of 6 links and is kept in clear in 2 logs, open to 49 people. Begin with the USSD gateway, which keeps it for 90 days. The"
+  },
+  {
+   "slug": "ussd-code-route-auditor",
+   "name": "SAANO USSD Code Route Auditor",
+   "code": "USS-02",
+   "paths": [
+    "ussd-code-route-auditor/index.html"
+   ],
+   "expect": "6 of 23 live codes do not reach their application: 4 end at another one, 1 has no route and 1 sits on a dead link. 3 are in the range that belongs to"
+  },
+  {
+   "slug": "ussi-sunset-readiness",
+   "name": "SAANO USSI Sunset Readiness",
+   "code": "USS-03",
+   "paths": [
+    "ussi-sunset-readiness/index.html"
+   ],
+   "expect": "With 3G gone, 99.8 % of today's USSD sessions still work; with 2G gone, 75 %; with neither, 21 %. The largest loss is Balance and bundles with 16.1M"
+  },
+  {
+   "slug": "restore-proof-board",
+   "name": "SAANO Restore Proof Board",
+   "code": "ITO-01",
+   "paths": [
+    "restore-proof-board/index.html"
+   ],
+   "expect": "3 of 18 restore claims can be kept once everything below them is counted; 8 are proven when looked at alone. 4 systems have never been restored. Test"
+  },
+  {
+   "slug": "point-of-no-return",
+   "name": "SAANO Point Of No Return",
+   "code": "ITO-02",
+   "paths": [
+    "point-of-no-return/index.html"
+   ],
+   "expect": "With 10 % overrun, the last moment to turn back is 02:50, inside step 9 (Move the remaining prepaid groups). The work ends at 03:44. Even on plan,"
+  },
+  {
+   "slug": "failover-drill-composer",
+   "name": "SAANO Failover Drill Composer",
+   "code": "ITO-03",
+   "paths": [
+    "failover-drill-composer/index.html"
+   ],
+   "expect": "10 of 13 systems can be drilled between 23:00 and 04:36, starting with Alarm system. The record of past drills scores 61 of 100; 2 systems with a"
   }
- ]
+ ],
+ "catalogue": "Tools with a code (CO-02 and the like) share /tools/kit/: press #sample, read '.verdict p:last-child'. Each sample's figures were also worked out by a separate Python script that does not use the tool."
 }

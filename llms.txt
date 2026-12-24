@@ -1,6 +1,6 @@
 # SAANO AI Networks
 
-> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and a catalogue of 235 telecom tools: 193 ready to run and 42 in development. Self-serve trials are open on the website. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors mainly Ericsson and ZTE, with Nokia in managed services and adjacent Huawei exposure).
+> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and 235 telecom tools, all open to run on the website: each opens on a worked example and reads the visitor's own export in the browser. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors mainly Ericsson and ZTE, with Nokia in managed services and adjacent Huawei exposure).
 
 ## Field answers
 - [VoLTE call setup failure: how to find the root cause end to end](https://saano-io.pages.dev/answers/volte-call-setup-failure-root-cause/): Follow the call along its path and find the first boundary where a request is refused or times out.
@@ -11,7 +11,7 @@
 - [What evidence a telecom root cause analysis needs, and why each item matters](https://saano-io.pages.dev/answers/telecom-rca-evidence-checklist/): A root cause can only be proven from evidence that covers the incident window and a normal baseline.
 
 ## Tools
-- [Trial tools](https://saano-io.pages.dev/tools/): self-serve checks that read one export in the browser; the file is not uploaded
+- [Trial tools](https://saano-io.pages.dev/tools/): all 235 telecom tools plus checks for banks, insurers, utilities, government and transport; each reads an export in the browser and uploads nothing
 - [Signalling Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
 - [3G Switch-off Readiness](https://saano-io.pages.dev/tools/sunset-readiness/): VoLTE readiness and 3G-only devices by area
 - [3G Device Census](https://saano-io.pages.dev/tools/device-census/): devices that stop working at the switch-off

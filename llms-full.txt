@@ -1,6 +1,6 @@
 # SAANO AI Networks
 
-> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and a catalogue of 235 telecom tools: 193 ready to run and 42 in development. Self-serve trials are open on the website. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors mainly Ericsson and ZTE, with Nokia in managed services and adjacent Huawei exposure).
+> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and 235 telecom tools, all open to run on the website: each opens on a worked example and reads the visitor's own export in the browser. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors mainly Ericsson and ZTE, with Nokia in managed services and adjacent Huawei exposure).
 
 ## Field answers
 - [VoLTE call setup failure: how to find the root cause end to end](https://saano-io.pages.dev/answers/volte-call-setup-failure-root-cause/): Follow the call along its path and find the first boundary where a request is refused or times out.
@@ -11,7 +11,7 @@
 - [What evidence a telecom root cause analysis needs, and why each item matters](https://saano-io.pages.dev/answers/telecom-rca-evidence-checklist/): A root cause can only be proven from evidence that covers the incident window and a normal baseline.
 
 ## Tools
-- [Trial tools](https://saano-io.pages.dev/tools/): self-serve checks that read one export in the browser; the file is not uploaded
+- [Trial tools](https://saano-io.pages.dev/tools/): all 235 telecom tools plus checks for banks, insurers, utilities, government and transport; each reads an export in the browser and uploads nothing
 - [Signalling Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
 - [3G Switch-off Readiness](https://saano-io.pages.dev/tools/sunset-readiness/): VoLTE readiness and 3G-only devices by area
 - [3G Device Census](https://saano-io.pages.dev/tools/device-census/): devices that stop working at the switch-off
@@ -376,3 +376,300 @@ When failures rise across many cells in the same window, a shared resource such 
 - IETF RFC 3261 (SIP), RFC 3312 (preconditions), RFC 6733 (Diameter base)  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
 Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+
+## All 235 telecom tools
+
+### Core network
+- [SAANO Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): Ranks a day of call and session failures by cause, says what each code means in the standard and where to look first.
+- [SAANO Call Flow Ladder](https://saano-io.pages.dev/tools/call-flow-ladder/): Finds the first message that was refused or never answered in a packet capture, and draws the exchange around it node by node.
+- [SAANO Core KPI Dashboard](https://saano-io.pages.dev/tools/core-kpi-dashboard/): Works out the success rate of every core procedure on every function from your counter exports, and puts the function that fell furthest below its own past at the top.
+- [SAANO NF Health](https://saano-io.pages.dev/tools/nf-health/): Scores every network function on seven vital signs, from discovery failures and HTTP/2 errors to memory and licence use, and gives the time left before a limit is reached.
+- [SAANO Signalling Monitor](https://saano-io.pages.dev/tools/signalling-monitor/): Shows which signalling partner is failing over SS7, Diameter or SEPP, whether the cause is lost answers, error answers or a link that keeps dropping, and in which 15 minutes.
+- [SAANO Roaming Check](https://saano-io.pages.dev/tools/roaming-check/): Compares each roaming partner's IR.21 with your realm routing and firewall list, and ties every drop in roaming success to the field that no longer matches.
+- [SAANO IMS Voice Check](https://saano-io.pages.dev/tools/ims-voice-check/): Joins every failed voice call with its bearer record and its cell, and says whether radio, packet core, IMS or fallback lost it.
+- [SAANO CS Route Analyser](https://saano-io.pages.dev/tools/cs-route-analyser/): Sets the blocking measured on each voice route against what Erlang B gives for its circuits, so that a route short of circuits is told apart from one with a fault.
+- [SAANO Subscriber Profile Audit](https://saano-io.pages.dev/tools/subscriber-profile-audit/): Compares every subscriber profile with the rule of its tariff plan and groups the differences by fault, so that one wrong provisioning flow becomes one list to correct.
+- [SAANO Charging Check](https://saano-io.pages.dev/tools/charging-check/): Finds the data sessions that used the network and were never charged, with the result code, the charging node and the hour behind each one.
+- [SAANO Signalling Security Audit](https://saano-io.pages.dev/tools/signalling-security-audit/): Tests your signalling firewall against your own baseline for SS7, Diameter and GTP, and shows which messages from outside got through each gap.
+- [SAANO Cloud Platform Watch](https://saano-io.pages.dev/tools/cloud-platform-watch/): Takes each dip in a network function's KPI and checks what the hosts under its pods were doing just before, so the ticket goes to the platform team or to the vendor of the function.
+- [SAANO Root Alarm Finder](https://saano-io.pages.dev/tools/root-alarm-finder/): Groups an alarm flood into storms and names the one shared router, host or route behind each, with the alarm that came first and every alarm that followed from it.
+- [SAANO Core Config Compare](https://saano-io.pages.dev/tools/core-config-compare/): Compares the configuration of two nodes that must be able to replace each other, and lists what would be missing on the day one of them fails.
+- [SAANO Counter and Alarm Lookup](https://saano-io.pages.dev/tools/counter-and-alarm-lookup/): Answers what a counter counts or what clears an alarm with the exact passage from your own vendor documents, for the release each node runs.
+- [SAANO MOP Builder](https://saano-io.pages.dev/tools/mop-builder/): Turns a change request and the vendor's own procedure into a step list, one node at a time with a check after each, and lists what the documents leave open.
+- [SAANO RCA Pack](https://saano-io.pages.dev/tools/rca-pack/): Puts the ticket, alarms, counters, traces and change record of one incident on a single UTC timeline, finds the first deviation, and tests whether a change caused it.
+- [SAANO Lab Rehearsal](https://saano-io.pages.dev/tools/lab-rehearsal/): Checks in a lab, before the change window, that a fix cures the fault seen in your incident capture, how fast service returns, and that the rollback works.
+- [SAANO Daily Core Report](https://saano-io.pages.dev/tools/daily-core-report/): Turns the last 24 hours of core counters, alarms and configuration into one morning page.
+
+### VoLTE and VoNR
+- [SAANO Voice Doc Copilot](https://saano-io.pages.dev/tools/voice-doc-copilot/): Finds the passage that answers a voice question in the documents you load, and shows its document, section and release.
+- [SAANO Launch Gate](https://saano-io.pages.dev/tools/launch-gate/): Decides go or no-go for a voice launch by checking each agreed line against its own evidence.
+- [SAANO Device Readiness Map](https://saano-io.pages.dev/tools/device-readiness-map/): Counts, for each handset model, how many users really use LTE, VoLTE, 5G SA and VoNR, names the models that need a fix, and forecasts the share of voice users on VoNR.
+- [SAANO Config Auditor](https://saano-io.pages.dev/tools/config-auditor/): Compares the voice settings live on your radio, core and SBC nodes with the profile your team agreed, and ranks every mismatch by the calls that pass through it.
+- [SAANO KPI Book and Watch](https://saano-io.pages.dev/tools/kpi-book-and-watch/): Keeps one agreed formula for each voice KPI, computes it for every cluster and day, and flags a KPI that moved away from its own last seven days.
+- [SAANO Call-Flow Tracer](https://saano-io.pages.dev/tools/call-flow-tracer/): Joins captures from several interfaces into one call ladder on one clock, and marks the first message that failed and the node that sent it.
+- [SAANO Automated RCA](https://saano-io.pages.dev/tools/automated-rca/): Puts alarms, changes, PM, traces and tickets of one incident on one time line, finds the first thing that went wrong, and tests whether the change before it was the cause.
+- [SAANO Change Guard](https://saano-io.pages.dev/tools/change-guard/): Prepares a network change from its request, the release document and a snapshot, then checks the voice KPIs after 30 minutes, 24 hours and 7 days, next door as well.
+- [SAANO Proof Lab](https://saano-io.pages.dev/tools/proof-lab/): Judges a lab rehearsal of a fix. It compares the fault you rebuilt in the lab with the one seen in production, then measures how fast registrations came back after the fix.
+- [SAANO Capacity and Business Case](https://saano-io.pages.dev/tools/capacity-and-business-case/): Shows when each part of the voice network runs out of licensed capacity, by which date to order more, and what the order costs and protects.
+
+### Charging and billing
+- [SAANO CDR Chain Integrity](https://saano-io.pages.dev/tools/cdr-chain-integrity/): Finds call and data records that left the charging node and never reached billing.
+- [SAANO Partial Record Stitcher](https://saano-io.pages.dev/tools/partial-record-stitcher/): Joins the partial records of each data session or long call back into one, shows the parts that are missing, and sets the true volume beside what billing received.
+- [SAANO Tariff Clock Guard](https://saano-io.pages.dev/tools/tariff-clock-guard/): Finds calls and sessions rated in the wrong tariff band because a node's clock was off at the switch time, and adds up what was charged too much and too little.
+- [SAANO Quota Storm Planner](https://saano-io.pages.dev/tools/quota-storm-planner/): Works out how many credit requests a second your online charging system must answer for a given quota size, and how high the wave is when all sessions renew together after an outage.
+- [SAANO Rating Group Triangulator](https://saano-io.pages.dev/tools/rating-group-triangulator/): Compares the rating groups in your policy rules, your charging system and your data records, and finds traffic that has no price or lands in the default group by mistake.
+
+### Messaging
+- [SAANO Delivery Timer Collision](https://saano-io.pages.dev/tools/delivery-timer-collision/): Lays the waiting timers of every SMS hop on one time line and shows where the SMSC stops listening while the message can still reach the phone.
+- [SAANO Cause Code Translator](https://saano-io.pages.dev/tools/cause-code-translator/): Turns the failure codes of four SMS layers into plain words, says whether a retry can help and who has to act, and ranks the causes by messages lost.
+- [SAANO SMS Firewall Gate Check](https://saano-io.pages.dev/tools/sms-firewall-gate-check/): Reads the test log of a signalling firewall and shows, category by category, what was stopped, what leaked and which good messages were blocked by mistake.
+- [SAANO Charging Outage Leak Meter](https://saano-io.pages.dev/tools/charging-outage-leak-meter/): Works out how many SMS went out unbilled, or were refused, while online charging was down, from the outage times and your traffic curve.
+- [SAANO Grey Route Detector](https://saano-io.pages.dev/tools/grey-route-detector/): Finds senders who push business SMS over the person to person route, by five habits people do not have, and prices the termination revenue that was missed.
+- [SAANO Public Warning Readiness](https://saano-io.pages.dev/tools/public-warning-readiness/): Shows what part of the population a cell broadcast warning would reach today, why the rest would miss it, and which warning texts are not ready.
+- [SAANO Local Language SMS Cost](https://saano-io.pages.dev/tools/local-language-sms-cost/): Counts how many SMS parts a text in Kinyarwanda, Kiswahili, French or another language really costs, names the characters that double the price and writes a plain version.
+- [SAANO SMS USSD KPI Coverage](https://saano-io.pages.dev/tools/sms-ussd-kpi-coverage/): Tells you which SMS and USSD quality parameters your own test file or node totals can feed, works those out, and names the column you lack for each of the others.
+- [SAANO Festive Peak Storm Planner](https://saano-io.pages.dev/tools/festive-peak-storm-planner/): Runs a peak night through your SMSC minute by minute.
+
+### USSD and mobile money
+- [SAANO Mobile Money PIN Path](https://saano-io.pages.dev/tools/mobile-money-pin-path/): Follows a mobile money PIN from the phone to the wallet, shows every link and log where it can be read in clear, and searches a gateway log sample for PIN-like values.
+- [SAANO USSD Code Route Auditor](https://saano-io.pages.dev/tools/ussd-code-route-auditor/): Sends every USSD code of your register through the gateway's route table and finds codes that end at the wrong application, at a dead link, in the visited network's range or at…
+- [SAANO USSI Sunset Readiness](https://saano-io.pages.dev/tools/ussi-sunset-readiness/): Counts the USSD sessions that stop when 3G and 2G are switched off, service by service, and says whether the phone, the network or the kind of session is in the way.
+
+### SIM and subscriber life
+- [SAANO Swap Signal Finder](https://saano-io.pages.dev/tools/swap-signal-finder/): Scores every SIM swap by what came with it.
+- [SAANO Old SIM Afterlife](https://saano-io.pages.dev/tools/old-sim-afterlife/): Shows how long an old SIM keeps working after it was replaced or the number was ported away.
+- [SAANO Empty Field Reader](https://saano-io.pages.dev/tools/empty-field-reader/): Reads a subscriber register field by field and separates what is filled from what is usable.
+- [SAANO Subscriber DB Blackout](https://saano-io.pages.dev/tools/subscriber-db-blackout/): Works out what fails, and for how many people, minute by minute while the subscriber database (HLR, HSS or UDM) is away, and whether it can carry the rush when everyone comes back.
+- [SAANO Barred But Working](https://saano-io.pages.dev/tools/barred-but-working/): Finds lines that CRM or billing shows as barred while the network still serves them, with the service, the node, the days it went on and what the traffic was worth.
+- [SAANO Paid But Still Cut](https://saano-io.pages.dev/tools/paid-but-still-cut/): Follows every payment on a cut line until the service is back.
+- [SAANO Number Quarantine Gate](https://saano-io.pages.dev/tools/number-quarantine-gate/): Decides block by block which used phone numbers can go to a new customer.
+- [SAANO EIR Fail Open Lab](https://saano-io.pages.dev/tools/eir-fail-open-lab/): Compares the two rules a network can follow when the device register (EIR) is silent or slow.
+- [SAANO Device Data Trail](https://saano-io.pages.dev/tools/device-data-trail/): Checks the quality of IMEI records: length, check digit, filler values and type codes that are not in your list.
+
+### Call record analysis
+- [SAANO Flow Map](https://saano-io.pages.dev/tools/flow-map/): Turns cell events into trips between zones.
+- [SAANO Home Anchor](https://saano-io.pages.dev/tools/home-anchor/): Works out, for each hashed subscriber, the place where they sleep and the place where they spend the working day, and gives you the number of people per zone.
+- [SAANO Churn Weather](https://saano-io.pages.dev/tools/churn-weather/): Learns from your past months who tends to leave, tests itself on a later month it has not seen, and forecasts the coming month for each customer segment with the main reasons.
+- [SAANO Bypass Web](https://saano-io.pages.dev/tools/bypass-web/): Finds groups of SIMs that bring international calls in as local ones, by following shared devices, shared cells and shared called numbers out from the cases you already know.
+- [SAANO Leak Seismograph](https://saano-io.pages.dev/tools/leak-seismograph/): Watches the hourly totals of records and money as they pass from switch to bill, and marks the hour and the hand-over where they start to go missing.
+- [SAANO Demand Terrain](https://saano-io.pages.dev/tools/demand-terrain/): Forecasts weekly traffic for every cell or zone twelve weeks ahead with a margin, and gives you the cells that will pass their limit and the week it happens.
+- [SAANO Silent Zones](https://saano-io.pages.dev/tools/silent-zones/): Shows the places where calls break off or have to be made twice far more often than elsewhere, ranked by the number of people who went through it.
+- [SAANO Sunset Planner](https://saano-io.pages.dev/tools/sunset-planner/): Plans the switch-off of 3G or 2G from call records.
+- [SAANO Visitor Arcs](https://saano-io.pages.dev/tools/visitor-arcs/): Follows foreign visitors on your network by home operator.
+- [SAANO CDR Autopilot](https://saano-io.pages.dev/tools/cdr-autopilot/): Runs your own list of controls over a day of call records and puts each result in the queue of the person who owns it, with pass or fail, the trend and the records behind it.
+
+### Compliance and regulation
+- [SAANO Default Drift Scanner](https://saano-io.pages.dev/tools/default-drift-scanner/): Compares the settings on your nodes with your own secure baseline, and separates what was never changed from the factory value, what moved later, and what runs on an approval that has ended.
+- [SAANO Emergency Path Readiness](https://saano-io.pages.dev/tools/emergency-path-readiness/): Turns emergency test calls into a readiness matrix by technology, zone and SIM condition, and names each place where a caller would not reach the right centre with a location, in time.
+- [SAANO Hardening Sprint Planner](https://saano-io.pages.dev/tools/hardening-sprint-planner/): Puts open security findings into sprints so that each hour of work takes away as much risk as it can, within team hours, dependencies and change windows, and shows what that gains over…
+- [SAANO Interconnect Shield Check](https://saano-io.pages.dev/tools/interconnect-shield-check/): Reads the log of an agreed test of your signalling firewall and works out, message by message, what was stopped, what slipped through and which partner loses traffic that it is allowed…
+- [SAANO Manual Defect Tracker](https://saano-io.pages.dev/tools/manual-defect-tracker/): Follows the errors your engineers found in supplier documents.
+- [SAANO SCAS Readiness Matrix](https://saano-io.pages.dev/tools/scas-readiness-matrix/): Sets each network product against the 3GPP security assurance specifications that apply to it, and shows which test reports still count, which are stale and which are missing.
+- [SAANO Country Compliance Pack](https://saano-io.pages.dev/tools/country-compliance-pack/): Joins your list of obligations in each country with the evidence you hold, and builds one pack per country.
+- [SAANO Advisory Composer](https://saano-io.pages.dev/tools/advisory-composer/): Works out a CVSS v3.1 base score, then writes the advisory around it.
+- [SAANO Evidence Trail Explorer](https://saano-io.pages.dev/tools/evidence-trail-explorer/): Draws what rests on what in an audit file, finds the controls and findings that hang on a single source or on none, and checks each loaded file against the fingerprint in your register.
+- [SAANO Audit Sampling Planner](https://saano-io.pages.dev/tools/audit-sampling-planner/): Works out how many records an audit has to check, picks them at random in a way anyone can repeat, and says what the errors found allow you to conclude about the whole list.
+- [SAANO Clause Coverage Heatmap](https://saano-io.pages.dev/tools/clause-coverage-heatmap/): Lays your tests and evidence over the clauses of a standard or regulation and shows which clauses have nothing behind them, which hang on one weak item, and where work was spent twice.
+- [SAANO Severity Calibrator](https://saano-io.pages.dev/tools/severity-calibrator/): Compares how several reviewers graded the same findings, measures how far they agree, shows who grades high or low, and gives a severity with those habits taken out.
+- [SAANO RURA Obligation Map](https://saano-io.pages.dev/tools/rura-obligation-map/): Lists what a telecom licensee in Rwanda owes the regulator, from four regulations read at the source, with the owner, the evidence, the next date and whatever is late or has nobody…
+- [SAANO QoS KPI Definition Check](https://saano-io.pages.dev/tools/qos-kpi-definition-check/): Sets your KPI formulas against the public 3GPP definitions for 2G to 5G, names what is missing, taken out or averaged wrongly, and shows on your counters how far that moves the figure.
+- [SAANO Consumer Harm Meter](https://saano-io.pages.dev/tools/consumer-harm-meter/): Turns faults and billing errors into what people went through.
+- [SAANO Licensee Inspection Planner](https://saano-io.pages.dev/tools/licensee-inspection-planner/): Plans which licensees to inspect, when and by which team, so that the few field days a regulator has go where the risk is highest and travel is shared.
+- [SAANO Next Release Errata](https://saano-io.pages.dev/tools/next-release-errata/): Checks a list of known issues against the release you plan to load and the features you use, and leaves you with the ones that matter, a workaround or a test for each, and the…
+- [SAANO Standards Drift Radar](https://saano-io.pages.dev/tools/standards-drift-radar/): Finds every 3GPP reference in your documents and compares its version with the current one.
+
+### Network audit
+- [SAANO Evidence Locker](https://saano-io.pages.dev/tools/evidence-locker/): Gives each audit file a SHA-256 fingerprint and locks who, when and what into a chained manifest.
+- [SAANO Request List](https://saano-io.pages.dev/tools/request-list/): Turns an audit scope into an evidence request with a sample size for each control, then follows what arrived.
+- [SAANO Change Matcher](https://saano-io.pages.dev/tools/change-matcher/): Lays every changing command from the node logs over the approved change tickets and shows what was covered, what ran outside its window, what had no ticket and which tickets were never…
+- [SAANO Role Miner](https://saano-io.pages.dev/tools/role-miner/): Reads who holds which permission and proposes the few roles that explain most of it, then lists rights outside any role, people who hold two duties that must stay apart, and accounts…
+- [SAANO Drift Radar](https://saano-io.pages.dev/tools/drift-radar/): Compares each node with its peers of the same kind.
+- [SAANO KPI Reperform](https://saano-io.pages.dev/tools/kpi-reperform/): Recomputes each reported KPI from the raw counters with your own formula.
+- [SAANO Asset Hunt](https://saano-io.pages.dev/tools/asset-hunt/): Puts the asset register, the network's own inventory and a field scan side by side.
+- [SAANO PSAP Route Check](https://saano-io.pages.dev/tools/psap-route-check/): Places every cell in its emergency zone and compares the answer point that should take its calls with the one in the routing table.
+- [SAANO Clone Catcher](https://saano-io.pages.dev/tools/clone-catcher/): Finds identities that are in two places at once or travel faster than anyone can.
+- [SAANO Area Experience Audit](https://saano-io.pages.dev/tools/area-experience-audit/): Works out the service quality of each area again from summed cell counters, so busy cells count for the people they serve.
+
+### Network security
+- [SAANO Attack Surface Atlas](https://saano-io.pages.dev/tools/attack-surface-atlas/): Shows which of your nodes can be reached from the internet or from partners, zone by zone, and which of them nobody owns or nobody has patched.
+- [SAANO Crypto Quantum Clock](https://saano-io.pages.dev/tools/crypto-quantum-clock/): Works out which systems are already late for post-quantum cryptography, from how long their data must stay secret, how long the change takes and the year you plan for.
+- [SAANO Detection Coverage Navigator](https://saano-io.pages.dev/tools/detection-coverage-navigator/): Compares your detection rules with the attack techniques that matter to you and marks each technique as covered, untested or blind.
+- [SAANO Component Exposure Ledger](https://saano-io.pages.dev/tools/component-exposure-ledger/): Matches the components inside your software against security advisories and lists every affected system, those facing the internet first, with the version that fixes each.
+- [SAANO Privilege Path Mapper](https://saano-io.pages.dev/tools/privilege-path-mapper/): Follows accounts through groups inside groups to the systems that matter most, names the administrators nobody approved and the few memberships to remove.
+- [SAANO Attack Chain Breaker](https://saano-io.pages.dev/tools/attack-chain-breaker/): Takes the threat model you drew, with the controls that stop each step, and finds the smallest or cheapest set of controls that breaks every chain.
+- [SAANO Purple Team Planner](https://saano-io.pages.dev/tools/purple-team-planner/): Turns a list of techniques to exercise into a week by week plan that respects owners, hours and readiness, and shows how much proved detection each week adds.
+- [SAANO Detection Rule Drafter](https://saano-io.pages.dev/tools/detection-rule-drafter/): Writes a detection rule in the open Sigma format from a few fields and tries it at once on your log.
+- [SAANO Containment Playbooks](https://saano-io.pages.dev/tools/containment-playbooks/): Writes the order in which to contain an incident on your own nodes.
+- [SAANO Threat Exposure Brief](https://saano-io.pages.dev/tools/threat-exposure-brief/): Turns a list of security findings into one page for managers.
+- [SAANO CISO Risk Board](https://saano-io.pages.dev/tools/ciso-risk-board/): Works out what security incidents may cost in a year, how likely a very bad year is, and which planned controls save more than they cost.
+- [SAANO Vendor Security Questions](https://saano-io.pages.dev/tools/vendor-security-questions/): Picks the security questions that fit one supplier, scores the answers against the evidence shown, and says what to settle before you sign and when to look again.
+
+### Radio planning
+- [SAANO Code Planner](https://saano-io.pages.dev/tools/code-planner/): Finds cells that share a code with a neighbour on 2G, 3G, 4G and 5G layers, and gives new sites PCI, scrambling, BSIC and PRACH codes that clash with nobody.
+- [SAANO Link Budget](https://saano-io.pages.dev/tools/link-budget/): Works out how far a cell reaches on each band, outdoors, in a car and indoors, and whether the uplink or the downlink runs out first.
+- [SAANO Coverage Prediction](https://saano-io.pages.dev/tools/coverage-prediction/): Draws the coverage your sites should give, square by square, tunes it on a drive test, and lists the gaps with the number of users inside each one.
+- [SAANO User Coverage Map](https://saano-io.pages.dev/tools/user-coverage-map/): Maps the signal that customers' phones really measured, indoors and out, and ranks the weak and the overlapping areas by the number of users inside.
+- [SAANO New Site Ranker](https://saano-io.pages.dev/tools/new-site-ranker/): Ranks your candidate sites by the coverage gap each would close, the load it would take off full cells and the complaints around it, and shows what each score is made of.
+- [SAANO Plan vs Live](https://saano-io.pages.dev/tools/plan-vs-live/): Compares the planning database with the live network and with where each cell really hands over, and says for every difference whether to correct the plan or to visit the site.
+- [SAANO Drive Test Analyser](https://saano-io.pages.dev/tools/drive-test-analyser/): Turns a drive-test export into signal and quality maps, finds sectors whose feeders are crossed, and passes or fails the cluster on your own acceptance criteria.
+- [SAANO EMF Compliance](https://saano-io.pages.dev/tools/emf-compliance/): Works out how far from each antenna the exposure limit is met, all carriers added together, and checks every terrace, balcony and street against it.
+
+### Radio performance
+- [SAANO KPI Dashboard](https://saano-io.pages.dev/tools/kpi-dashboard/): Works out your KPIs for every cell, site and cluster with your own formulas, then ranks today's cells against their own last seven days.
+- [SAANO Throughput Doctor](https://saano-io.pages.dev/tools/throughput-doctor/): Says why each slow cell is slow. It reads load, radio quality and uplink interference at the cell's own busy hour and sorts the slow cells into those that need capacity, those that…
+- [SAANO Neighbour Audit](https://saano-io.pages.dev/tools/neighbour-audit/): Checks every handover relation between your cells and gives you two lists.
+- [SAANO 5G NSA Analyser](https://saano-io.pages.dev/tools/5g-nsa-analyser/): Follows each 5G phone on an LTE cell through the steps that should give it 5G, and counts where it is lost.
+- [SAANO Interference Hunter](https://saano-io.pages.dev/tools/interference-hunter/): Finds the cells with high uplink interference and says what kind it is.
+- [SAANO Overshoot Finder](https://saano-io.pages.dev/tools/overshoot-finder/): Finds cells that serve phones far behind the neighbouring sites, from the timing advance your network already measures.
+- [SAANO Capacity Forecast](https://saano-io.pages.dev/tools/capacity-forecast/): Tells you when each cell will be full, from the way its busy hour has grown so far.
+- [SAANO Acceptance Check](https://saano-io.pages.dev/tools/acceptance-check/): Checks every cell against your own acceptance rules after a swap, an upgrade or a new release.
+- [SAANO VoLTE End-to-End](https://saano-io.pages.dev/tools/volte-end-to-end/): Takes every dropped voice call of a week and says on which side it was lost.
+- [SAANO Call Failure Explorer](https://saano-io.pages.dev/tools/call-failure-explorer/): Searches two weeks of voice calls for failures that have something in common.
+
+### Network configuration
+- [SAANO Config Workbook](https://saano-io.pages.dev/tools/config-workbook/): Reads the configuration exports of all your vendors, puts every object in one workbook and lists the clashes.
+- [SAANO Parameter Audit](https://saano-io.pages.dev/tools/parameter-audit/): Checks every cell setting twice: against the range that the vendor documents for the node's release, and against your own golden value for that type of cell.
+- [SAANO Config Compare](https://saano-io.pages.dev/tools/config-compare/): Compares nightly configuration exports object by object and lists every value that changed.
+- [SAANO Licence Check](https://saano-io.pages.dev/tools/licence-check/): Counts, for each licensed feature, how much you pay for, how much is switched on and how much is really used.
+- [SAANO Change Script](https://saano-io.pages.dev/tools/change-script/): Turns a change list into two scripts: one that makes the change and one that puts back every value the cells carry now.
+- [SAANO Swap Mapper](https://saano-io.pages.dev/tools/swap-mapper/): Carries each cell's settings from the old vendor to the new one by what they do, not by their name, and converts the units and steps.
+
+### Radio capacity sharing
+- [SAANO PRB Class Split](https://saano-io.pages.dev/tools/prb-class-split/): Splits the used resource blocks of every cell by service class and hour, says which class fills the busy hour, and lists the cells over your limit with the class that puts them there.
+- [SAANO Slice PRB Quota Planner](https://saano-io.pages.dev/tools/slice-prb-quota-planner/): Checks the minimum, maximum and dedicated block shares of your slices against the rules and against real demand, then searches for the minimum shares that leave the least weighted…
+- [SAANO Voice PRB Guard](https://saano-io.pages.dev/tools/voice-prb-guard/): Works out how many resource blocks each cell must keep for voice over LTE or 5G, from the codec, the coverage of its callers and your blocking target, and what that reserve costs data.
+- [SAANO UMTS Code/Power Split](https://saano-io.pages.dev/tools/umts-code-power-split/): Lays the codes of every 3G cell into the spreading code tree, splits its downlink power between voice, high speed data and control, and says whether codes or power will stop the next…
+- [SAANO GSM Timeslot Split](https://saano-io.pages.dev/tools/gsm-timeslot-split/): Shares the timeslots of each GSM cell between voice, packet data and signalling.
+- [SAANO Layer Steer Planner](https://saano-io.pages.dev/tools/layer-steer-planner/): Finds the most even load that a sector's frequency layers can reach, given what each group of devices supports and where each layer has coverage, and lists how much traffic to steer…
+
+### Alarms and faults
+- [SAANO Storm Root Finder](https://saano-io.pages.dev/tools/storm-root-finder/): Takes a burst of alarms and your topology, and names the one object above most of them, with the share it explains and the alarms it leaves over.
+- [SAANO Clearance Walker](https://saano-io.pages.dev/tools/clearance-walker/): Puts standing alarms in the order to clear them, cause before effect, and walks you through one step at a time with the alarms that should disappear at each.
+- [SAANO Threshold Ladder Audit](https://saano-io.pages.dev/tools/threshold-ladder-audit/): Checks the warning, minor, major and critical thresholds of each counter for wrong order, missing steps and clear values too close to raise, then counts how often each would have fired.
+- [SAANO Link Fault Doctor](https://saano-io.pages.dev/tools/link-fault-doctor/): Reads both ends of fibre, microwave and Ethernet links against your design and datasheet limits, and says which end, which direction and which part to check first.
+- [SAANO Escalation Pack](https://saano-io.pages.dev/tools/escalation-pack/): Turns an incident timeline and its evidence files into an escalation your vendor or partner cannot send back.
+- [SAANO Alarm Noise Profiler](https://saano-io.pages.dev/tools/alarm-noise-profiler/): Measures how much alarm noise one operator carries, against the public ISA-18.2 and EEMUA 191 figures, and shows what is left if the loudest sources are quietened.
+
+### Operations and sites
+- [SAANO Alarm Analyser](https://saano-io.pages.dev/tools/alarm-analyser/): Turns a month of alarm history into a ranking of sites by outage minutes, with the likely cause of each outage and the faults that come back after a visit.
+- [SAANO Node Fault Timeline](https://saano-io.pages.dev/tools/node-fault-timeline/): Puts alarms, node logs, restarts and hardware swaps of a node on one clock, follows serial numbers from node to node, and shows which faults came back after a swap.
+- [SAANO Vendor Ticket Pack](https://saano-io.pages.dev/tools/vendor-ticket-pack/): Checks the files collected for a fault against the vendor's list, names what is still missing with node and time, masks identities and packs the rest with an index.
+- [SAANO Daily RAN Report](https://saano-io.pages.dev/tools/daily-ran-report/): Turns the daily KPIs, alarms, configuration snapshots and tickets into one morning report.
+- [SAANO Sunset Readiness](https://saano-io.pages.dev/tools/sunset-cell-readiness/): Sorts your 2G and 3G cells into three switch-off waves from the traffic they still carry and the 4G voice coverage over the same ground, and names the cells whose users or machines…
+- [SAANO Site Energy Baseline](https://saano-io.pages.dev/tools/site-energy-baseline/): Works out what each site uses from grid, diesel and solar, the CO2 that follows, and where energy can be saved.
+
+### Daily patrol
+- [SAANO Morning Edition](https://saano-io.pages.dev/tools/morning-edition/): Compares last night's alarms, KPIs and changes with the same weekday of earlier weeks and lays the result out as a front page, worst site first.
+- [SAANO Patrol Calendar](https://saano-io.pages.dev/tools/patrol-calendar/): Works out how often each site or node deserves a check, from how often it fails and how many users it serves, and fits the checks into the hours your team has.
+- [SAANO Heal Monitor](https://saano-io.pages.dev/tools/heal-monitor/): Reads the log of your automatic recovery actions and separates the ones that cured the fault from the ones that only pushed it away for a few hours.
+- [SAANO Heal Loop](https://saano-io.pages.dev/tools/heal-loop/): Runs a list of proposed automatic fixes through five safety gates and shows which would be allowed, held for a person or blocked, each with its reason.
+- [SAANO Storm Reader](https://saano-io.pages.dev/tools/storm-reader/): Finds the alarm storms in a history and takes each one apart.
+- [SAANO Countdown Board](https://saano-io.pages.dev/tools/countdown-board/): Puts everything that will run out on one board, soonest first.
+- [SAANO Hot Spot Lens](https://saano-io.pages.dev/tools/hot-spot-lens/): Tells areas where a KPI is bad together from single bad sites, with the Getis-Ord Gi* statistic, and draws both on a map.
+- [SAANO What Changed](https://saano-io.pages.dev/tools/what-changed/): Ranks the changes made before an incident by how close they are in time and in the network and by the record of their type, and says what would clear each suspect.
+- [SAANO Field Route](https://saano-io.pages.dev/tools/field-route/): Turns a day's list of site visits into a route for each team, with arrival times that respect priority, opening hours and the end of the working day.
+- [SAANO Experience Pulse](https://saano-io.pages.dev/tools/experience-pulse/): Counts what people went through: minutes without service and minutes on a slow cell, times the users who were there, hour by hour and area by area.
+
+### Paging
+- [SAANO Paging Split](https://saano-io.pages.dev/tools/paging-split/): Splits the paging channel by service and technology from your own counters, and shows how much of it goes to repeats and to phones that never answer.
+- [SAANO Paging Policy Designer](https://saano-io.pages.dev/tools/paging-policy-designer/): Tries every order of paging stages, from the last cell to the whole tracking area list, and picks for each service the cheapest one that still finds enough phones within its time limit.
+- [SAANO Marking Chain Check](https://saano-io.pages.dev/tools/marking-chain-check/): Follows the priority mark of each service from QCI or 5QI through DSCP and the paging policy indicator to the paging priority, and names the node where it is lost or mixed with another.
+- [SAANO SMS Paging Path](https://saano-io.pages.dev/tools/sms-paging-path/): Works out what each SMS path (5G NAS, SGs, IMS and MAP) costs in cell pages for every message delivered, and finds messages for which two paths paged the same phone at once.
+- [SAANO Paging Load Budget](https://saano-io.pages.dev/tools/paging-load-budget/): Turns your paging settings into the number of pages one cell can send, compares it with the load of each tracking area, and says which areas to split and into how many.
+- [SAANO Paging Change Proof](https://saano-io.pages.dev/tools/paging-change-proof/): Tells from before and after figures whether a paging change made things better, worse or neither, by comparing the changed areas with areas that were left alone.
+
+### Overload and priority
+- [SAANO Shed Order Proof](https://saano-io.pages.dev/tools/shed-order-proof/): Checks, minute by minute, whether an overloaded node dropped the traffic you agreed to drop first, and counts the important requests it refused while less important ones were still served.
+- [SAANO DDN Throttle Planner](https://saano-io.pages.dev/tools/ddn-throttle-planner/): Chooses the downlink data notification delay and throttling factor that keep your MME under its load ceiling, and says what each costs in waiting time and in notifications held back.
+- [SAANO Signalling Priority Matrix](https://saano-io.pages.dev/tools/signalling-priority-matrix/): Lines up the priority values you set on GTP-C, Diameter and the 5G service interfaces and finds every pair of message classes whose order is turned round or lost, on a protocol or at a…
+- [SAANO Slice Isolation Lens](https://saano-io.pages.dev/tools/slice-isolation-lens/): Tests whether a busy slice slows another one down.
+- [SAANO Device Class Splitter](https://saano-io.pages.dev/tools/device-class-splitter/): Splits signalling by kind of device with your own type code map, and shows which class makes more than its share, reports in step or is refused so often that it deserves its own policy.
+- [SAANO Priority Admission Check](https://saano-io.pages.dev/tools/priority-admission-check/): Works out from your allocation and retention settings which service can push out which, finds protected services that can still be pushed out, and plays new requests into a full cell…
+
+### Core integration
+- [SAANO Identity Clash](https://saano-io.pages.dev/tools/identity-clash/): Compares the identities planned for new core nodes with those already in use, and finds duplicates, overlapping ranges, values of the wrong size and AMF identities that turn into…
+- [SAANO CIC Align](https://saano-io.pages.dev/tools/cic-align/): Compares the circuit identification codes on both ends of ISUP and BICC trunk groups, timeslot by timeslot, and finds circuits that are missing, numbered differently, one-way or…
+- [SAANO GT Route Guard](https://saano-io.pages.dev/tools/gt-route-guard/): Follows global title numbers through the translation tables of all your STPs and finds loops, gaps in number ranges, entries that can never answer and routes without a backup.
+- [SAANO Realm Route Guard](https://saano-io.pages.dev/tools/realm-route-guard/): Follows Diameter requests for each roaming partner and application through the realm tables of all your agents, and finds loops, missing routes, wrong peers, badly written realms and…
+- [SAANO Pool Shift Planner](https://saano-io.pages.dev/tools/pool-shift-planner/): Plans how to take one MME or AMF out of a pool and bring it back.
+- [SAANO Rehome Batch Planner](https://saano-io.pages.dev/tools/rehome-batch-planner/): Sorts sites that move to another controller or core node into nights, keeps neighbours with many handovers together, picks the cheapest hours and shows what is split and for how long.
+- [SAANO UPF Open Guard](https://saano-io.pages.dev/tools/upf-open-guard/): Decides whether a new UPF may take traffic.
+- [SAANO CNF Fit Check](https://saano-io.pages.dev/tools/cnf-fit-check/): Places the pods of a cloud-native core on your worker nodes by CPU, memory, huge pages, SR-IOV functions and spreading rules, and shows what does not fit, also when one worker is lost.
+- [SAANO UAT Gate Pack](https://saano-io.pages.dev/tools/uat-gate-pack/): Holds acceptance test runs, defects and requirements against your exit criteria, says which criteria are met and how much is missing, and builds the pack for the signature.
+- [SAANO Touch List](https://saano-io.pages.dev/tools/touch-list/): Starts from one node that will change and follows the dependencies to everything it touches.
+
+### Prepaid voice and CAMEL
+- [SAANO CAMEL Reach Map](https://saano-io.pages.dev/tools/camel-reach-map/): Shows in which partner networks your prepaid roamers cannot be charged while they call, text or use data, because the visited node offers a lower CAMEL phase than the service needs.
+- [SAANO SCP Outage Simulator](https://saano-io.pages.dev/tools/scp-outage-simulator/): Plays an outage of the prepaid control point against your real call attempts, and shows how many calls are refused, how many run free, and which default setting costs the least for…
+- [SAANO CAP Dialogue Ladder](https://saano-io.pages.dev/tools/cap-dialogue-ladder/): Draws each prepaid call dialogue between the switch and the control point, and flags the answers that never came, operations in the wrong order, and talk time that was not charged.
+- [SAANO SCP Route Guard](https://saano-io.pages.dev/tools/scp-route-guard/): Follows each prepaid trigger from the switch through the STPs to the control point, and finds the numbers that do not match, the triggers with one route only and the load on each SCP.
+- [SAANO VoLTE Prepaid Parity](https://saano-io.pages.dev/tools/volte-prepaid-parity/): Puts the same prepaid test calls on 2G or 3G and on VoLTE side by side, and shows where the price, the announcement, the cut-off or the result is not the same.
+
+### Value added services
+- [SAANO SMS Delivery Funnel](https://saano-io.pages.dev/tools/sms-delivery-funnel/): Follows each text message from submission to receipt, and shows for each service where messages are lost, why, and how long the delivered ones took.
+- [SAANO USSD Session Doctor](https://saano-io.pages.dev/tools/ussd-session-doctor/): Reads the step log of your USSD code and shows at which menu people leave, whether they gave up, ran out of time or were cut by the network, and how close their thinking time is to the…
+- [SAANO CRBT Path Check](https://saano-io.pages.dev/tools/crbt-path-check/): Checks calls to lines with a ring-back tone.
+- [SAANO Forwarding Loop Audit](https://saano-io.pages.dev/tools/forwarding-loop-audit/): Turns your call forwarding register into a map of who sends calls to whom, and finds loops, long chains and calls sent to foreign or costly numbers.
+- [SAANO Supp Service Parity](https://saano-io.pages.dev/tools/supp-service-parity/): Compares the supplementary services of each subscriber in the HLR with those in IMS, and shows which forwarding, barring or caller identity settings change when a customer moves to VoLTE.
+
+### Telco cloud
+- [SAANO Server NUMA Fit](https://saano-io.pages.dev/tools/server-numa-fit/): Places virtual machines or pods so that each one keeps its cores, memory and network card on one socket, and shows what crosses sockets today and what will not fit.
+- [SAANO Flavor Pinning Check](https://saano-io.pages.dev/tools/flavor-pinning-check/): Holds OpenStack flavours against what each network function asks for.
+- [SAANO Cluster Health Gate](https://saano-io.pages.dev/tools/cluster-health-gate/): Reads the output of four kubectl commands and answers one question before a change.
+- [SAANO CNF Resilience Audit](https://saano-io.pages.dev/tools/cnf-resilience-audit/): Reads the Kubernetes manifests of your network functions and shows which ones stop when a single node goes, and which protections are missing or too weak.
+- [SAANO Platform Alarm Triage](https://saano-io.pages.dev/tools/platform-alarm-triage/): Turns the open alerts of Prometheus Alertmanager into incidents with one first cause each, drafts the inhibition rules that would have kept the rest quiet, and finds silences that hide…
+- [SAANO Backup Cert Watch](https://saano-io.pages.dev/tools/backup-cert-watch/): Reads certificates and a list of backup jobs in your browser and shows what expires, which certificate no longer matches its issuer, and which system could not be restored within your limit.
+
+### Network automation
+- [SAANO Closed Loop Audit](https://saano-io.pages.dev/tools/closed-loop-audit/): Reads the log of what your automatic loops changed and shows which settings swing back and forth, which changes had no evidence or broke the allowed range, and whether the target KPI gained.
+- [SAANO RTT Health Bands](https://saano-io.pages.dev/tools/rtt-health-bands/): Learns the normal round trip time of every path for each hour of the day, then separates the paths that became sick from the ones that are only far away.
+- [SAANO Inference Pulse](https://saano-io.pages.dev/tools/inference-pulse/): Turns the request log of a model server into the figures its users feel.
+- [SAANO GPU Headroom](https://saano-io.pages.dev/tools/gpu-headroom/): Reads the use log of your accelerator cards and shows the room left on each, the date it fills up, and how the same work packs onto fewer cards.
+- [SAANO Uplink Experience Guard](https://saano-io.pages.dev/tools/uplink-experience-guard/): Finds the cells where video calls and live uploads fall below the rate they need, and says whether the phones ran out of power or the cell ran out of room.
+- [SAANO Benchmark Gap Map](https://saano-io.pages.dev/tools/benchmark-gap-map/): Compares several systems, teams or regions with a reference, task by task, and separates the gaps that are real from the ones that chance alone could produce.
+
+### Peak season
+- [SAANO Festive Peak Forecaster](https://saano-io.pages.dev/tools/festive-peak-forecaster/): Forecasts the busiest hour of each service for every festive day, with a range, from past seasons and this year's normal weeks, and tests itself on last season.
+- [SAANO Headroom Board](https://saano-io.pages.dev/tools/headroom-board/): Shows which node pools can carry the expected peak with their largest unit lost, ranks the rest, and says how much load to move and how many units to add.
+- [SAANO Storm Brake Audit](https://saano-io.pages.dev/tools/storm-brake-audit/): Checks the overload controls along a signalling chain.
+- [SAANO Scale Out Ready](https://saano-io.pages.dev/tools/scale-out-ready/): Compares how long each network function takes to add capacity with how fast the load climbs, and says which arrive late, by how much, and when to order instead.
+- [SAANO Freeze Gate](https://saano-io.pages.dev/tools/freeze-gate/): Holds each planned change against the freeze calendar, its exception, its risk and its rollback, and answers go, wait or refuse, with the first free slot for those that wait.
+- [SAANO Midnight Watch](https://saano-io.pages.dev/tools/midnight-watch/): Follows per-minute counts around midnight against the band earlier nights allow, gives the minute a warning is certain, and shows which service broke first.
+
+### Restore and changeover
+- [SAANO Restore Proof Board](https://saano-io.pages.dev/tools/restore-proof-board/): Separates the systems you can prove you can restore from those that are only backed up, by testing each claim against its targets and against everything it stands on.
+- [SAANO Point Of No Return](https://saano-io.pages.dev/tools/point-of-no-return/): Finds the last minute of a cutover night at which you can still undo everything before the window closes, for the plan as written and for the delays you try.
+- [SAANO Failover Drill Composer](https://saano-io.pages.dev/tools/failover-drill-composer/): Writes the script of a failover drill: which system goes first, who does what at which minute, what to check, when to stop and which evidence to keep.
+
+### Executive desk
+- [SAANO Revenue At Risk](https://saano-io.pages.dev/tools/revenue-at-risk/): Shows which network nodes can stop a paying service on their own, how much revenue per hour rests on each one, and whether a second node would pay for itself.
+- [SAANO License Value Ledger](https://saano-io.pages.dev/tools/license-value-ledger/): Compares the software licences you bought with the most you ever used, and turns the gap into the sum to negotiate at each renewal.
+- [SAANO Capacity Runway](https://saano-io.pages.dev/tools/capacity-runway/): Works out when each shared resource runs out, the last day an order can still arrive in time, and what those orders cost in each quarter.
+- [SAANO Energy Cost Lens](https://saano-io.pages.dev/tools/energy-cost-lens/): Puts a price on the energy of every site and every gigabyte carried, then names the sites that cost too much for their size and what fixing them would save.
+- [SAANO Board Risk Register](https://saano-io.pages.dev/tools/board-risk-register/): Turns a risk register into one board page in money.
+- [SAANO Growth Feature Map](https://saano-io.pages.dev/tools/growth-feature-map/): Picks the features that bring the most value a year inside your effort budget, puts them in an order that respects what depends on what, and says why the rest is left out.
+
+### Management view
+- [SAANO Network Scorecard](https://saano-io.pages.dev/tools/network-scorecard/): Puts the health of the network on one page.
+- [SAANO Vendor Scorecard](https://saano-io.pages.dev/tools/vendor-scorecard/): Compares your radio vendors with the same KPI formulas on their own counters, and checks each service level clause in their contracts as it is written.
+- [SAANO Outage Cost](https://saano-io.pages.dev/tools/outage-cost/): Puts a price on every site outage from the traffic its cells normally carry at that hour, and lists the repairs in the order of the money they would save.
+- [SAANO Capex Planner](https://saano-io.pages.dev/tools/capex-planner/): Turns busy-hour trends, coverage gaps and core headroom into a buying plan by quarter.
+- [SAANO Regulator QoS Pack](https://saano-io.pages.dev/tools/regulator-qos-pack/): Checks a quarter of measurements against each quality obligation in your licence, calculated the way the regulator defines it, and drafts the filing.
+- [SAANO Ticket and MTTR Insight](https://saano-io.pages.dev/tools/ticket-and-mttr-insight/): Shows where your engineers' hours went last quarter.
+- [SAANO Rollout Tracker](https://saano-io.pages.dev/tools/rollout-tracker/): Counts how many planned sites are really built, on air and accepted, by checking contractor reports against the traffic in the network.
+
+### Value briefs
+- [SAANO CDR Value Brief](https://saano-io.pages.dev/tools/cdr-value-brief/): Works out what a programme on call records is worth.
+- [SAANO MNP Value Brief](https://saano-io.pages.dev/tools/mnp-value-brief/): Shows what mobile number portability does to one operator and to the shared system behind it.
+
+### Quick checks
+- [SAANO PCI Clash](https://saano-io.pages.dev/tools/pci-clash/): Finds the physical cell identities that are free for one new cell, and ranks them by how little they clash with the cells round it.
+- [SAANO USSD Text Fit](https://saano-io.pages.dev/tools/ussd-text-fit/): Measures each USSD menu text against the one-message limit, shows where the phone cuts it, and writes the split or the character swap that makes it fit.
+- [SAANO Backoff Watch](https://saano-io.pages.dev/tools/backoff-watch/): Reads the back-off timers the core sends in its rejects, finds the devices that come back before the time is up, and shows when too many waits end together.
+- [SAANO Callback Gap](https://saano-io.pages.dev/tools/callback-gap/): Finds foreign number ranges that ring your customers once so that they call back at a high price.
+- [SAANO Codec Match](https://saano-io.pages.dev/tools/codec-match/): Reads the offers and answers of a call, says which codec, bandwidth and modes were agreed on each leg, and finds the points where the voice is transcoded.
+- [SAANO Float Forecast](https://saano-io.pages.dev/tools/float-forecast/): Forecasts at which hour each mobile money agent runs out of float on the next day, and gives the size and time of the top-up that prevents it.
+- [SAANO Diameter Overload](https://saano-io.pages.dev/tools/diameter-overload/): Checks from logs whether Diameter clients cut their requests by the share an overloaded server asked for, which priorities they dropped, and where reports came late or ran out.
+- [SAANO Free App Check](https://saano-io.pages.dev/tools/free-app-check/): Checks an app that is promised as free of data charges.
+- [SAANO NRF Cache Check](https://saano-io.pages.dev/tools/nrf-cache-check/): Finds the calls that went to a 5G network function after it had left service, because the caller still held an old discovery answer, and says who lacked the subscription that would…
+- [SAANO eSIM Download Funnel](https://saano-io.pages.dev/tools/esim-download-funnel/): Follows every eSIM download through its six public steps and shows at which step, on which phone model and for what reason customers end up without a profile.
