@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO PRB Class Split · Radio resource split tools</title>
+<meta name="description" content="Split resource block use by service class for every cell and hour, find what fills the busy hour and which cells pass your load limit.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/prb-class-split/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/prb-class-split/"><meta property="og:title" content="SAANO PRB Class Split"><meta property="og:description" content="Split resource block use by service class for every cell and hour, find what fills the busy hour and which cells pass your load limit."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#0B6E5E;--ad:#4FE0C4}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO PRB Class Split","url":"https://saano-io.pages.dev/tools/prb-class-split/","description":"Split resource block use by service class for every cell and hour, find what fills the busy hour and which cells pass your load limit.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="prb-class-split" data-code="PRB-01" data-name="PRB Class Split" data-accent="#0B6E5E" data-layout="band" data-tiles="boxed" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-prb">Radio capacity sharing</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">PRB-01 · Radio capacity sharing</p>
+<h1><span>SAANO</span> PRB Class Split</h1><p class="val">Splits the used resource blocks of every cell by service class and hour, says which class fills the busy hour, and lists the cells over your limit with the class that puts them there.</p><p class="who">For radio capacity planners who must decide between a policy change and a new carrier.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load hourly counters of used blocks by class. Each cell is judged in its own busy hour, because a night download peak or a home internet cell hides in a network average.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Add up blocks by class</b><span></span></li><li><b>Find the busy hour</b><span></span></li><li><b>Judge every cell</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without the total blocks of a cell no load can be given, so the run stops. A class that is absent in an hour counts as zero in that hour.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Block counters by class:</b> CSV or Excel: time, cell, service_class, prb_used (average blocks), prb_total. One column per class also works.</li><li><b>Your settings:</b> load limit of a cell, trial cut of the leading class</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Block split report (PDF, DOCX):</b> The skyline, the network day and the cells over the limit with their leading class.</li><li><b>Cells by class (XLSX, CSV):</b> Every cell in its busy hour with the blocks of each class, ready to sort or join.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Weekly capacity review, to separate cells that need a carrier from cells that need a policy</li><li>Before a home internet launch, to see where it already fills the evening</li><li>To check that software updates really moved to the night</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Average blocks in an hour hide full minutes inside it.</li><li>A class cut by policy may come back later in the evening; the trial does not model that.</li><li>The class is the one your counters carry. The tool does not look inside traffic.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/36314.htm" target="_blank" rel="noopener">3GPP TS 36.314</a>: how resource block usage per traffic class is measured in LTE</li><li><a href="https://www.3gpp.org/dynareport/28552.htm" target="_blank" rel="noopener">3GPP TS 28.552</a>: the matching measurements in 5G</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20PRB%20Class%20Split%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/slice-prb-quota-planner/">SAANO Slice PRB Quota Planner<small>Checks the minimum, maximum and dedicated block shares of your slices against the rules and against real demand, then searches for the minimum shares that leave the least weighted demand unserved.</small></a></li><li><a href="/tools/voice-prb-guard/">SAANO Voice PRB Guard<small>Works out how many resource blocks each cell must keep for voice over LTE or 5G, from the codec, the coverage of its callers and your blocking target, and what that reserve costs data.</small></a></li><li><a href="/tools/umts-code-power-split/">SAANO UMTS Code/Power Split<small>Lays the codes of every 3G cell into the spreading code tree, splits its downlink power between voice, high speed data and control, and says whether codes or power will stop the next voice calls.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="straight dash fall" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

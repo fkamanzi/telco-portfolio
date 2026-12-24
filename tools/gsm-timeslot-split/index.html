@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO GSM Timeslot Split · Radio resource split tools</title>
+<meta name="description" content="Plan GSM timeslots for voice, packet data and signalling: blocking today, half rate needed, and which cells really need another transceiver.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/gsm-timeslot-split/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/gsm-timeslot-split/"><meta property="og:title" content="SAANO GSM Timeslot Split"><meta property="og:description" content="Plan GSM timeslots for voice, packet data and signalling: blocking today, half rate needed, and which cells really need another transceiver."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#4B5BB5;--ad:#A6B4FF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO GSM Timeslot Split","url":"https://saano-io.pages.dev/tools/gsm-timeslot-split/","description":"Plan GSM timeslots for voice, packet data and signalling: blocking today, half rate needed, and which cells really need another transceiver.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="gsm-timeslot-split" data-code="PRB-05" data-name="GSM Timeslot Split" data-accent="#4B5BB5" data-layout="hero" data-tiles="tint" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-prb">Radio capacity sharing</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<div class="stage"><header class="head"><p class="code">PRB-05 · Radio capacity sharing</p>
+<h1><span>SAANO</span> GSM Timeslot Split</h1><p class="val">Shares the timeslots of each GSM cell between voice, packet data and signalling: it works out who is blocked today and gives the split that meets your target with the least half rate and no needless hardware.</p><p class="who">For operators who shrink 2G and still have to carry its calls and meters.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div id="lead"></div></div>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load slots and busy hour traffic per cell. The tool sizes signalling first, then keeps as many packet slots as the data needs, and turns full rate slots into half rate ones only as far as blocking demands.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the cells</b><span></span></li><li><b>Work out blocking today</b><span></span></li><li><b>Find the split</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A row whose slots do not fit into its transceivers is counted and left out. Without half_rate_slots, today's cells are taken to run full rate only.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>GSM cells in the busy hour:</b> CSV or Excel: cell, trx, sdcch_slots, packet_slots, half_rate_slots, voice_erlang, sdcch_erlang, packet_kbps</li><li><b>Your settings:</b> voice blocking target, signalling blocking target, most calls on half rate, rate of one packet slot, fewest packet slots</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Timeslot plan (PDF, DOCX):</b> The worst cell slot by slot, the wall of cells and the change for each.</li><li><b>Slots to set (CSV, XLSX):</b> The slots to set in every cell, old and new side by side.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>When spectrum is taken from 2G and each cell loses a transceiver</li><li>Before a feast day, to move slots from packet to voice</li><li>To find cells that hold packet slots nobody fills</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Erlang B is used: refused calls do not come back. Real callers dial again, so blocking in a busy cell feels worse.</li><li>Every phone is taken to support half rate. Lower the half rate limit if old ones do not.</li><li>Slots that packet data borrows from idle voice are not counted as packet room.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://itecspec.com/spec/3gpp-45-002-3-logical-channels" target="_blank" rel="noopener">3GPP TS 45.002</a>: full rate, half rate, signalling and packet channels on the timeslots</li><li>Erlang B formula, as in ITU-T teletraffic practice, for blocking on a group of channels. One signalling slot carries eight SDCCH channels.</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20GSM%20Timeslot%20Split%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/layer-steer-planner/">SAANO Layer Steer Planner<small>Finds the most even load that a sector's frequency layers can reach, given what each group of devices supports and where each layer has coverage, and lists how much traffic to steer from which layer to which.</small></a></li><li><a href="/tools/prb-class-split/">SAANO PRB Class Split<small>Splits the used resource blocks of every cell by service class and hour, says which class fills the busy hour, and lists the cells over your limit with the class that puts them there.</small></a></li><li><a href="/tools/slice-prb-quota-planner/">SAANO Slice PRB Quota Planner<small>Checks the minimum, maximum and dedicated block shares of your slices against the rules and against real demand, then searches for the minimum shares that leave the least weighted demand unserved.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="arc clock flow" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

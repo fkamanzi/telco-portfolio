@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Layer Steer Planner · Radio resource split tools</title>
+<meta name="description" content="Level traffic across LTE and 5G frequency layers within device support and coverage, with load per layer before and after and what to steer.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/layer-steer-planner/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/layer-steer-planner/"><meta property="og:title" content="SAANO Layer Steer Planner"><meta property="og:description" content="Level traffic across LTE and 5G frequency layers within device support and coverage, with load per layer before and after and what to steer."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#96304B;--ad:#FF9DB4}body[data-layout="board"] .res{row-gap:0}body[data-layout="board"] .res>.card{margin:0 0 16px}body[data-layout="board"] .res>div:not(.tiles):not(.card){margin:0;grid-column:2/4;min-width:0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Layer Steer Planner","url":"https://saano-io.pages.dev/tools/layer-steer-planner/","description":"Level traffic across LTE and 5G frequency layers within device support and coverage, with load per layer before and after and what to steer.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="layer-steer-planner" data-code="PRB-06" data-name="Layer Steer Planner" data-accent="#96304B" data-layout="board" data-tiles="rules" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-prb">Radio capacity sharing</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">PRB-06 · Radio capacity sharing</p>
+<h1><span>SAANO</span> Layer Steer Planner</h1><p class="val">Finds the most even load that a sector's frequency layers can reach, given what each group of devices supports and where each layer has coverage, and lists how much traffic to steer from which layer to which.</p><p class="who">For radio planners who tune idle and connected mode steering between bands.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the layers of each sector and its user groups. No user is put on a band the phone lacks or the place does not receive. Sectors under your limit are left alone.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read layers and groups</b><span></span></li><li><b>Find uneven sectors</b><span></span></li><li><b>Level the load</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A group whose sector or serving layer is not in the layer file is counted and left out. A group served on a layer that its own lists exclude may stay there but adds no other choice.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Layers per sector:</b> CSV or Excel: sector, layer, prb, mbps_per_prb (what one block carries on average in the busy hour)</li><li><b>User groups:</b> CSV or Excel: sector, group, device_layers, covered_layers (such as L800+L1800), serving_layer, users, demand_mbps</li><li><b>Your settings:</b> load limit of a layer</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Steering plan (PDF, DOCX):</b> The ribbons of the chosen sector, all sectors before and after, and the list of moves.</li><li><b>Moves and loads (XLSX, CSV):</b> Every move by sector and layer pair; the workbook adds each layer's load before and after.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Before buying a carrier for a sector whose upper bands stand half empty</li><li>After a new band is switched on and phones stay on the old one</li><li>To tell apart a steering fault from a lack of capable phones</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It gives the goal, not the thresholds. Which offset or priority moves that share depends on your vendor and terrain.</li><li>Demand is kept the same after a move. People who get a faster layer often use more.</li><li>Moving between layers costs signalling, which is not counted here.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/36304.htm" target="_blank" rel="noopener">3GPP TS 36.304</a>: priorities between frequencies in idle mode</li><li><a href="https://www.3gpp.org/dynareport/36331.htm" target="_blank" rel="noopener">3GPP TS 36.331</a>: device band support and measurement reports in connected mode</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Layer%20Steer%20Planner%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/prb-class-split/">SAANO PRB Class Split<small>Splits the used resource blocks of every cell by service class and hour, says which class fills the busy hour, and lists the cells over your limit with the class that puts them there.</small></a></li><li><a href="/tools/slice-prb-quota-planner/">SAANO Slice PRB Quota Planner<small>Checks the minimum, maximum and dedicated block shares of your slices against the rules and against real demand, then searches for the minimum shares that leave the least weighted demand unserved.</small></a></li><li><a href="/tools/voice-prb-guard/">SAANO Voice PRB Guard<small>Works out how many resource blocks each cell must keep for voice over LTE or 5G, from the codec, the coverage of its callers and your blocking target, and what that reserve costs data.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="beat key bunch" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Shed Order Proof · Traffic priority tools</title>
+<meta name="description" content="Check whether an overloaded core node dropped traffic in the order you agreed, minute by minute, and count important requests refused too early.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/shed-order-proof/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/shed-order-proof/"><meta property="og:title" content="SAANO Shed Order Proof"><meta property="og:description" content="Check whether an overloaded core node dropped traffic in the order you agreed, minute by minute, and count important requests refused too early."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#7A5A00;--ad:#F0C64A}body[data-layout="board"] .res{row-gap:0}body[data-layout="board"] .res>.card{margin:0 0 16px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Shed Order Proof","url":"https://saano-io.pages.dev/tools/shed-order-proof/","description":"Check whether an overloaded core node dropped traffic in the order you agreed, minute by minute, and count important requests refused too early.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="shed-order-proof" data-code="SEG-01" data-name="Shed Order Proof" data-accent="#7A5A00" data-layout="board" data-tiles="rows" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-seg">Overload and priority</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">SEG-01 · Overload and priority</p>
+<h1><span>SAANO</span> Shed Order Proof</h1><p class="val">Checks, minute by minute, whether an overloaded node dropped the traffic you agreed to drop first, and counts the important requests it refused while less important ones were still served.</p><p class="who">For core engineers who set overload priorities and must show that the node obeys them.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the minute counts of what each class offered and what was served, with your agreed order. For every minute the served total is dealt out again in the agreed order; any gap to what really happened is an inversion.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Match the classes</b><span></span></li><li><b>Find the shedding minutes</b><span></span></li><li><b>Test the order</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> The run stops if a class, an offered count or the agreed order is absent. Classes in the log without an agreed place are named and left out.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Minute log:</b> CSV or Excel: time, node, class, offered, served (dropped works in place of served)</li><li><b>Agreed order:</b> CSV or Excel: class, importance. 1 is the last to be dropped; two classes may share a number.</li><li><b>Your settings:</b> drop share that counts, quiet minutes that end an event</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Shed order report (PDF, DOCX):</b> The verdict on the order, the event strips and the class table, for the vendor or the design authority.</li><li><b>Minutes out of order (CSV, XLSX):</b> Every class and minute in the events: offered, served, due under the agreed order, dropped too early.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Acceptance test of an overload policy, on a lab load run or after a real event</li><li>Evidence for a vendor when registrations are refused while meters get through</li><li>A before and after check when priorities are changed</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Counts per minute hide order inside the minute. Load shorter periods if the node reports them.</li><li>A class refused by another node upstream never reaches this log, so it cannot be judged here.</li><li>It shows that the order was broken, not which setting broke it.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/29500.htm" target="_blank" rel="noopener">3GPP TS 29.500</a>: overload control and message priority on 5G core interfaces</li><li><a href="https://www.rfc-editor.org/rfc/rfc7944" target="_blank" rel="noopener">RFC 7944</a>: using priority to choose which Diameter requests to shed first</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Shed%20Order%20Proof%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/ddn-throttle-planner/">SAANO DDN Throttle Planner<small>Chooses the downlink data notification delay and throttling factor that keep your MME under its load ceiling, and says what each costs in waiting time and in notifications held back.</small></a></li><li><a href="/tools/signalling-priority-matrix/">SAANO Signalling Priority Matrix<small>Lines up the priority values you set on GTP-C, Diameter and the 5G service interfaces and finds every pair of message classes whose order is turned round or lost, on a protocol or at a translation between two.</small></a></li><li><a href="/tools/slice-isolation-lens/">SAANO Slice Isolation Lens<small>Tests whether a busy slice slows another one down: for every pair it measures how the first one's demand moves the second one's delay, at which lag, and when a slice got less than its guaranteed share.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="beat clock drift" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO SMS Paging Path · Paging tools for the core</title>
+<meta name="description" content="Works out what each SMS path (5G NAS, SGs, IMS and MAP) costs in cell pages for every message delivered, and finds messages for which two paths paged the same phone at once. Free in your browser on sample data or your own files.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/sms-paging-path/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/sms-paging-path/"><meta property="og:title" content="SAANO SMS Paging Path"><meta property="og:description" content="Works out what each SMS path (5G NAS, SGs, IMS and MAP) costs in cell pages for every message delivered, and finds messages for which two paths paged the same phone at once. Free in your browser on sample data or your own files."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#8A3D7C;--ad:#F09BE0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO SMS Paging Path","url":"https://saano-io.pages.dev/tools/sms-paging-path/","description":"Works out what each SMS path (5G NAS, SGs, IMS and MAP) costs in cell pages for every message delivered, and finds messages for which two paths paged the same phone at once. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="sms-paging-path" data-code="PGS-04" data-name="SMS Paging Path" data-accent="#8A3D7C" data-layout="hero" data-tiles="rows" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-pgs">Paging</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<div class="stage"><header class="head"><p class="code">PGS-04 · Paging</p>
+<h1><span>SAANO</span> SMS Paging Path</h1><p class="val">Works out what each SMS path (5G NAS, SGs, IMS and MAP) costs in cell pages for every message delivered, and finds messages for which two paths paged the same phone at once.</p><p class="who">For messaging and core teams that run several SMS paths side by side.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div id="lead"></div></div>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load a log with one row per delivery try. The number of pages is multiplied by the cells they were sent in, so a message found in one cell and a message searched in a hundred are not counted alike.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the tries</b><span></span></li><li><b>Price each path</b><span></span></li><li><b>Find double paging</b><span></span></li><li><b>Rank the paths</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A row without pages or cells is left out and counted. A path with no delivered message has no price and is shown without one.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Delivery log:</b> CSV or Excel: time, message_id, path, pages (0 when the phone was already connected), cells_per_page, result</li><li><b>Your settings:</b> double paging window</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>SMS paging cost report (PDF, DOCX):</b> The price of each path, the mix and the double paging, for the routing decision.</li><li><b>SMS path table (CSV, XLSX):</b> The same figures as a table, path by path.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Choosing the order in which the SMS router tries its paths</li><li>Setting how long to wait on IMS before falling back to SGs</li><li>Explaining a rise in 4G paging after a messaging change</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>The price is counted in cell pages, the use of the paging channel. Money for signalling or interconnect is not in it.</li><li>A path is not a free choice: a phone without IMS or 5G registration cannot use the cheaper one.</li><li>What the slider shows keeps today's price of each path. Moving many messages can change it.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/23040.htm" target="_blank" rel="noopener">3GPP TS 23.040</a>: SMS delivery over MSC and SGSN</li><li><a href="https://www.3gpp.org/dynareport/29118.htm" target="_blank" rel="noopener">3GPP TS 29.118</a>: paging over SGs between MSC and MME</li><li><a href="https://www.3gpp.org/dynareport/23204.htm" target="_blank" rel="noopener">3GPP TS 23.204</a>: SMS over IP and the IP-SM-GW</li><li><a href="https://www.3gpp.org/dynareport/23502.htm" target="_blank" rel="noopener">3GPP TS 23.502</a>: SMS over NAS on 5G (4.13.3)</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20SMS%20Paging%20Path%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/paging-load-budget/">SAANO Paging Load Budget<small>Turns your paging settings into the number of pages one cell can send, compares it with the load of each tracking area, and says which areas to split and into how many.</small></a></li><li><a href="/tools/paging-change-proof/">SAANO Paging Change Proof<small>Tells from before and after figures whether a paging change made things better, worse or neither, by comparing the changed areas with areas that were left alone.</small></a></li><li><a href="/tools/paging-split/">SAANO Paging Split<small>Splits the paging channel by service and technology from your own counters, and shows how much of it goes to repeats and to phones that never answer.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="arc bars burst" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

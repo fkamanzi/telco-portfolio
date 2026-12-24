@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Slice Isolation Lens · Traffic priority tools</title>
+<meta name="description" content="See whether one busy network slice slows another: linked pairs, the time lag between them, and periods under the guaranteed resource share.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/slice-isolation-lens/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/slice-isolation-lens/"><meta property="og:title" content="SAANO Slice Isolation Lens"><meta property="og:description" content="See whether one busy network slice slows another: linked pairs, the time lag between them, and periods under the guaranteed resource share."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#96304B;--ad:#FF9DB4}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Slice Isolation Lens","url":"https://saano-io.pages.dev/tools/slice-isolation-lens/","description":"See whether one busy network slice slows another: linked pairs, the time lag between them, and periods under the guaranteed resource share.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="slice-isolation-lens" data-code="SEG-04" data-name="Slice Isolation Lens" data-accent="#96304B" data-layout="paper" data-tiles="boxed" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-seg">Overload and priority</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">SEG-04 · Overload and priority</p>
+<h1><span>SAANO</span> Slice Isolation Lens</h1><p class="val">Tests whether a busy slice slows another one down: for every pair it measures how the first one's demand moves the second one's delay, at which lag, and when a slice got less than its guaranteed share.</p><p class="who">For slice owners and core or radio engineers who must prove that slices do not disturb each other.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the counters of all slices that share a resource. The effect of a slice's own demand on its own delay is taken out first, so two slices that are simply busy at the same hour do not look linked.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Line up the slices</b><span></span></li><li><b>Compare every pair</b><span></span></li><li><b>Check the guarantees</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A slice without a guarantee is still compared with the others, but no breach can be found for it. The run stops when demand, use or delay is missing.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Slice counters:</b> CSV or Excel, one row per period and slice: time, slice, demand_pct, used_pct (share of the shared resource), delay_ms (or loss)</li><li><b>Guarantees:</b> CSV or Excel: slice, guaranteed_pct, delay_target_ms</li><li><b>Your settings:</b> longest lag to try, link that counts, shortfall to ignore</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Slice isolation report (PDF, DOCX):</b> The strongest pair on one time axis, all pairs, and every breach of a guarantee.</li><li><b>Pairs and breaches (XLSX, CSV):</b> Workbook with all pairs at their best lag and every breach; the CSV holds the pairs.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Acceptance of a new slice next to slices that are already live</li><li>A complaint from a business customer that starts whenever an event is on</li><li>Checking whether a changed quota stopped one slice from taking another's room</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>A link between two curves is a lead, not a proof. Repeat it on another day or with a load test on one slice.</li><li>Slices that fight over a resource outside this file, such as a shared database, show a link without the reason.</li><li>Periods of 15 minutes or more hide short bursts.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/28541.htm" target="_blank" rel="noopener">3GPP TS 28.541</a>: minimum, maximum and dedicated resource shares per slice</li><li><a href="https://www.3gpp.org/dynareport/28552.htm" target="_blank" rel="noopener">3GPP TS 28.552</a>: performance measurements split by slice</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Slice%20Isolation%20Lens%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/device-class-splitter/">SAANO Device Class Splitter<small>Splits signalling by kind of device with your own type code map, and shows which class makes more than its share, reports in step or is refused so often that it deserves its own policy.</small></a></li><li><a href="/tools/priority-admission-check/">SAANO Priority Admission Check<small>Works out from your allocation and retention settings which service can push out which, finds protected services that can still be pushed out, and plays new requests into a full cell to see who is refused and who is dropped.</small></a></li><li><a href="/tools/shed-order-proof/">SAANO Shed Order Proof<small>Checks, minute by minute, whether an overloaded node dropped the traffic you agreed to drop first, and counts the important requests it refused while less important ones were still served.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="swell page bunch" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
