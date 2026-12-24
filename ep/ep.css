@@ -34,7 +34,7 @@
 .fol p{margin:0 6px 0 0;color:var(--i)}
 .fol a{display:inline-block;padding:9px 14px;border:1px solid var(--l);border-radius:10px;background:var(--p);color:var(--a);font-weight:600;text-decoration:none}.fol a:hover{border-color:var(--a)}
 @media (prefers-reduced-motion:reduce){.ep-v b{transition:none}}
-@media print{.epw,.fol{display:none}}
+@media print{.epw,.fol,#saano-line{display:none!important}}
 .ep.solo{grid-template:"v h" auto "w w" auto/minmax(0,42%) minmax(0,1fr)}
 @container (min-width:600px){.ep.solo{grid-template:"v h" auto "v w" 1fr/minmax(0,38%) minmax(0,1fr)}}
 .ep.solo.on{grid-template:"v" auto "h" auto "w" auto/minmax(0,1fr)}
