@@ -190,7 +190,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 44px;colo
 <li>Software releases of the gNB, AMF, SMF, MME and IMS nodes, and the change record.</li>
 </ul>
 
-<p>Try it on your own export: <a href="../../tools/cause-decoder/">Signalling Cause Decoder</a> ranks the NAS, SIP and Diameter causes from your fallback traces. Samples run free in your browser; your files are not uploaded.</p>
+<p>Try it on your own export: <a href="../../tools/cause-decoder/">SAANO Cause Decoder</a> ranks the NAS, SIP and Diameter causes from your fallback traces. Samples run free in your browser; your files are not uploaded.</p>
 <h2>Questions engineers ask</h2>
 <h3>Does EPS fallback need N26?</h3><p>No. With N26 the AMF and MME transfer the UE context in a handover (TS 23.502 clause 4.11.1); without N26 the UE is redirected to LTE and registers in EPS again (clause 4.11.2.2). Without N26 there are more steps between the trigger and the voice bearer, so check the redirection and the registration on LTE.</p><h3>What NGAP cause shows that EPS fallback was triggered?</h3><p>TS 38.413 defines the cause value &quot;IMS voice EPS fallback or RAT fallback triggered&quot;, which NG-RAN uses when it refuses the voice QoS flow because fallback is under way.</p>
 <h2>Standards and sources</h2>

@@ -194,7 +194,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 0 44px;colo
 <h2>Retest with a clean UE</h2>
 <p>After causes such as #12, #13 or #15 (and #62 when the slices were rejected for the registration area) the UE can store the tracking area as forbidden (TS 24.501, clause 5.3.13). That UE may stop trying in the area even after you fix the network, so retest with a UE that has not been rejected there.</p>
 
-<p>Try it on your own export: <a href="../../tools/cause-decoder/">Signalling Cause Decoder</a> decodes and ranks 5GMM causes from your traces, with the first place to look. Samples run free in your browser; your files are not uploaded.</p>
+<p>Try it on your own export: <a href="../../tools/cause-decoder/">SAANO Cause Decoder</a> decodes and ranks 5GMM causes from your traces, with the first place to look. Samples run free in your browser; your files are not uploaded.</p>
 <h2>Questions engineers ask</h2>
 <h3>What does 5GMM cause #62 mean?</h3><p>No network slices available: none of the S-NSSAIs the UE requested, and none of its subscribed default S-NSSAIs, can be allowed (TS 24.501). Compare the requested NSSAI with the subscribed S-NSSAIs in the UDM and the slices allowed in that tracking area.</p><h3>Why does a UE stay rejected after the network is fixed?</h3><p>After some rejects the UE stores the tracking area in its lists of forbidden tracking areas (TS 24.501 clause 5.3.13) and may not try there again for a while. Retest with a UE that has not been rejected in that area.</p>
 <h2>Standards and sources</h2>

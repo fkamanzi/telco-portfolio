@@ -12,7 +12,7 @@
 
 ## Tools
 - [Trial tools](https://saano-io.pages.dev/tools/): all 235 telecom tools plus checks for banks, insurers, utilities, government and transport; each reads an export in the browser and uploads nothing
-- [Signalling Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
+- [SAANO Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
 - [3G Switch-off Readiness](https://saano-io.pages.dev/tools/sunset-readiness/): VoLTE readiness and 3G-only devices by area
 - [3G Device Census](https://saano-io.pages.dev/tools/device-census/): devices that stop working at the switch-off
 - [SIM-Box Finder](https://saano-io.pages.dev/tools/sim-box-finder/): bypassed routes and SIM-box lines to bar
@@ -73,7 +73,7 @@ The full list of values is in TS 24.501 (the 5GMM cause information element, cla
 
 ## Retest with a clean UE 
 After causes such as #12, #13 or #15 (and #62 when the slices were rejected for the registration area) the UE can store the tracking area as forbidden (TS 24.501, clause 5.3.13). That UE may stop trying in the area even after you fix the network, so retest with a UE that has not been rejected there. 
-Try it on your own export: Signalling Cause Decoder decodes and ranks 5GMM causes from your traces, with the first place to look. Samples run free in your browser; your files are not uploaded. 
+Try it on your own export: SAANO Cause Decoder decodes and ranks 5GMM causes from your traces, with the first place to look. Samples run free in your browser; your files are not uploaded. 
 
 ## Questions engineers ask 
 
@@ -121,7 +121,7 @@ Follow the SIP timeline from the P-CSCF across the move: INVITE, 183 or 180, 200
 - The SIP timeline from the P-CSCF. 
 - Counters for EPS fallback attempts and successes per cell and node, with a baseline week. 
 - Software releases of the gNB, AMF, SMF, MME and IMS nodes, and the change record.  
-Try it on your own export: Signalling Cause Decoder ranks the NAS, SIP and Diameter causes from your fallback traces. Samples run free in your browser; your files are not uploaded. 
+Try it on your own export: SAANO Cause Decoder ranks the NAS, SIP and Diameter causes from your fallback traces. Samples run free in your browser; your files are not uploaded. 
 
 ## Questions engineers ask 
 
@@ -297,7 +297,7 @@ Mask IMSI or SUPI, MSISDN, IMEI and IP addresses in every file you share. Raw ev
 
 ## When evidence is missing 
 Missing evidence is requested by name: which file, from which node, for which window. A short, exact request is faster than a long report built on assumptions. 
-Try it on your own export: Signalling Cause Decoder turns the cause values in your traces into a ranked list with the first place to look. Samples run free in your browser; your files are not uploaded. 
+Try it on your own export: SAANO Cause Decoder turns the cause values in your traces into a ranked list with the first place to look. Samples run free in your browser; your files are not uploaded. 
 
 ## Questions engineers ask 
 
@@ -354,7 +354,7 @@ A cause is proven only when changing that one thing removes the symptom. After t
 - Counters for call setup and dedicated-bearer setup per cell and per node, for the incident window and the baseline week. 
 - Alarms (active and cleared) and the change record for the window. 
 - The software release of every node involved: counter and cause definitions change between releases.  
-Try it on your own export: Signalling Cause Decoder decodes and ranks SIP, Q.850, Diameter, GTPv2 and 5GMM causes from your export. Samples run free in your browser; your files are not uploaded. 
+Try it on your own export: SAANO Cause Decoder decodes and ranks SIP, Q.850, Diameter, GTPv2 and 5GMM causes from your export. Samples run free in your browser; your files are not uploaded. 
 
 ## Questions engineers ask 
 

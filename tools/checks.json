@@ -203,7 +203,7 @@
   },
   {
    "slug": "cause-decoder",
-   "name": "Signalling Cause Decoder",
+   "name": "SAANO Cause Decoder",
    "paths": [
     "cause-decoder/index.html"
    ],

@@ -441,6 +441,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
   </section>
 <!--/cat-->
   <h2 class="secth" id="sectors">Checks for banks, insurers, government, utilities and transport</h2>
+  <h2 class="secth" id="sectors">Checks for banks, insurers, government, utilities and transport</h2>
   <nav class="filters" aria-label="Filter by sector"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="fin" aria-pressed="false">Banks &amp; fintech</button><button type="button" data-f="ins" aria-pressed="false">Insurers</button><button type="button" data-f="gov" aria-pressed="false">Government</button><button type="button" data-f="util" aria-pressed="false">Utilities</button><button type="button" data-f="ops" aria-pressed="false">Operators &amp; ISPs</button><button type="button" data-f="cc" aria-pressed="false">Contact centres</button><button type="button" data-f="energy" aria-pressed="false">Towers &amp; energy</button><button type="button" data-f="fleet" aria-pressed="false">Fleets</button></nav>
   <p class="fnote">Each card says why it matters now, with its source. Checked 17 Oct 2026.</p>
   <section class="grid">
@@ -652,12 +653,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
     <a class="thumb" href="cause-decoder/index.html" tabindex="-1" aria-hidden="true"><img src="cause-decoder/thumb.webp" alt="" width="720" height="450" loading="lazy" decoding="async"></a>
     <div class="tbody">
       <p class="tbrand">Network assurance</p>
-      <h2><a href="cause-decoder/index.html">Signalling Cause Decoder</a></h2>
+      <h2><a href="cause-decoder/index.html">SAANO Cause Decoder</a></h2>
       <p class="what">A day of call and session failures ranked by cause, decoded to the standard, with the first place to look for each.</p>
       <p class="who"><span class="chip">Operators</span><span class="chip">ISPs</span><span class="chip">Voice carriers</span><span class="chip">Contact-centre platforms</span></p>
       <p class="need"><span>You need</span> Failure cause codes from your switch, core or logs</p>
       <p class="whyc"><span>Why now</span> 3G switches off on 30 June 2027: voice moves to 4G and IMS, so call-failure causes need watching through the migration. <a href="https://minict.gov.rw/news-detail/rwanda-to-switch-off-3g-networks-on-30-june-2027" target="_blank" rel="noopener">MINICT announcement&nbsp;&#8599;</a></p>
-      <a class="go" href="cause-decoder/index.html" aria-label="Open the Signalling Cause Decoder trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="cause-decoder/index.html" aria-label="Open the SAANO Cause Decoder trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="ops gov fin util fleet" style="--cd:#BEF264;--cl:#4D7C0F">
@@ -854,8 +855,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
     }
   }catch(e){}
 /*cat*/
-  var tq=document.getElementById("tq"); if(tq){ var tts=[].slice.call(document.querySelectorAll(".tt")), fs=[].slice.call(document.querySelectorAll(".fam")), cat=document.getElementById("catalogue"), tn=document.getElementById("tn"), t0=tn.textContent;
-    var find=function(){ var w=tq.value.toLowerCase().trim().split(/\s+/).filter(Boolean), n=0; tts.forEach(function(t){ var q=t.getAttribute("data-q"), ok=w.every(function(x){ return q.indexOf(x)>=0; }); t.hidden=!ok; if(ok) n++; }); fs.forEach(function(f){ f.hidden=!f.querySelector(".tt:not([hidden])"); }); cat.classList.toggle("q",w.length>0); tn.textContent=w.length?(n+(n===1?" tool fits":" tools fit")):t0; document.getElementById("tnone").hidden=n>0; };
+  var tq=document.getElementById("tq"); if(tq){ var tts=[].slice.call(document.querySelectorAll(".tt")), tcs=[].slice.call(document.querySelectorAll(".tcard")), fs=[].slice.call(document.querySelectorAll(".fam")), cat=document.getElementById("catalogue"), tn=document.getElementById("tn"), t0=tn.textContent;
+    var find=function(){ var w=tq.value.toLowerCase().trim().split(/\s+/).filter(Boolean), n=0; tts.forEach(function(t){ var q=t.getAttribute("data-q"), ok=w.every(function(x){ return q.indexOf(x)>=0; }); t.hidden=!ok; if(ok) n++; }); fs.forEach(function(f){ f.hidden=!f.querySelector(".tt:not([hidden])"); }); if(w.length) tcs.forEach(function(t){ var q=t.textContent.toLowerCase(), ok=w.every(function(x){ return q.indexOf(x)>=0||q.replace(/-/g," ").indexOf(x)>=0; }); t.hidden=!ok; if(ok&&!t.querySelector('a[href^="cause-decoder/"]')) n++; }); else { var fb=document.querySelector('.filters [aria-pressed="true"]'); tcs.forEach(function(t){ t.hidden=false; }); if(fb) fb.click(); } cat.classList.toggle("q",w.length>0); tn.textContent=w.length?(n+(n===1?" tool fits":" tools fit")):t0; document.getElementById("tnone").hidden=n>0; };
     tq.addEventListener("input",find); try{ var qq=new URLSearchParams(location.search).get("q"); if(qq){ tq.value=qq; find(); } }catch(e){} }
 /*/cat*/
   var btns=document.querySelectorAll(".filters button"), cards=document.querySelectorAll(".tcard");

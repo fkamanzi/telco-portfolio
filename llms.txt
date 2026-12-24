@@ -12,7 +12,7 @@
 
 ## Tools
 - [Trial tools](https://saano-io.pages.dev/tools/): all 235 telecom tools plus checks for banks, insurers, utilities, government and transport; each reads an export in the browser and uploads nothing
-- [Signalling Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
+- [SAANO Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
 - [3G Switch-off Readiness](https://saano-io.pages.dev/tools/sunset-readiness/): VoLTE readiness and 3G-only devices by area
 - [3G Device Census](https://saano-io.pages.dev/tools/device-census/): devices that stop working at the switch-off
 - [SIM-Box Finder](https://saano-io.pages.dev/tools/sim-box-finder/): bypassed routes and SIM-box lines to bar
