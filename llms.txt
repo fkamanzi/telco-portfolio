@@ -1,16 +1,17 @@
 # SAANO AI Networks
 
-> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and 30+ browser tools. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors Ericsson, ZTE, Nokia and Huawei).
+> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and 30+ browser tools. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors mainly Ericsson and ZTE, with Nokia in managed services and adjacent Huawei exposure).
 
 ## Field answers
 - [VoLTE call setup failure: how to find the root cause end to end](https://saano-io.pages.dev/answers/volte-call-setup-failure-root-cause/): Follow the call along its path and find the first boundary where a request is refused or times out.
 - [EPS fallback failures in 5G SA: where to look first](https://saano-io.pages.dev/answers/eps-fallback-failure-5g-sa/): EPS fallback moves a 5G SA phone to LTE when an IMS voice call starts (3GPP TS 23.502, clause 4.13.6.1).
 - [5G registration rejected: how to read the 5GMM cause and what to check first](https://saano-io.pages.dev/answers/5g-registration-reject-5gmm-cause/): The 5GMM cause in the REGISTRATION REJECT message (3GPP TS 24.501) tells you who refused the UE and why.
+- [Keeping your number when you change network in Rwanda: what moves and what stays](https://saano-io.pages.dev/answers/rwanda-number-portability/): From January 2027 you can change mobile network in Rwanda and keep your number. The first three digits will no longer tell you for certain which network a number is on. The existing Mobile Money wallet is not affected. Porting is done in person at the new network with an ID, never by phone or online.
 - [Rwanda's 3G switch-off on 30 June 2027: a readiness checklist for operators and businesses](https://saano-io.pages.dev/answers/rwanda-3g-switch-off-readiness/): MINICT has set the nationwide 3G switch-off for 30 June 2027, with 2G to follow later; the government is working toward December 2028 for 2G.
 - [What evidence a telecom root cause analysis needs, and why each item matters](https://saano-io.pages.dev/answers/telecom-rca-evidence-checklist/): A root cause can only be proven from evidence that covers the incident window and a normal baseline.
 
 ## Tools
-- [Tool catalogue](https://saano-io.pages.dev/tools/): self-serve checks that read one export in the browser; nothing is uploaded
+- [Tool catalogue](https://saano-io.pages.dev/tools/): self-serve checks that read one export in the browser; the file is not uploaded
 - [Signalling Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
 - [3G Switch-off Readiness](https://saano-io.pages.dev/tools/sunset-readiness/): VoLTE readiness and 3G-only devices by area
 - [3G Device Census](https://saano-io.pages.dev/tools/device-census/): devices that stop working at the switch-off
@@ -31,4 +32,7 @@
 
 ## Company
 - [Home](https://saano-io.pages.dev/): services, proof and career
-- Contact: WhatsApp +250 788 312 423 · fkamanzi@gmail.com
+- Contact: WhatsApp +250 788 312 423 · saanoainetworks@gmail.com
+
+## Full text
+- [All field answers in full, plain text](https://saano-io.pages.dev/llms-full.txt)

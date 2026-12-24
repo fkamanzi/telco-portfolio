@@ -247,6 +247,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <p class="hint" style="margin-top:12px">Or call +250 731 000 163</p>
   </section>
   <p class="foot" id="foot"></p>
+  <p class="foot"><a href="/privacy/" style="color:inherit">Privacy</a></p>
 </main>
 <script>
 var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -346,7 +347,7 @@ var TOOL={
 <script>
 (function(){
 "use strict";
-var CFG={"slug": "qos-return", "wa": "250788312423", "defaultFor": "your network", "files": 1, "fileLabels": [], "summaryTitle": "CTO-ready summary", "waMsg": "Muraho Frutos. I tried the QoS Return Check for {name} and I'd like the full version.", "foot": "Read entirely in your browser \u00b7 nothing is uploaded \u00b7 personal numbers are masked on sight. 3-day trial with a code. \u00a9 2026 Frutos.", "plainTitle": "QoS Return Check", "preset": "", "api": ""}, SAMPLES=["month,area,cssr,cdr,volte_cssr,volte_dcr,dl_12mbps,sms_e2e\n2026-08,National,96.40,1.62,97.80,0.71,86.90,96.80\n2026-08,City of Kigali,97.30,1.27,98.40,0.59,91.00,97.30\n2026-08,District 01,96.29,1.59,97.61,0.67,88.18,97.12\n2026-08,District 02,96.97,1.52,97.71,0.76,86.13,96.87\n2026-08,District 03,97.13,1.51,98.47,0.71,87.57,97.07\n2026-08,District 04,96.82,1.23,98.19,0.74,87.25,96.31\n2026-08,District 05,97.08,1.18,97.76,0.62,88.00,97.00\n2026-08,District 06,96.20,1.20,98.50,0.72,89.03,97.24\n2026-08,District 07,97.01,2.99,98.10,0.82,89.10,97.28\n2026-08,District 08,96.36,1.60,98.43,0.61,88.38,97.39\n2026-08,District 09,97.25,1.58,98.32,0.77,87.46,96.27\n2026-08,District 10,96.45,1.27,98.29,0.83,86.22,96.92\n2026-08,District 11,96.68,1.44,98.15,0.78,86.11,96.81\n2026-08,District 12,96.79,1.54,98.04,0.81,88.57,96.84\n2026-08,District 13,96.77,1.70,97.91,0.72,86.02,96.92\n2026-08,District 14,97.18,1.47,97.91,0.70,86.06,96.71\n2026-08,District 15,96.42,1.73,98.02,0.61,88.02,96.72\n2026-08,District 16,96.34,1.20,97.88,0.61,86.33,97.29\n2026-08,District 17,96.86,1.42,98.34,0.73,88.66,96.88\n2026-08,District 18,96.82,1.38,97.95,0.65,88.10,97.16\n2026-08,District 19,96.72,1.41,98.05,0.63,79.65,96.46\n2026-08,District 20,96.54,1.41,97.58,0.71,85.87,97.26\n2026-08,District 21,96.16,1.70,98.30,0.59,86.70,96.85\n2026-08,District 22,96.31,1.22,98.24,0.80,87.65,96.63\n2026-08,District 23,96.34,1.21,98.10,0.71,86.78,96.71\n2026-08,District 24,96.14,1.67,98.45,0.63,87.00,96.61\n2026-08,District 25,96.46,1.20,97.85,0.72,88.57,96.72\n2026-08,District 26,96.54,1.63,98.22,0.76,87.07,97.00\n2026-08,District 27,97.22,1.28,97.97,0.62,88.94,96.64\n2026-08,District 28,96.78,1.22,98.31,0.64,89.06,96.50\n2026-08,District 29,96.23,1.63,97.83,0.73,88.95,97.30\n2026-08,District 30,96.74,1.36,98.19,0.79,88.72,96.62\n2026-09,National,96.10,1.84,97.40,0.82,86.10,96.50\n2026-09,City of Kigali,97.00,1.49,98.00,0.70,90.20,97.00\n2026-09,District 01,95.91,1.79,97.36,0.94,87.32,96.10\n2026-09,District 02,96.31,1.83,97.75,0.86,86.36,97.06\n2026-09,District 03,96.89,1.50,97.70,0.83,87.05,96.08\n2026-09,District 04,96.15,1.91,98.01,0.80,86.50,96.63\n2026-09,District 05,96.67,1.97,97.69,0.84,84.99,96.24\n2026-09,District 06,96.60,1.90,97.29,0.82,85.17,96.99\n2026-09,District 07,96.08,2.97,97.32,0.83,86.85,95.92\n2026-09,District 08,96.89,1.75,97.70,0.82,86.25,95.97\n2026-09,District 09,96.18,1.60,97.76,0.88,85.14,96.30\n2026-09,District 10,96.18,1.40,97.39,0.71,87.06,96.70\n2026-09,District 11,96.89,1.40,97.56,0.87,85.28,96.62\n2026-09,District 12,96.64,1.96,97.87,0.71,85.27,95.95\n2026-09,District 13,96.42,1.75,97.30,0.73,85.25,96.25\n2026-09,District 14,96.62,1.77,97.36,0.86,87.03,96.39\n2026-09,District 15,96.06,1.62,97.78,0.83,85.94,96.05\n2026-09,District 16,96.02,1.53,97.11,0.80,88.22,96.13\n2026-09,District 17,96.60,1.97,97.44,0.86,88.37,96.06\n2026-09,District 18,96.35,1.83,97.14,0.73,85.10,96.75\n2026-09,District 19,96.83,1.65,97.21,0.89,78.81,96.18\n2026-09,District 20,96.02,1.65,97.17,0.76,86.08,96.50\n2026-09,District 21,96.05,1.78,97.36,0.94,85.96,96.83\n2026-09,District 22,96.75,1.46,97.35,0.92,87.53,96.77\n2026-09,District 23,96.75,1.51,97.59,0.88,86.25,96.67\n2026-09,District 24,96.75,1.79,97.45,0.84,85.97,96.68\n2026-09,District 25,95.84,1.74,97.93,0.82,87.17,96.41\n2026-09,District 26,95.93,1.88,97.20,0.78,86.00,96.87\n2026-09,District 27,95.83,1.51,97.70,0.92,85.02,96.11\n2026-09,District 28,96.02,1.88,97.38,0.86,86.44,96.86\n2026-09,District 29,96.51,1.71,97.13,0.79,86.31,96.29\n2026-09,District 30,96.93,1.98,97.32,0.83,86.64,96.34\n2026-10,National,95.70,2.21,96.70,0.88,85.60,96.20\n2026-10,City of Kigali,96.60,1.86,97.30,0.76,89.70,96.70\n2026-10,District 01,95.63,1.95,97.05,0.99,87.28,95.84\n2026-10,District 02,95.81,2.11,96.92,0.91,87.85,96.40\n2026-10,District 03,95.40,2.21,96.69,0.94,87.13,96.59\n2026-10,District 04,96.09,1.86,96.71,0.90,87.83,95.94\n2026-10,District 05,95.47,2.35,96.95,0.78,85.67,96.04\n2026-10,District 06,96.18,2.32,96.53,0.78,86.82,95.72\n2026-10,District 07,96.54,3.58,97.11,0.84,85.83,96.65\n2026-10,District 08,96.01,2.33,97.09,1.00,85.16,96.20\n2026-10,District 09,96.44,2.25,96.43,0.95,87.80,96.57\n2026-10,District 10,95.75,2.34,96.91,0.95,86.75,96.68\n2026-10,District 11,95.99,2.09,96.53,0.80,84.70,96.63\n2026-10,District 12,96.49,2.28,97.15,0.90,85.41,95.82\n2026-10,District 13,96.10,2.11,97.10,1.00,85.94,96.38\n2026-10,District 14,96.18,1.78,96.69,0.91,87.77,95.72\n2026-10,District 15,96.27,2.17,96.47,0.78,85.06,96.59\n2026-10,District 16,96.44,2.32,96.64,0.76,85.40,95.70\n2026-10,District 17,95.44,2.05,97.32,0.90,85.15,96.74\n2026-10,District 18,95.98,1.96,96.46,0.81,84.50,96.31\n2026-10,District 19,95.83,2.22,97.02,0.87,76.45,95.68\n2026-10,District 20,96.00,1.90,96.83,0.99,87.59,96.09\n2026-10,District 21,96.40,2.34,96.98,0.83,84.49,96.74\n2026-10,District 22,95.42,2.29,97.38,0.93,85.47,88.23\n2026-10,District 23,95.54,1.90,96.46,0.78,84.74,95.76\n2026-10,District 24,95.46,1.86,96.57,0.94,86.82,96.78\n2026-10,District 25,95.80,2.24,97.13,0.96,86.68,96.50\n2026-10,District 26,96.44,2.22,96.67,1.00,85.32,96.39\n2026-10,District 27,95.46,2.34,96.94,0.94,85.30,95.76\n2026-10,District 28,96.25,2.32,97.23,0.81,85.49,96.60\n2026-10,District 29,95.72,2.05,96.53,0.94,85.68,96.01\n"];
+var CFG={"slug": "qos-return", "wa": "250788312423", "defaultFor": "your network", "files": 1, "fileLabels": [], "summaryTitle": "CTO-ready summary", "waMsg": "Muraho Frutos. I tried the QoS Return Check for {name} and I'd like the full version.", "foot": "Read entirely in your browser \u00b7 your file is not uploaded \u00b7 personal numbers are masked on sight. 3-day trial with a code. \u00a9 2026 Frutos.", "plainTitle": "QoS Return Check", "preset": "", "api": ""}, SAMPLES=["month,area,cssr,cdr,volte_cssr,volte_dcr,dl_12mbps,sms_e2e\n2026-08,National,96.40,1.62,97.80,0.71,86.90,96.80\n2026-08,City of Kigali,97.30,1.27,98.40,0.59,91.00,97.30\n2026-08,District 01,96.29,1.59,97.61,0.67,88.18,97.12\n2026-08,District 02,96.97,1.52,97.71,0.76,86.13,96.87\n2026-08,District 03,97.13,1.51,98.47,0.71,87.57,97.07\n2026-08,District 04,96.82,1.23,98.19,0.74,87.25,96.31\n2026-08,District 05,97.08,1.18,97.76,0.62,88.00,97.00\n2026-08,District 06,96.20,1.20,98.50,0.72,89.03,97.24\n2026-08,District 07,97.01,2.99,98.10,0.82,89.10,97.28\n2026-08,District 08,96.36,1.60,98.43,0.61,88.38,97.39\n2026-08,District 09,97.25,1.58,98.32,0.77,87.46,96.27\n2026-08,District 10,96.45,1.27,98.29,0.83,86.22,96.92\n2026-08,District 11,96.68,1.44,98.15,0.78,86.11,96.81\n2026-08,District 12,96.79,1.54,98.04,0.81,88.57,96.84\n2026-08,District 13,96.77,1.70,97.91,0.72,86.02,96.92\n2026-08,District 14,97.18,1.47,97.91,0.70,86.06,96.71\n2026-08,District 15,96.42,1.73,98.02,0.61,88.02,96.72\n2026-08,District 16,96.34,1.20,97.88,0.61,86.33,97.29\n2026-08,District 17,96.86,1.42,98.34,0.73,88.66,96.88\n2026-08,District 18,96.82,1.38,97.95,0.65,88.10,97.16\n2026-08,District 19,96.72,1.41,98.05,0.63,79.65,96.46\n2026-08,District 20,96.54,1.41,97.58,0.71,85.87,97.26\n2026-08,District 21,96.16,1.70,98.30,0.59,86.70,96.85\n2026-08,District 22,96.31,1.22,98.24,0.80,87.65,96.63\n2026-08,District 23,96.34,1.21,98.10,0.71,86.78,96.71\n2026-08,District 24,96.14,1.67,98.45,0.63,87.00,96.61\n2026-08,District 25,96.46,1.20,97.85,0.72,88.57,96.72\n2026-08,District 26,96.54,1.63,98.22,0.76,87.07,97.00\n2026-08,District 27,97.22,1.28,97.97,0.62,88.94,96.64\n2026-08,District 28,96.78,1.22,98.31,0.64,89.06,96.50\n2026-08,District 29,96.23,1.63,97.83,0.73,88.95,97.30\n2026-08,District 30,96.74,1.36,98.19,0.79,88.72,96.62\n2026-09,National,96.10,1.84,97.40,0.82,86.10,96.50\n2026-09,City of Kigali,97.00,1.49,98.00,0.70,90.20,97.00\n2026-09,District 01,95.91,1.79,97.36,0.94,87.32,96.10\n2026-09,District 02,96.31,1.83,97.75,0.86,86.36,97.06\n2026-09,District 03,96.89,1.50,97.70,0.83,87.05,96.08\n2026-09,District 04,96.15,1.91,98.01,0.80,86.50,96.63\n2026-09,District 05,96.67,1.97,97.69,0.84,84.99,96.24\n2026-09,District 06,96.60,1.90,97.29,0.82,85.17,96.99\n2026-09,District 07,96.08,2.97,97.32,0.83,86.85,95.92\n2026-09,District 08,96.89,1.75,97.70,0.82,86.25,95.97\n2026-09,District 09,96.18,1.60,97.76,0.88,85.14,96.30\n2026-09,District 10,96.18,1.40,97.39,0.71,87.06,96.70\n2026-09,District 11,96.89,1.40,97.56,0.87,85.28,96.62\n2026-09,District 12,96.64,1.96,97.87,0.71,85.27,95.95\n2026-09,District 13,96.42,1.75,97.30,0.73,85.25,96.25\n2026-09,District 14,96.62,1.77,97.36,0.86,87.03,96.39\n2026-09,District 15,96.06,1.62,97.78,0.83,85.94,96.05\n2026-09,District 16,96.02,1.53,97.11,0.80,88.22,96.13\n2026-09,District 17,96.60,1.97,97.44,0.86,88.37,96.06\n2026-09,District 18,96.35,1.83,97.14,0.73,85.10,96.75\n2026-09,District 19,96.83,1.65,97.21,0.89,78.81,96.18\n2026-09,District 20,96.02,1.65,97.17,0.76,86.08,96.50\n2026-09,District 21,96.05,1.78,97.36,0.94,85.96,96.83\n2026-09,District 22,96.75,1.46,97.35,0.92,87.53,96.77\n2026-09,District 23,96.75,1.51,97.59,0.88,86.25,96.67\n2026-09,District 24,96.75,1.79,97.45,0.84,85.97,96.68\n2026-09,District 25,95.84,1.74,97.93,0.82,87.17,96.41\n2026-09,District 26,95.93,1.88,97.20,0.78,86.00,96.87\n2026-09,District 27,95.83,1.51,97.70,0.92,85.02,96.11\n2026-09,District 28,96.02,1.88,97.38,0.86,86.44,96.86\n2026-09,District 29,96.51,1.71,97.13,0.79,86.31,96.29\n2026-09,District 30,96.93,1.98,97.32,0.83,86.64,96.34\n2026-10,National,95.70,2.21,96.70,0.88,85.60,96.20\n2026-10,City of Kigali,96.60,1.86,97.30,0.76,89.70,96.70\n2026-10,District 01,95.63,1.95,97.05,0.99,87.28,95.84\n2026-10,District 02,95.81,2.11,96.92,0.91,87.85,96.40\n2026-10,District 03,95.40,2.21,96.69,0.94,87.13,96.59\n2026-10,District 04,96.09,1.86,96.71,0.90,87.83,95.94\n2026-10,District 05,95.47,2.35,96.95,0.78,85.67,96.04\n2026-10,District 06,96.18,2.32,96.53,0.78,86.82,95.72\n2026-10,District 07,96.54,3.58,97.11,0.84,85.83,96.65\n2026-10,District 08,96.01,2.33,97.09,1.00,85.16,96.20\n2026-10,District 09,96.44,2.25,96.43,0.95,87.80,96.57\n2026-10,District 10,95.75,2.34,96.91,0.95,86.75,96.68\n2026-10,District 11,95.99,2.09,96.53,0.80,84.70,96.63\n2026-10,District 12,96.49,2.28,97.15,0.90,85.41,95.82\n2026-10,District 13,96.10,2.11,97.10,1.00,85.94,96.38\n2026-10,District 14,96.18,1.78,96.69,0.91,87.77,95.72\n2026-10,District 15,96.27,2.17,96.47,0.78,85.06,96.59\n2026-10,District 16,96.44,2.32,96.64,0.76,85.40,95.70\n2026-10,District 17,95.44,2.05,97.32,0.90,85.15,96.74\n2026-10,District 18,95.98,1.96,96.46,0.81,84.50,96.31\n2026-10,District 19,95.83,2.22,97.02,0.87,76.45,95.68\n2026-10,District 20,96.00,1.90,96.83,0.99,87.59,96.09\n2026-10,District 21,96.40,2.34,96.98,0.83,84.49,96.74\n2026-10,District 22,95.42,2.29,97.38,0.93,85.47,88.23\n2026-10,District 23,95.54,1.90,96.46,0.78,84.74,95.76\n2026-10,District 24,95.46,1.86,96.57,0.94,86.82,96.78\n2026-10,District 25,95.80,2.24,97.13,0.96,86.68,96.50\n2026-10,District 26,96.44,2.22,96.67,1.00,85.32,96.39\n2026-10,District 27,95.46,2.34,96.94,0.94,85.30,95.76\n2026-10,District 28,96.25,2.32,97.23,0.81,85.49,96.60\n2026-10,District 29,95.72,2.05,96.53,0.94,85.68,96.01\n"];
 var $=function(id){return document.getElementById(id);};
 var inst=$("inst"), errEl=$("err"), isSample=false, lastParsed=null, texts=[null,null];
 var U={};
@@ -436,6 +437,8 @@ $("theme").addEventListener("click",function(){
 
 var G=(function(H){
   var PUB={"kty": "EC", "crv": "P-256", "x": "dd_RAcn7vNcw2otkFdNpoI6U3_RyeEOu6SawgbThnho", "y": "zjKzBb8ADm1xZQ2tioXLYUyj-bstyz4fIcvI6VBocrA"}, KID="fk1-AqEPEA", LS="fk_codes", TITLE=CFG.plainTitle, mem=null, kp=null, pending=null, timer=null;
+  /* Codes withdrawn on 24 Dec 2026, as hashes of their ids */
+  var ENDED=["01b5fdfa1190","03422ed58489","0344a821af7c","040de8380ad6","05d495cec75d","064671544d12","0aa62e43553c","113a1159c1f6","15ddd800d182","181342e2a295","2006a5b37283","201998340880","23b803976da5","24587fa7d992","25ed0f01bb47","2e0df6b099c8","314c995be328","33bc10975e8d","3ceffa168fc0","420c50d2ffec","459dcac5039e","495313a082e0","4a6543619ff8","4be3aeb15822","4ca223db13b6","4e9c2d56e581","50d08cec720f","519cb8c181d4","5531f9a472ba","5658ccba0ec5","5c4d4758178f","61462927c620","6306176676cd","6348112a6277","636af3092ec9","693de829ef36","6d2677c3ff9a","70c8b1cb8f34","7186a89ec6dc","71d666f23198","7268c5d655a0","7b15d5490a2c","7e992b0b66ac","7f5c619d40cb","803ecf233abd","822d12debef8","827ab12b9a9f","86e9eb9b1957","89aa81b26f0d","89ee0b8b940c","8c676a6e3819","8c7237f0e5a7","8c771aca85b3","8cebfe7e02cf","8ea5b6e5ec4d","92b279a1b1aa","9313a441d6f8","98ea3d2b3e20","9a89ee5412fd","9ba14f8337e9","a2413c9a1427","a421d0e882d0","a574b08092c2","a74851c8da97","a7c97792357e","aa0811efdf17","ab4e4c54ea34","b1f191e1ed87","b3c8daeb8726","b4883211bb62","b8eb55fcac7d","bb46a9468481","c0656343984b","c09905a07e55","c0aacc5f69d7","c47bb23686be","c5a7a2191019","c9a954b413f5","cbe472d3baa6","ceab7e6f53ea","d2652ef170f2","d8f89be536f5","d9a284adb485","daab407d25c0","db61b20866df","deaf3270d789","ebaad07e6336","f2ed4b5ece6f","f9f3dfa3e419","fa241987ee02","ff870389a937"];
   var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
   var st={state:"locked", exp:0, org:"", code:""};
@@ -445,7 +448,8 @@ var G=(function(H){
     expired:"That code's trial has ended. Ask Frutos for a new one.",
     early:"That code isn't active yet. Check the date and time on this device.",
     nocrypto:"This browser cannot check trial codes; open the link in Chrome, Safari or Firefox.",
-    revoked:"That code has been withdrawn. Ask Frutos for a new one."};
+    revoked:"That code has been withdrawn. Ask Frutos for a new one.",
+    ended:"This trial has ended. Write to SAANO for a new code: saanoainetworks@gmail.com"};
   function now(){ return Date.now()/1000; }
   function b2u(s){ s=String(s).replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var bin=atob(s), a=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
@@ -464,6 +468,8 @@ var G=(function(H){
       return crypto.subtle.verify({name:"ECDSA",hash:{name:"SHA-256"}},k,b2u(parts[2]),new TextEncoder().encode(parts[0]+"."+parts[1]));
     }).then(function(good){
       if(!good||!p||p.v!==1||p.k!==KID) return {ok:false, why:"bad"};
+      return sha(String(p.n)).then(function(hx){
+      if(ENDED.indexOf(hx.slice(0,12))>=0) return {ok:false, why:"ended", p:p};
       var sc=p.s||[]; if(sc.indexOf("*")<0&&sc.indexOf(CFG.slug)<0) return {ok:false, why:"scope", p:p};
       var t=now(), exp, f=first||null;
       if(t<(p.i||0)-600) return {ok:false, why:"early", p:p};
@@ -472,6 +478,7 @@ var G=(function(H){
       else return {ok:false, why:"bad"};
       if(t>=exp) return {ok:false, why:"expired", p:p, exp:exp, first:f};
       return {ok:true, p:p, exp:exp, first:f};
+      });
     }, function(){ return {ok:false, why:"bad"}; });
   }
   function left(sec){ var d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60);
@@ -493,6 +500,11 @@ var G=(function(H){
     u.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(function(){ try{ $("ucode").focus({preventScroll:true}); }catch(e){ $("ucode").focus(); } },60);
   }
   function close(){ $("unlock").hidden=true; }
+  function endnote(){ var m=document.querySelector("main"), e=document.createElement("p"), a=document.createElement("a");
+    if(!m||$("trialend")) return; e.id="trialend"; e.setAttribute("role","status");
+    e.style.cssText="margin:0 0 16px;padding:12px 16px;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);color:var(--ink);font-size:15px;line-height:1.5";
+    a.href="mailto:saanoainetworks@gmail.com?subject=New%20trial%20code"; a.textContent="saanoainetworks@gmail.com"; a.style.color="inherit";
+    e.appendChild(document.createTextNode("This trial has ended. Write to SAANO for a new code: ")); e.appendChild(a); m.insertBefore(e,m.firstChild); }
   function closing(scroll){ H.closing(scroll); }
   function sha(s){ return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){ var a=new Uint8Array(b), o="";
     for(var i=0;i<a.length;i++) o+=("0"+a[i].toString(16)).slice(-2); return o; }); }
@@ -513,6 +525,7 @@ var G=(function(H){
     return check(code, first).then(function(r){
       if(!r.ok){
         if(r.why==="expired"){ st={state:"expired", exp:r.exp, org:(r.p&&r.p.o)||"", code:""}; paint(); }
+        if(r.why==="ended") forget(code);
         if(!quiet) msgEl(MSG[r.why]||MSG.bad);
         return r;
       }
@@ -521,7 +534,7 @@ var G=(function(H){
       st={state:"ok", exp:r.exp, org:r.p.o||"", code:code};
       var cur=inst.value.trim();
       if(r.p.o&&(cur===""||cur===CFG.defaultFor)){ inst.value=r.p.o; $("gate-inst").textContent=H.name(); }
-      paint(); close(); $("gate").hidden=true; tick();
+      paint(); close(); $("gate").hidden=true; tick(); var te=$("trialend"); if(te) te.parentNode.removeChild(te);
       if(fresh) api("activate");
       if(pending!==null){ var a=pending; pending=null; H.run(a); }
       return r;
@@ -529,9 +542,10 @@ var G=(function(H){
   }
   function init(){
     paint();
-    if(!hasCrypto) return;
+    var en=/[?&]trial=ended(&|$)/.test(location.search);
+    if(!hasCrypto){ if(en) endnote(); return; }
     var qs=null, qc=null; try{ qs=new URLSearchParams(location.search); qc=qs.get("code"); }catch(e){}
-    if(qc!==null&&qs){ try{ qs["delete"]("code"); var rest=qs.toString(); history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash); }catch(e){} }
+    if((qc!==null||en)&&qs){ try{ qs["delete"]("code"); qs["delete"]("trial"); var rest=qs.toString(); history.replaceState(null,"",location.pathname+(rest?"?"+rest:"")+location.hash); }catch(e){} }
     var list=[], fromLink=pick(qc);
     if(qc!==null&&!fromLink){ open(MSG.bad); }
     [fromLink].concat(all().map(function(x){ return x&&x.c; }), [CFG.preset||null]).forEach(function(c){ if(c&&list.indexOf(c)<0) list.push(c); });
@@ -539,10 +553,11 @@ var G=(function(H){
     (function next(){
       if(i>=list.length){
         if(last&&last.why==="expired"&&st.state==="expired") closing(false);
-        if(fromLink&&last&&!last.ok) open(MSG[last.why]||MSG.bad);
+        if(en) endnote();
+        if(fromLink&&last&&!last.ok&&last.why!=="ended") open(MSG[last.why]||MSG.bad);
         return; }
       var c=list[i++];
-      activate(c, true).then(function(r){ last=r; if(!r.ok) next(); });
+      activate(c, true).then(function(r){ last=r; if(r.why==="ended") en=true; if(!r.ok) next(); });
     })();
   }
   $("uform").addEventListener("submit",function(e){ e.preventDefault(); var c=pick($("ucode").value);
@@ -620,5 +635,6 @@ $("foot").textContent=CFG.foot;
 G.init();
 })();
 </script>
+<script src="/visits.js" defer></script>
 </body>
 </html>

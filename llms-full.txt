@@ -1,0 +1,378 @@
+# SAANO AI Networks
+
+> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and 30+ browser tools. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors mainly Ericsson and ZTE, with Nokia in managed services and adjacent Huawei exposure).
+
+## Field answers
+- [VoLTE call setup failure: how to find the root cause end to end](https://saano-io.pages.dev/answers/volte-call-setup-failure-root-cause/): Follow the call along its path and find the first boundary where a request is refused or times out.
+- [EPS fallback failures in 5G SA: where to look first](https://saano-io.pages.dev/answers/eps-fallback-failure-5g-sa/): EPS fallback moves a 5G SA phone to LTE when an IMS voice call starts (3GPP TS 23.502, clause 4.13.6.1).
+- [5G registration rejected: how to read the 5GMM cause and what to check first](https://saano-io.pages.dev/answers/5g-registration-reject-5gmm-cause/): The 5GMM cause in the REGISTRATION REJECT message (3GPP TS 24.501) tells you who refused the UE and why.
+- [Keeping your number when you change network in Rwanda: what moves and what stays](https://saano-io.pages.dev/answers/rwanda-number-portability/): From January 2027 you can change mobile network in Rwanda and keep your number. The first three digits will no longer tell you for certain which network a number is on. The existing Mobile Money wallet is not affected. Porting is done in person at the new network with an ID, never by phone or online.
+- [Rwanda's 3G switch-off on 30 June 2027: a readiness checklist for operators and businesses](https://saano-io.pages.dev/answers/rwanda-3g-switch-off-readiness/): MINICT has set the nationwide 3G switch-off for 30 June 2027, with 2G to follow later; the government is working toward December 2028 for 2G.
+- [What evidence a telecom root cause analysis needs, and why each item matters](https://saano-io.pages.dev/answers/telecom-rca-evidence-checklist/): A root cause can only be proven from evidence that covers the incident window and a normal baseline.
+
+## Tools
+- [Tool catalogue](https://saano-io.pages.dev/tools/): self-serve checks that read one export in the browser; the file is not uploaded
+- [Signalling Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
+- [3G Switch-off Readiness](https://saano-io.pages.dev/tools/sunset-readiness/): VoLTE readiness and 3G-only devices by area
+- [3G Device Census](https://saano-io.pages.dev/tools/device-census/): devices that stop working at the switch-off
+- [SIM-Box Finder](https://saano-io.pages.dev/tools/sim-box-finder/): bypassed routes and SIM-box lines to bar
+- [Site Energy Baseline](https://saano-io.pages.dev/tools/site-energy/): measured energy and emissions baseline per site
+
+## Learn
+- [The Evidence-Locked Telecom RCA Field Guide](https://leanpub.com/telecom-rca-field-guide): the book on Leanpub; join the list for its release
+- [SAANO Season 2 teaser on YouTube](https://www.youtube.com/watch?v=2EOKXFVzFeQ): the SAANO AI NETWORKS channel's network-operations drama series
+
+## Prices
+- Incident root cause, 3 working days: RWF 1,500,000 (USD 1,000 outside Rwanda)
+- VoLTE and 3G switch-off readiness pilot, one cluster, 5 working days: RWF 2,500,000 (USD 1,700)
+- Network energy baseline and MRV, up to 50 sites, 10 working days: RWF 5,000,000 (USD 3,300)
+- 5G hands-on training, 2 days, up to 12 people: RWF 2,000,000 (USD 1,300)
+- Toolkit full version: RWF 300,000 a month (USD 200 outside Rwanda); free 3-day trial code
+- Order: WhatsApp +250 788 312 423 or email; prices on https://saano-io.pages.dev/#prices
+
+## Company
+- [Home](https://saano-io.pages.dev/): services, proof and career
+- Contact: WhatsApp +250 788 312 423 · saanoainetworks@gmail.com
+
+---
+
+# Full text of the field answers
+
+
+---
+
+Source: https://saano-io.pages.dev/answers/5g-registration-reject-5gmm-cause/
+
+SAANO AI Networks › Field answers › 5G registration rejects (5GMM causes) 
+
+# 5G registration rejected: how to read the 5GMM cause and what to check first 
+By Frutos Kamanzi · SAANO AI Networks · Updated 23 November 2026 Short answer
+The 5GMM cause in the REGISTRATION REJECT message (3GPP TS 24.501) tells you who refused the UE and why. Map the cause to its owner first: the subscription in the UDM, PLMN or area restrictions, network slicing, or congestion in the AMF. Then compare what the UE asked for with what its subscription and the AMF allow. 
+
+## Common causes and the first place to look 
+
+| 5GMM cause | Meaning | First place to look 
+| #7 | 5GS services not allowed | The subscription for 5GS access in the UDM 
+| #11 | PLMN not allowed | Subscription and roaming permissions for this PLMN 
+| #12 | Tracking area not allowed | Area restrictions in the subscription 
+| #13 | Roaming not allowed in this tracking area | Roaming area restrictions 
+| #15 | No suitable cells in tracking area | Area restrictions, and which tracking area the UE chose 
+| #22 | Congestion | AMF load and NAS congestion control; the back-off timer T3346 
+| #31 | Redirection to EPC required | Operator policy sending the UE to EPC, for example for CIoT optimisations 
+| #62 | No network slices available | Requested NSSAI against the subscribed S-NSSAIs and the slices allowed in that area 
+| #72 | Non-3GPP access to 5GCN not allowed | The subscription for non-3GPP access  
+The full list of values is in TS 24.501 (the 5GMM cause information element, clause 9.11.3.2, and Annex A). Mobility restrictions (RAT restriction, forbidden area, service area restrictions, core network type restriction and closed access groups) are defined in TS 23.501, clause 5.3.4.1. 
+
+## Read the cause with the request  
+- Capture the REGISTRATION REQUEST and REJECT pair for one failing UE: the 5GS registration type, the requested NSSAI and, if present, the rejected NSSAI with its cause per S-NSSAI. Mask the UE identity before sharing. 
+- Check the registration type. It changes what the AMF checks; during an emergency registration the AMF does not apply mobility, access or subscription restrictions. 
+- Read the AMF's decision log for that UE and time. 
+- Check the subscription in the UDM: access and mobility data, subscribed S-NSSAIs and which are marked default, and area restrictions. 
+- Check the slice configuration in the NSSF and the AMF for the tracking area. Cause #62 is used when none of the requested S-NSSAIs and none of the subscribed default S-NSSAIs can be allowed. 
+- Count rejects by cause, per tracking area and per AMF, against a baseline week. A jump in one cause on one AMF points at that AMF's configuration or load; the same jump on every AMF points at shared data such as the UDM or the NSSF.  
+
+## Retest with a clean UE 
+After causes such as #12, #13 or #15 (and #62 when the slices were rejected for the registration area) the UE can store the tracking area as forbidden (TS 24.501, clause 5.3.13). That UE may stop trying in the area even after you fix the network, so retest with a UE that has not been rejected there. 
+Try it on your own export: Signalling Cause Decoder decodes and ranks 5GMM causes from your traces, with the first place to look. Samples run free in your browser; your files are not uploaded. 
+
+## Questions engineers ask 
+
+### What does 5GMM cause #62 mean?
+No network slices available: none of the S-NSSAIs the UE requested, and none of its subscribed default S-NSSAIs, can be allowed (TS 24.501). Compare the requested NSSAI with the subscribed S-NSSAIs in the UDM and the slices allowed in that tracking area.
+
+### Why does a UE stay rejected after the network is fixed?
+After some rejects the UE stores the tracking area in its lists of forbidden tracking areas (TS 24.501 clause 5.3.13) and may not try there again for a while. Retest with a UE that has not been rejected in that area. 
+
+## Standards and sources 
+- 3GPP TS 24.501: 5GS NAS: 5GMM cause (clause 9.11.3.2), Annex A, forbidden tracking areas (clause 5.3.13)
+- 3GPP TS 23.501: mobility restrictions (clause 5.3.4.1), network slicing (clause 5.15)
+- 3GPP TS 23.502: registration procedures  
+Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
+Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+
+---
+
+Source: https://saano-io.pages.dev/answers/eps-fallback-failure-5g-sa/
+
+SAANO AI Networks › Field answers › EPS fallback failures in 5G SA 
+
+# EPS fallback failures in 5G SA: where to look first 
+By Frutos Kamanzi · SAANO AI Networks · Updated 23 November 2026 Short answer
+EPS fallback moves a 5G SA phone to LTE when an IMS voice call starts (3GPP TS 23.502, clause 4.13.6.1). Failures sit in one of four steps: the trigger in NG-RAN, the move to LTE (handover over N26, or redirection without N26), the LTE side (registration and the voice bearer), or the IMS call continuing after the move. Find the first step that fails. 
+
+## How EPS fallback works 
+At registration the AMF tells the UE whether IMS voice over PS session is supported (TS 23.501, clause 5.16.3.10), and the UE registers in the IMS over NR. When a voice call starts, NG-RAN may trigger EPS fallback. It takes into account the UE capabilities, the AMF's indication that Redirection for EPS fallback for voice is possible, and its own configuration, such as whether N26 is available (TS 23.502, clause 4.13.6.1). NG-RAN refuses the request to set up the voice QoS flow with an indication that mobility due to fallback for IMS voice is ongoing; in NGAP the cause is IMS voice EPS fallback or RAT fallback triggered (TS 38.413). The IMS signalling for the call then continues on LTE (TS 23.228). 
+
+## Step 1: Did the trigger fire? 
+For a failing call, look in the NGAP trace for the voice QoS flow request and NG-RAN's answer, then for a handover or a release with redirection. If nothing follows, check the AMF's redirection indication, the UE's E-UTRA capability and the NG-RAN fallback configuration. 
+
+## Step 2: Did the move to LTE complete? 
+With N26, the move is a 5GS-to-EPS handover: the AMF sends a Forward Relocation Request to the target MME over N26 (TS 23.502, clause 4.11.1.2.1; GTPv2-C in TS 29.274). Failures show as handover preparation failures or timeouts. Without N26, the UE is redirected to an LTE frequency and registers in EPS again (TS 23.502, clause 4.11.2.2). Check the redirection frequencies and that a suitable LTE cell is there. 
+
+## Step 3: Did LTE accept the UE and set up voice? 
+Check the MME's tracking area update or attach result, the IMS connection on the LTE side and the dedicated bearer for voice (QCI 1) set up through the policy function. TS 23.502 expects E-UTRAN not to hand the UE back to 5GS for at least the duration of the voice call. 
+
+## Step 4: Did the IMS call continue? 
+Follow the SIP timeline from the P-CSCF across the move: INVITE, 183 or 180, 200. A long gap shows up as call-setup delay; a failure shows as a SIP error after the move. Compare call-setup time for fallback calls with native VoLTE calls in the same area and window. 
+
+## What to collect  
+- NGAP and NAS traces for failing calls, and the N26 GTPv2-C messages when N26 is used. 
+- MME results for tracking area update or attach for the same calls. 
+- The SIP timeline from the P-CSCF. 
+- Counters for EPS fallback attempts and successes per cell and node, with a baseline week. 
+- Software releases of the gNB, AMF, SMF, MME and IMS nodes, and the change record.  
+Try it on your own export: Signalling Cause Decoder ranks the NAS, SIP and Diameter causes from your fallback traces. Samples run free in your browser; your files are not uploaded. 
+
+## Questions engineers ask 
+
+### Does EPS fallback need N26?
+No. With N26 the AMF and MME transfer the UE context in a handover (TS 23.502 clause 4.11.1); without N26 the UE is redirected to LTE and registers in EPS again (clause 4.11.2.2). Without N26 there are more steps between the trigger and the voice bearer, so check the redirection and the registration on LTE.
+
+### What NGAP cause shows that EPS fallback was triggered?
+TS 38.413 defines the cause value "IMS voice EPS fallback or RAT fallback triggered", which NG-RAN uses when it refuses the voice QoS flow because fallback is under way. 
+
+## Standards and sources 
+- 3GPP TS 23.502: clause 4.13.6.1 (EPS fallback for IMS voice), clause 4.11.1 (N26-based interworking), clause 4.11.2.2 (5GS to EPS without N26)
+- 3GPP TS 23.501: clause 5.16.3.10 (IMS voice via EPS fallback or RAT fallback), clause 5.17.2 (interworking with EPC)
+- 3GPP TS 38.413: NGAP
+- 3GPP TS 29.274: GTPv2-C, including N26
+- 3GPP TS 24.501: 5GS NAS
+- 3GPP TS 23.228: IMS, stage 2
+- GSMA NG.114: IMS profile for voice, video and messaging over 5GS  
+Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
+Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+
+---
+
+Source: https://saano-io.pages.dev/answers/rwanda-number-portability/
+
+SAANO AI Networks › Field answers › Rwanda number portability
+
+# Keeping your number when you change network in Rwanda: what moves and what stays
+
+By Frutos Kamanzi · SAANO AI Networks · Updated 24 December 2026
+
+Short answer
+From January 2027 you can change mobile network in Rwanda and keep your number. The first three digits will no longer tell you for certain which network a number is on. The existing Mobile Money wallet is not affected. Porting is done in person at the new network with an ID, never by phone or online.
+
+## Icyo bivuze mu magambo make (Kinyarwanda)
+
+Guhera muri Mutarama 2027, umuntu azaba ashobora guhindura umuyoboro akagumana nimero ye. Kubera iyo mpamvu, 078 cyangwa 073 ntibizaba bikikubwira neza umuyoboro umuntu ariho. Konti ya Mobile Money yari usanganywe ntihinduka. Guhindura umuyoboro bikorwa ari wowe ubwawe ugiye aho umuyoboro mushya utangira serivisi, witwaje indangamuntu; ntibikorerwa kuri telefone cyangwa kuri interineti.
+
+## What changes and what stays
+
+| Item | After the number moves |
+| --- | --- |
+| Phone number | Stays the same, first three digits included |
+| SIM card | New one from the new network. RURA says porting is free; the SIM may carry the usual price |
+| Mobile Money wallet | The existing wallet is not affected. RURA says to visit an MTN MoMo or Airtel Money centre to activate service straight away, and that *182# does not work for ported customers |
+| Voicemail and other extra services | Lost; set them up again on the new network |
+| Call prices | Follow the new network. A call to your old network may now cost more |
+| Moving again | Not for 90 days, except a return within 7 days if promised quality is not met |
+
+## How a number is moved
+
+- Go in person to an authorised service point of the new network, with your national ID (a TIN certificate for a company).
+
+- Fill in and sign the porting form.
+
+- Send PORT by SMS to 4444. After that it cannot be cancelled.
+
+- Put in the new SIM when the message tells you to. RURA expects an interruption of about 30 seconds.
+
+Porting is not available by phone or online. A caller who offers to move your number for you, or who asks for a PIN or a code to do it, is not following this process.
+
+## What it changes for a business
+
+Many systems still read the first three digits of a number to decide where a text message, a call or a payment should go. For a number that has moved, that guess is wrong. The regulation requires networks to look up the current network before each call. A business that sends SMS, sells airtime or pays out to phones should check three places:
+
+- Routing. Any rule that maps 078 or 079 to one network and 072 or 073 to the other.
+
+- Payouts. Any form that picks the wallet from the number instead of asking the customer.
+
+- Reports. Any split of customers by network that is based on the digits.
+
+## Sources
+
+- RURA, Rwanda MNP Frequently Asked Questions
+- RURA Regulation No 019/R/ICT/RURA/2024 governing mobile number portability
+- Start date: RURA says January 2027. Umunota reports 27 January 2027. All checked 24 December 2026.
+
+## Questions people ask
+
+### When does number portability start in Rwanda?
+
+In January 2027, according to RURA. The news site Umunota reports 27 January 2027.
+
+### Will I know which network I am calling?
+
+Not from the digits alone. The regulation lets operators offer a way to check before the call, at their discretion, and does not require it.
+
+### How much does it cost?
+
+Porting is free. The new network may charge its usual price for the SIM.
+
+Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 24 December 2026.
+
+---
+
+Source: https://saano-io.pages.dev/answers/rwanda-3g-switch-off-readiness/
+
+SAANO AI Networks › Field answers › Rwanda 3G switch-off readiness 
+
+# Rwanda's 3G switch-off on 30 June 2027: a readiness checklist for operators and businesses 
+By Frutos Kamanzi · SAANO AI Networks · Updated 23 November 2026 Short answer
+MINICT has set the nationwide 3G switch-off for 30 June 2027, with 2G to follow later; the government is working toward December 2028 for 2G. Operators must confirm that VoLTE works reliably, including emergency calls, and keep calls, SMS, mobile money and payments running. Readiness comes down to three counts: devices that will lose service, services that still depend on 3G, and areas where VoLTE is not yet proven. 
+
+## What MINICT has announced  
+- 3G is switched off nationwide on 30 June 2027. 2G follows at a later stage: the government is working toward December 2028, and the final date depends on the 3G outcome. 
+- Operators must confirm that VoLTE works reliably, including for emergency calls. Continuity of calls, SMS, mobile money and payments is monitored. 
+- 2026: expand 4G coverage, confirm VoLTE, identify services that depend on older networks, start migrating them and run trial shutdowns in selected areas. 
+- First half of 2027: complete migration of critical systems, notify customers, strengthen support and set up a joint response team, with more frequent reporting. 
+- Extensions are limited and temporary, for critical services with a migration plan approved by the regulator. MINICT states there will be no open-ended exemptions. 
+- MINICT cites a study that, without a planned transition, over two million people could still be using 2G in 2030.  
+Source: MINICT, Rwanda to switch off 3G networks on 30 June 2027 (checked 23 November 2026). 
+
+## Checklist for operators  
+- Device census. Count active devices per area by capability: 3G-only, 4G without VoLTE, and VoLTE-capable but not provisioned. Device type data (TAC from the IMEI) gives the split. 
+- VoLTE proven per area. Call setup success, drops and emergency call handling over VoLTE, per cluster, against a baseline. 
+- Services still riding on 3G. USSD sessions, mobile money and payment terminals, machine devices such as meters, trackers and alarms, and inbound roamers without VoLTE roaming, ranked by traffic. 
+- Voice continuity once 3G is gone. Check that SRVCC and CS fallback (TS 23.272) targets no longer point at 3G while 2G remains. 
+- Trial shutdowns. Switch off selected areas, as MINICT asks for 2026, and compare the KPIs before and after. 
+- Customers and reporting. Notification, support and the reporting cadence to RURA through the first half of 2027.  
+
+## Checklist for businesses and institutions  
+- List equipment and services that rely on 2G or 3G: USSD services, payment terminals, meters, trackers, alarms. 
+- Assign a transition manager and a budget, test the replacements, and confirm services keep working before 30 June 2027. MINICT asks for these steps. 
+- Ask each supplier which devices carry 3G-only radio modules and what replaces them. 
+- For phones, MINICT advises checking 4G support: MTN users can dial *456*1# and Airtel users *255*5*4#.  
+Try it on your own export: 3G Switch-off Readiness counts VoLTE readiness and 3G-only devices by area against the switch-off date. Also: 3G Device Census lists the devices that stop working at the switch-off and a replacement plan. Samples run free in your browser; your files are not uploaded. 
+
+## Questions engineers ask 
+
+### When will 3G be switched off in Rwanda?
+On 30 June 2027, nationwide, according to MINICT. 2G follows later; the government is working toward December 2028, with the final date depending on the 3G outcome.
+
+### How can I check whether my phone will keep working?
+MINICT advises checking whether your phone and SIM support 4G. MTN users can dial *456*1# and Airtel users *255*5*4#, and should follow their operator's advice on replacing a phone or SIM. 
+
+## Standards and sources 
+- MINICT: Rwanda to switch off 3G networks on 30 June 2027
+- GSMA IR.92: IMS Profile for Voice and SMS (VoLTE)
+- 3GPP TS 23.272: CS fallback in EPS
+- 3GPP TS 23.216: Single Radio Voice Call Continuity (SRVCC)  
+Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
+Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+
+---
+
+Source: https://saano-io.pages.dev/answers/telecom-rca-evidence-checklist/
+
+SAANO AI Networks › Field answers › Evidence for a telecom RCA 
+
+# What evidence a telecom root cause analysis needs, and why each item matters 
+By Frutos Kamanzi · SAANO AI Networks · Updated 23 November 2026 Short answer
+A root cause can only be proven from evidence that covers the incident window and a normal baseline. The minimum is: the symptom with its first-seen time and time zone, the affected scope, active and cleared alarms, the change record, counters for the failing procedure with a baseline one week earlier, traces on the interfaces involved, and the software release of each node. 
+
+## The minimum evidence, and why each item matters 
+
+| Item | Why it matters | Example 
+| Symptom, first-seen time, time zone | Ordering needs one clock; what failed first is decided in UTC | VoLTE originating calls failing in one cluster from 14:05 local (UTC+2) 
+| Affected scope | Separates a local fault from a shared one | Cells, sites, device models, subscriber groups (masked), services 
+| Active and cleared alarms | Power, transport and node faults often come before the service symptom | A full alarm export for the window, not a screenshot 
+| Change record | A fault that starts at a change is tested against that change first | Method statements, parameter changes, software loads, field work 
+| Counters for the failing procedure, with a baseline | Shows the size and timing of the deviation against normal | The same window one week earlier 
+| Traces on the interfaces involved | Shows which node refused, and its cause value | SIP, Diameter, GTP, NGAP or S1AP, NAS 
+| Software release per node | Counter and cause definitions change between releases | The release string from each node 
+| Topology of the service path | Lets you test shared resources first | Transport aggregation, DNS, HSS or UDM, policy, signalling routers  
+
+## Normalise time before you compare 
+Convert every source to UTC and write down its offset. Check the clock skew between sources. Note each source's granularity: a 15-minute counter interval cannot order events inside itself, so the order of events comes from traces and logs, not from counters. 
+
+## Compute KPIs from named counters 
+Every KPI in a root cause report should name its counters and its formula source: 3GPP TS 32.410 for GSM and UMTS, TS 32.450 for E-UTRAN, TS 28.554 for 5G end-to-end KPIs, or the vendor's definition for the exact release. 
+
+## Mask subscriber data before sharing 
+Mask IMSI or SUPI, MSISDN, IMEI and IP addresses in every file you share. Raw evidence can stay with the operator; a root cause does not need real identities. 
+
+## When evidence is missing 
+Missing evidence is requested by name: which file, from which node, for which window. A short, exact request is faster than a long report built on assumptions. 
+Try it on your own export: Signalling Cause Decoder turns the cause values in your traces into a ranked list with the first place to look. Samples run free in your browser; your files are not uploaded. 
+
+## Questions engineers ask 
+
+### Why does a root cause analysis need a baseline?
+Without a normal period to compare against, you cannot show how large the deviation is or when it began. Pull the same window one week earlier for every counter you use.
+
+### Why do time zones matter in an RCA?
+Sources often log in different time zones and drift apart. Converting all of them to UTC, with offsets and clock skew noted, is the only way to decide which event came first. 
+
+## Standards and sources 
+- 3GPP TS 32.410: KPIs for UMTS and GSM
+- 3GPP TS 32.450: KPIs for E-UTRAN: definitions
+- 3GPP TS 28.554: 5G end-to-end KPIs  
+Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
+Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+
+---
+
+Source: https://saano-io.pages.dev/answers/volte-call-setup-failure-root-cause/
+
+SAANO AI Networks › Field answers › VoLTE call setup failures 
+
+# VoLTE call setup failure: how to find the root cause end to end 
+By Frutos Kamanzi · SAANO AI Networks · Updated 23 November 2026 Short answer
+Follow the call along its path and find the first boundary where a request is refused or times out. A VoLTE call crosses the phone and SIM, the eNodeB, the MME, the SGW and PGW, the PCRF and the IMS core (P-CSCF, S-CSCF, TAS). The first failure in time, nearest the caller, marks the faulty segment. Everything after it is a symptom. 
+
+## 1. Pin the window and the scope 
+Write the first-seen time in UTC with the offset of every source, then list what is affected: cells, device models, subscriber groups (masked), and call types (originating or terminating, on-net or off-net, VoLTE to VoLTE or VoLTE to circuit-switched). Pull the same window one week earlier as the baseline. A 15-minute counter interval cannot order events inside itself, so use traces, not counters, to decide what failed first. 
+
+## 2. Rule out what changed 
+Read the change record and the active and cleared alarms for the window before anything else. A fault that starts at a software load, a parameter change or field work is tested against that change first. 
+
+## 3. Split the failures by where they stop 
+In VoLTE the voice media runs on a dedicated bearer with QCI 1 and the SIP signalling on the IMS bearer with QCI 5 (GSMA IR.92, 3GPP TS 23.203). Where the call stops tells you which segment to open: 
+
+| Where the call stops | What you see | First place to look 
+| IMS registration | No INVITE leaves the phone, or REGISTER keeps failing after the normal 401 challenge (for example 403 Forbidden) | P-CSCF and S-CSCF, the HSS over Cx, the IMS APN 
+| Voice bearer | SIP stalls before 183 or 180; the QCI 1 dedicated bearer is rejected | PCRF over Gx and Rx, PGW and SGW (GTPv2-C), MME, eNodeB admission (S1AP E-RAB setup) 
+| Preconditions | 580 Precondition Failure or 503 Service Unavailable | Rx authorisation and the dedicated bearer for that call 
+| Called party | 480 Temporarily Unavailable or 408 Request Timeout on terminating calls | Paging, terminating routing through the S-CSCF and TAS, the terminating network 
+| Media negotiation | 488 Not Acceptable Here | SDP offer and answer, codec configuration against IR.92  
+
+## 4. Read the cause value at each boundary 
+Each interface has its own cause space: SIP response codes (IETF RFC 3261, with 580 defined in RFC 3312), Diameter result codes on Gx and Rx (3GPP TS 29.212 and TS 29.214, base codes in RFC 6733), GTPv2-C cause values on the bearer procedures over S11 and S5 (TS 29.274), and E-RAB setup failures in S1AP (TS 36.413). Rank the causes by count per cell and per node across the window. One cell or one node points at a local fault; the same cause on every node points at something they share. 
+
+## 5. When many sites fail at once, test what they share 
+If failures rise across many cells or sites in the same window, test the shared resources before any single node: the P-CSCF pool, DNS, the HSS, the PCRF, the Diameter routing layer and the transport aggregation behind the sites. 
+
+## 6. Prove the cause, then verify the fix 
+A cause is proven only when changing that one thing removes the symptom. After the fix, check the symptom at 30 minutes, the counters against the baseline at 24 hours and stability at 7 days. Check the segments before and after the one you fixed, so the fault is removed, not moved. 
+
+## What to collect before you start  
+- Traces of failing calls: SIP on Gm and Mw, Diameter on Gx, Rx and Cx, GTPv2-C on S11 and S5/S8, S1AP. 
+- Counters for call setup and dedicated-bearer setup per cell and per node, for the incident window and the baseline week. 
+- Alarms (active and cleared) and the change record for the window. 
+- The software release of every node involved: counter and cause definitions change between releases.  
+Try it on your own export: Signalling Cause Decoder decodes and ranks SIP, Q.850, Diameter, GTPv2 and 5GMM causes from your export. Samples run free in your browser; your files are not uploaded. 
+
+## Questions engineers ask 
+
+### What does SIP 580 Precondition Failure mean in VoLTE?
+The call could not meet its resource preconditions (RFC 3312). In VoLTE this usually means the voice bearer or its policy authorisation failed, so check the Rx and Gx exchange and the QCI 1 dedicated bearer setup for that call.
+
+### Why test shared resources first when many sites fail?
+When failures rise across many cells in the same window, a shared resource such as the P-CSCF pool, DNS, the HSS, the PCRF, the Diameter routing layer or the transport aggregation explains all of them at once. Single-node causes are tested after the shared ones are ruled out. 
+
+## Standards and sources 
+- GSMA IR.92, IMS Profile for Voice and SMS
+- 3GPP TS 23.228: IP Multimedia Subsystem, stage 2
+- 3GPP TS 24.229: SIP and SDP for the IMS, stage 3
+- 3GPP TS 23.401: EPC procedures, including dedicated bearer activation
+- 3GPP TS 23.203: Policy and charging control, QCI characteristics
+- 3GPP TS 29.212 (Gx) and TS 29.214 (Rx)
+- 3GPP TS 29.274: GTPv2-C
+- 3GPP TS 36.413: S1AP
+- IETF RFC 3261 (SIP), RFC 3312 (preconditions), RFC 6733 (Diameter base)  
+Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
+Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files

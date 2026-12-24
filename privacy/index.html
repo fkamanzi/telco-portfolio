@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · SAANO AI Networks</title>
+<meta name="description" content="What saano-io.pages.dev counts, what a trial code records, how long it is kept, and how to turn it off.">
+<link rel="canonical" href="https://saano-io.pages.dev/privacy/">
+<style>
+:root{color-scheme:light dark;--bg:#F6F7F4;--card:#fff;--ink:#14201B;--dim:#4C5C55;--line:#D5DDD7;--link:#0B6B4F}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1512;--card:#14201B;--ink:#E9F1EC;--dim:#A3B5AC;--line:#2A3A33;--link:#6FD9B3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 18px 56px}
+a{color:var(--link)}
+.top{font-size:15px}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.1;margin:26px 0 12px}
+h2{font-size:21px;line-height:1.3;margin:36px 0 8px}
+p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:20px}li{margin:4px 0}
+.lead{font-size:19px;color:var(--dim)}
+.switch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:24px 0 0}
+.switch p{margin:0 0 10px}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;color:var(--bg);background:var(--ink);border:0;border-radius:9px;padding:13px 18px;min-height:44px;cursor:pointer}
+.end{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<p class="top"><a href="/">SAANO AI Networks</a></p>
+<h1>Privacy</h1>
+<p class="lead">This site counts visits as daily totals. It does not know who you are, and it puts nothing on your device to recognise you.</p>
+
+<div class="switch" id="switch">
+<p id="state" role="status">Counting works the same way for every visitor. You can turn it off on this device.</p>
+<button type="button" id="flip" hidden>Turn counting off</button>
+</div>
+
+<h2>What is counted</h2>
+<ul>
+<li>The page opened, and the site it was opened from.</li>
+<li>The tag in a SAANO link, such as <b>li-24dec</b> for a LinkedIn post of 24 December. It names the post, never a person.</li>
+<li>Phone, tablet or computer, as a daily total. Country, as a monthly total.</li>
+<li>Whether a page was read halfway or to the end.</li>
+<li>In a tool: sample run, own file chosen, result or error, and the result saved.</li>
+<li>Clicks on WhatsApp, email, phone, prices, GitHub, LinkedIn, YouTube and downloads.</li>
+<li>Faults in a page, by line number only, and short addresses on this site that do not exist, to find broken links.</li>
+</ul>
+<p>Each of these adds one to a total for the day. The totals are not joined up, so they cannot show what one visitor did. Robots and SAANO's own visits are counted apart.</p>
+
+<h2>What is not collected</h2>
+<p>SAANO does not store your name, your IP address or a visitor number, does not record your screen, does not follow you to other sites and does not run advertising trackers. It does not look up who a visitor is or where they work.</p>
+
+<h2>Your files</h2>
+<p>The tools read your file in your browser. The file, its name and what is in it are never sent to SAANO.</p>
+
+<h2 id="trial">Trial codes</h2>
+<p>A trial code carries the name of the organisation it was made for. When you run your own file with a code, SAANO records the code, the tool, the day and hour, and whether the run gave a result or an error. This is to fix faults and to see which trials are in use. The tool says so before you use the code, and lets you refuse. Your code works either way.</p>
+
+<h2>Where it is kept, and for how long</h2>
+<p>The records are in a private database at Cloudflare, in Western Europe. Totals are deleted after 12 months. Trial code records are deleted after 90 days.</p>
+
+<h2>What stays on your device</h2>
+<p>Your browser keeps your light or dark choice, your trial code or the number of free runs used, and your choice here if you turn counting off. SAANO does not read these for counting, except the trial code as described above.</p>
+
+<h2>Other companies involved</h2>
+<p>Cloudflare hosts the site. Some pages load their typeface from Google and a spreadsheet reader from Cloudflare's code library. Like any web server, they receive your IP address when your browser asks for a page or a font.</p>
+
+<h2>Turning it off</h2>
+<p>Use the button at the top of this page, or turn on Do Not Track or Global Privacy Control in your browser. The site then counts nothing from you.</p>
+<p>The <a href="/momo/">MoMo page</a> and the <a href="/tools/isaano-cause-decoder/">Isaano Cause Decoder pages</a> are not counted at all.</p>
+
+<h2>Questions and deletion</h2>
+<p>Write to <a href="mailto:saanoainetworks@gmail.com?subject=Privacy">saanoainetworks@gmail.com</a>. To have a trial code's records deleted, send the code. The daily totals hold nothing that points to you, so there is nothing of yours in them to find or delete.</p>
+
+<p class="end">SAANO AI NETWORKS LTD, Kigali, Rwanda. Updated 24 December 2026.</p>
+</main>
+<script>
+(function(){
+  var KEY="saano_visits", s=document.getElementById("state"), b=document.getElementById("flip"), N=navigator, m="";
+  var signal=N.globalPrivacyControl===true||N.doNotTrack==="1";
+  try{
+    if(location.hash==="#own"){ localStorage.setItem(KEY,"own"); history.replaceState(null,"",location.pathname); }
+    m=localStorage.getItem(KEY)||"";
+  }catch(e){ return; }
+  function paint(){
+    if(signal){ s.textContent="Your browser asks sites not to track, so nothing is counted from this device."; b.hidden=true; return; }
+    b.hidden=false;
+    if(m==="off"){ s.textContent="Counting is off on this device."; b.textContent="Turn counting on"; }
+    else if(m==="own"){ s.textContent="This is one of SAANO's own devices. Its visits are counted apart from visitors'."; b.textContent="Stop marking this device"; }
+    else { s.textContent="Counting is on. You can turn it off on this device."; b.textContent="Turn counting off"; }
+  }
+  b.addEventListener("click",function(){
+    m=m?"":"off";
+    try{ if(m) localStorage.setItem(KEY,m); else localStorage.removeItem(KEY); }catch(e){}
+    paint();
+  });
+  paint();
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

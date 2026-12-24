@@ -1,0 +1,9 @@
+# Cloudflare Pages settings. The only addition to the plain site is the visit counter in functions/visits.js.
+name = "saano-io"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "VISITS"
+database_name = "saano-visits"
+database_id = "0f2ad3d4-9ed7-4d25-a298-b959d20586c8"
