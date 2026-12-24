@@ -7,7 +7,7 @@ const CLICKS = new Set(['whatsapp', 'email', 'call', 'prices', 'github', 'github
 const BOT = /bot|crawl|spider|slurp|preview|fetch|scan|monitor|headless|lighthouse|python|curl|wget|externalhit|whatsapp\/|gptbot|claude|perplexity/i;
 const SITES = [[/(^|\.)linkedin\.|^lnkd\.in$|linkedin/, 'LinkedIn'], [/(^|\.)youtube\.|^youtu\.be$/, 'YouTube'],
   [/(^|\.)google\.|googlequicksearch/, 'Google'], [/(^|\.)bing\.com$/, 'Bing'], [/duckduckgo\.com$/, 'DuckDuckGo'],
-  [/(^|\.)github\.com$/, 'GitHub'], [/fkamanzi\.github\.io$/, 'Old address'], [/telecomhall\.net$/, 'telecomHall'],
+  [/(^|\.)github\.com$/, 'GitHub'], [/fkamanzi\.github\.io$/, 'Old address'], [/^saano-io\.github\.io$/, 'SAANO on GitHub Pages'], [/telecomhall\.net$/, 'telecomHall'],
   [/chatgpt\.com$|openai\.com$/, 'ChatGPT'], [/perplexity\.ai$/, 'Perplexity'], [/claude\.ai$/, 'Claude'],
   [/copilot\.microsoft\.com$/, 'Copilot'], [/whatsapp/, 'WhatsApp'], [/facebook\.com$|fb\.com$/, 'Facebook'],
   [/^t\.co$|(^|\.)x\.com$|twitter\.com$/, 'X'], [/devpost\.com$/, 'Devpost'], [/mail\.|gmail|outlook/, 'Mail']];
