@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Device Data Trail · SIM lifecycle checks</title>
+<meta name="description" content="Check IMEI lists in your browser: length, Luhn check digit, unknown TAC, filler values, one IMEI on many SIMs and SIMs that change phone too often.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/device-data-trail/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/device-data-trail/"><meta property="og:title" content="SAANO Device Data Trail"><meta property="og:description" content="Check IMEI lists in your browser: length, Luhn check digit, unknown TAC, filler values, one IMEI on many SIMs and SIMs that change phone too often."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#8A3D7C;--ad:#F09BE0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Device Data Trail","url":"https://saano-io.pages.dev/tools/device-data-trail/","description":"Check IMEI lists in your browser: length, Luhn check digit, unknown TAC, filler values, one IMEI on many SIMs and SIMs that change phone too often.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="device-data-trail" data-code="LC-09" data-name="Device Data Trail" data-accent="#8A3D7C" data-layout="band" data-tiles="rules" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-lc">SIM and subscriber life</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">LC-09 · SIM and subscriber life</p>
+<h1><span>SAANO</span> Device Data Trail</h1><p class="val">Checks the quality of IMEI records: length, check digit, filler values and type codes that are not in your list. It then finds one device on many SIMs and one SIM in many devices.</p><p class="who">For device blocking, fraud and data quality teams.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load sightings of IMEI and IMSI from your network, and your list of type codes if you have one. A zero in the place of the check digit is recognised as the way networks send it, not as an error.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the sightings</b><span></span></li><li><b>Check each number</b><span></span></li><li><b>Look up the type code</b><span></span></li><li><b>Follow devices and SIMs</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without a type code list that check is left out and the picture says so. Rows without a SIM or a time are left out and counted.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Device sightings:</b> CSV or Excel: time, imei, imsi (or line). Use CSV if your spreadsheet drops leading zeros.</li><li><b>Type code list (optional):</b> tac (8 digits), maker, model</li><li><b>Your settings:</b> most sims per device, most devices per sim</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Device findings (XLSX, CSV):</b> Shared devices, SIMs with many devices and unknown type codes. Serial numbers and SIMs are masked, type codes are not.</li><li><b>IMEI quality report (PDF, DOCX):</b> The picture of the fifteen digits, the first shared device followed over time, and the list to look into.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Clean the records before a device blocking programme starts</li><li>Find copied IMEI numbers behind a complaint from a wrongly blocked customer</li><li>Tell a type code list that is out of date from phones with made-up numbers</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>A well-formed IMEI can still be a copy: only many SIMs or impossible movement give it away.</li><li>A type code missing from your list may simply be newer than the list. Update it before you block anyone.</li><li>Records with a 0 as last digit cannot be tested by the check digit, because the network never sent it.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/23003.htm" target="_blank" rel="noopener">3GPP TS 23.003</a>: how IMEI and IMEISV are built, the check digit and the spare digit sent as 0</li><li><a href="https://www.3gpp.org/dynareport/22016.htm" target="_blank" rel="noopener">3GPP TS 22.016</a>: why each device needs its own IMEI</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Device%20Data%20Trail%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/swap-signal-finder/">SAANO Swap Signal Finder<small>Scores every SIM swap by what came with it: another phone, a sudden change of place, a PIN reset, a large sum leaving, a remote channel. It then names the agents or shops with more high scores than chance allows.</small></a></li><li><a href="/tools/old-sim-afterlife/">SAANO Old SIM Afterlife<small>Shows how long an old SIM keeps working after it was replaced or the number was ported away: which ones still registered, called, received SMS or used data, and at which node.</small></a></li><li><a href="/tools/empty-field-reader/">SAANO Empty Field Reader<small>Reads a subscriber register field by field and separates what is filled from what is usable: blanks, filler words, impossible dates, wrong lengths, copied numbers and one identity on many lines.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="straight clock fall" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

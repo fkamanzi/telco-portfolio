@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO CDR Chain Integrity · Charging and billing checks</title>
+<meta name="description" content="Finds call and data records that left the charging node and never reached billing: missing files, gaps in the numbering, files taken twice and records dropped on the way. Free in your browser on sample data or your own files.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/cdr-chain-integrity/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/cdr-chain-integrity/"><meta property="og:title" content="SAANO CDR Chain Integrity"><meta property="og:description" content="Finds call and data records that left the charging node and never reached billing: missing files, gaps in the numbering, files taken twice and records dropped on the way. Free in your browser on sample data or your own files."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#8A3D7C;--ad:#F09BE0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO CDR Chain Integrity","url":"https://saano-io.pages.dev/tools/cdr-chain-integrity/","description":"Finds call and data records that left the charging node and never reached billing: missing files, gaps in the numbering, files taken twice and records dropped on the way. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="cdr-chain-integrity" data-code="BIL-01" data-name="CDR Chain Integrity" data-accent="#8A3D7C" data-layout="ledger" data-tiles="rows" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-bil">Charging and billing</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">BIL-01 · Charging and billing</p>
+<h1><span>SAANO</span> CDR Chain Integrity</h1><p class="val">Finds call and data records that left the charging node and never reached billing: missing files, gaps in the numbering, files taken twice and records dropped on the way.</p><p class="who">For revenue assurance and mediation teams.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the collection log of your mediation system. File and record numbers are followed node by node, so a hole shows up even when nobody raised an alarm.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the log</b><span></span></li><li><b>Follow the file numbers</b><span></span></li><li><b>Follow the record numbers</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without record numbers the tool still finds missing and repeated files, and says that records inside files were not checked.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Collection log:</b> CSV or Excel: node, file sequence, first and last record number, record count, collection time, records passed to billing</li><li><b>Your settings:</b> average value of one record</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Record chain report (PDF, DOCX):</b> The finding, the chain picture and every break, for the billing meeting.</li><li><b>Recollection list (CSV, XLSX):</b> The breaks with node, file numbers and record counts, ready to send to the node owner.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Weekly check that every numbered file reached mediation</li><li>Proof for the node owner when files must be sent again</li><li>A before and after figure when a collection fault is fixed</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It works on the log, not on the records: it says how many are lost and where, not what each one was worth.</li><li>A node that restarts its numbering looks like a gap. Split the log at the restart.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/32297.htm" target="_blank" rel="noopener">3GPP TS 32.297</a>: charging record files and their sequence numbers</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20CDR%20Chain%20Integrity%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/partial-record-stitcher/">SAANO Partial Record Stitcher<small>Joins the partial records of each data session or long call back into one, shows the parts that are missing, and sets the true volume beside what billing received.</small></a></li><li><a href="/tools/tariff-clock-guard/">SAANO Tariff Clock Guard<small>Finds calls and sessions rated in the wrong tariff band because a node's clock was off at the switch time, and adds up what was charged too much and too little.</small></a></li><li><a href="/tools/quota-storm-planner/">SAANO Quota Storm Planner<small>Works out how many credit requests a second your online charging system must answer for a given quota size, and how high the wave is when all sessions renew together after an outage.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="zig clock fall" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

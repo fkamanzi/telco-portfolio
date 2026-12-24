@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Partial Record Stitcher · Charging and billing checks</title>
+<meta name="description" content="Join partial data and voice records into whole sessions, find missing parts and counter resets, and compare the volume with billing. Runs in your browser.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/partial-record-stitcher/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/partial-record-stitcher/"><meta property="og:title" content="SAANO Partial Record Stitcher"><meta property="og:description" content="Join partial data and voice records into whole sessions, find missing parts and counter resets, and compare the volume with billing. Runs in your browser."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#6B4FA0;--ad:#C6AEFF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Partial Record Stitcher","url":"https://saano-io.pages.dev/tools/partial-record-stitcher/","description":"Join partial data and voice records into whole sessions, find missing parts and counter resets, and compare the volume with billing. Runs in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="partial-record-stitcher" data-code="BIL-02" data-name="Partial Record Stitcher" data-accent="#6B4FA0" data-layout="hero" data-tiles="tint" data-type="plain">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-bil">Charging and billing</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<div class="stage"><header class="head"><p class="code">BIL-02 · Charging and billing</p>
+<h1><span>SAANO</span> Partial Record Stitcher</h1><p class="val">Joins the partial records of each data session or long call back into one, shows the parts that are missing, and sets the true volume beside what billing received.</p><p class="who">For mediation, billing and packet core teams.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div id="lead"></div></div>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Long sessions are written in parts. Load the parts and the billed sessions: they are joined on node, charging id and sequence number.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the parts</b><span></span></li><li><b>Join them by number</b><span></span></li><li><b>Check order and counters</b><span></span></li><li><b>Compare with billing</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without a running total the missing parts are still named, but the volume inside them is unknown and is left out of the sum. That is said on the result.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Partial records:</b> CSV or Excel: charging_id, gateway, sequence, opened_at, duration_s, volume_mb, closing_reason, and session_total_mb if the node writes a running total</li><li><b>Billed sessions:</b> CSV or Excel: charging_id, gateway, billed_mb, billed_duration_s</li><li><b>Your settings:</b> closing reasons that end a session, first sequence number, overlap allowed, session may still be open, value of one mb</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Stitched sessions (XLSX, CSV):</b> Every session joined, with its faults, its true volume and the billed volume.</li><li><b>Missing parts request (CSV):</b> Node, charging id, part numbers and time window, to ask the node owner for the records again.</li><li><b>Stitching report (PDF, DOCX):</b> The finding with the tapes and the node table.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>A customer disputes a long session and you need its whole length</li><li>A gateway restarted and you must know which sessions lost their count</li><li>Mediation rules for long sessions were changed and need a test on real records</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Volume in a missing part is taken from the node's running total. Where the counter went back to zero at the same moment, it stays unknown.</li><li>A session that began before the first file shows its early parts as missing. Load the day before as well.</li><li>Duration is measured from the opening of the first part to the end of the last one present.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/32298.htm" target="_blank" rel="noopener">3GPP TS 32.298</a>: charging id, record sequence number and cause for record closing. The charging id is unique only together with the gateway</li><li><a href="https://www.3gpp.org/dynareport/32251.htm" target="_blank" rel="noopener">3GPP TS 32.251</a>: partial records in the packet domain</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Partial%20Record%20Stitcher%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/tariff-clock-guard/">SAANO Tariff Clock Guard<small>Finds calls and sessions rated in the wrong tariff band because a node's clock was off at the switch time, and adds up what was charged too much and too little.</small></a></li><li><a href="/tools/quota-storm-planner/">SAANO Quota Storm Planner<small>Works out how many credit requests a second your online charging system must answer for a given quota size, and how high the wave is when all sessions renew together after an outage.</small></a></li><li><a href="/tools/rating-group-triangulator/">SAANO Rating Group Triangulator<small>Compares the rating groups in your policy rules, your charging system and your data records, and finds traffic that has no price or lands in the default group by mistake.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="arc key burst" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
