@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO SCAS Readiness Matrix · Compliance tools for telecom</title>
+<meta name="description" content="Match network functions with 3GPP SCAS specifications (TS 33.117, 33.511 to 33.537) and see which test reports are covered, stale or missing.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/scas-readiness-matrix/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/scas-readiness-matrix/"><meta property="og:title" content="SAANO SCAS Readiness Matrix"><meta property="og:description" content="Match network functions with 3GPP SCAS specifications (TS 33.117, 33.511 to 33.537) and see which test reports are covered, stale or missing."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#8B4A12;--ad:#FFB27A}@media(max-width:700px){.vizbox svg{min-width:860px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO SCAS Readiness Matrix","url":"https://saano-io.pages.dev/tools/scas-readiness-matrix/","description":"Match network functions with 3GPP SCAS specifications (TS 33.117, 33.511 to 33.537) and see which test reports are covered, stale or missing.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="scas-readiness-matrix" data-code="CMP-06" data-name="SCAS Readiness Matrix" data-accent="#8B4A12" data-layout="band" data-tiles="dot" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cmp">Compliance and regulation</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">CMP-06 · Compliance and regulation</p>
+<h1><span>SAANO</span> SCAS Readiness Matrix</h1><p class="val">Sets each network product against the 3GPP security assurance specifications that apply to it, and shows which test reports still count, which are stale and which are missing.</p><p class="who">For security assurance, procurement and acceptance teams.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the products in service and the test reports you hold. The function and the platform of each product decide which specifications it needs.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read products and reports</b><span></span></li><li><b>Match specifications</b><span></span></li><li><b>Judge each report</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A function with no specification on the built-in list is named, and only the general and platform specifications are asked for. A report without a test date is left out.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Network products:</b> product, supplier, function (AMF, UPF, gNodeB, MME, IMS; two parted by a semicolon), platform (physical, virtual, container), software</li><li><b>Test reports held:</b> product, specification, spec_version, software, test_date, result (pass, partial, fail), laboratory, report</li><li><b>Your settings:</b> oldest report that counts, oldest 3gpp release accepted, date of the check</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Assurance matrix (XLSX, CSV):</b> Each product and specification with its state, report, date until which it counts and the next step.</li><li><b>Supplier evidence request (DOCX, PDF):</b> One section per supplier listing the reports to send, and the matrix as an annex.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>In a tender, to say exactly which reports a bidder still owes</li><li>After a software upgrade, to see which reports no longer match what is running</li><li>For a yearly statement on the security testing of core and radio products</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It checks that a passing, current report exists. It does not run the test cases and does not read the reports.</li><li>The list holds 27 specification numbers confirmed on the 3GPP site in December 2026. 3GPP adds new ones: look there before you call a product complete.</li><li>Which specifications you must hold is for your regulator, customer or scheme owner. 3GPP writes the tests and does not oblige you to pass them.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/33-series.htm" target="_blank" rel="noopener">3GPP list of the 33 series</a>: numbers and titles of the security assurance specifications</li><li><a href="https://3gpp.org/technologies/scas-cert" target="_blank" rel="noopener">3GPP on security assurance and certification</a>: how these specifications are used</li><li><a href="https://www.3gpp.org/DynaReport/33117.htm" target="_blank" rel="noopener">3GPP TS 33.117</a>: catalogue of general security assurance requirements</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20SCAS%20Readiness%20Matrix%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/country-compliance-pack/">SAANO Country Compliance Pack<small>Joins your list of obligations in each country with the evidence you hold, and builds one pack per country: what is due, what backs it, what is missing, who owns it and which statements still need a signature.</small></a></li><li><a href="/tools/advisory-composer/">SAANO Advisory Composer<small>Works out a CVSS v3.1 base score, then writes the advisory around it: affected and corrected versions, workaround and timeline, as a readable document and as a CSAF 2.0 file for machines.</small></a></li><li><a href="/tools/evidence-trail-explorer/">SAANO Evidence Trail Explorer<small>Draws what rests on what in an audit file, finds the controls and findings that hang on a single source or on none, and checks each loaded file against the fingerprint in your register.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="straight bolt tick" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

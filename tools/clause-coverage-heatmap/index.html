@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Clause Coverage Heatmap · Compliance tools for telecom</title>
+<meta name="description" content="Map audit evidence to the clauses of any framework: empty clauses, clauses with one weak item, outdated proof and hours spent on clauses already covered.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/clause-coverage-heatmap/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/clause-coverage-heatmap/"><meta property="og:title" content="SAANO Clause Coverage Heatmap"><meta property="og:description" content="Map audit evidence to the clauses of any framework: empty clauses, clauses with one weak item, outdated proof and hours spent on clauses already covered."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#6B4FA0;--ad:#C6AEFF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Clause Coverage Heatmap","url":"https://saano-io.pages.dev/tools/clause-coverage-heatmap/","description":"Map audit evidence to the clauses of any framework: empty clauses, clauses with one weak item, outdated proof and hours spent on clauses already covered.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="clause-coverage-heatmap" data-code="CMP-11" data-name="Clause Coverage Heatmap" data-accent="#6B4FA0" data-layout="board" data-tiles="cap" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cmp">Compliance and regulation</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">CMP-11 · Compliance and regulation</p>
+<h1><span>SAANO</span> Clause Coverage Heatmap</h1><p class="val">Lays your tests and evidence over the clauses of a standard or regulation and shows which clauses have nothing behind them, which hang on one weak item, and where work was spent twice.</p><p class="who">For compliance officers preparing for an audit, and for auditors planning their fieldwork.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Bring the clause list of the framework you answer to, and the register of tests and evidence. Click any clause in the picture to read what supports it.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the clauses</b><span></span></li><li><b>Read the evidence</b><span></span></li><li><b>Measure the depth</b><span></span></li><li><b>Find surplus work</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> An item without a strength is left out and counted. An item without a date is taken as current. Without hours, surplus work is shown as items only.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Clauses:</b> CSV or Excel, one row per clause: number, title, chapter, weight (optional)</li><li><b>Tests and evidence:</b> CSV or Excel, one row per item: id, clauses (several split by a semicolon), kind, strength, date, hours</li><li><b>Your settings:</b> date of the check, evidence counts for, weak means strength up to, depth wanted per clause</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Clause gap list (XLSX, CSV):</b> Every clause with its state, depth and what is missing; the Excel file also lists the surplus work.</li><li><b>Coverage report (PDF, DOCX):</b> The picture, the gaps in order of weight and the surplus work, for the audit committee.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Before an audit: see which clauses would be raised as findings</li><li>When two frameworks overlap: reuse one test for several clauses instead of repeating it</li><li>After a new edition: load the new clause list and see what the old evidence still covers</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Strength is your own grading. The tool adds the grades up; it does not open the evidence and cannot tell whether it is true.</li><li>Depth is a planning figure, not a verdict: one good test can satisfy an auditor where three statements do not.</li><li>The text of a standard belongs to its publisher, so no framework is built in.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.iso.org/standard/70017.html" target="_blank" rel="noopener">ISO 19011, guidelines for auditing management systems</a>: the idea that conclusions rest on verifiable evidence; the depth score is this page's own measure</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Clause%20Coverage%20Heatmap%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/severity-calibrator/">SAANO Severity Calibrator<small>Compares how several reviewers graded the same findings, measures how far they agree, shows who grades high or low, and gives a severity with those habits taken out.</small></a></li><li><a href="/tools/rura-obligation-map/">SAANO RURA Obligation Map<small>Lists what a telecom licensee in Rwanda owes the regulator, from four regulations read at the source, with the owner, the evidence, the next date and whatever is late or has nobody behind it.</small></a></li><li><a href="/tools/qos-kpi-definition-check/">SAANO QoS KPI Definition Check<small>Sets your KPI formulas against the public 3GPP definitions for 2G to 5G, names what is missing, taken out or averaged wrongly, and shows on your counters how far that moves the figure.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="beat ring drift" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

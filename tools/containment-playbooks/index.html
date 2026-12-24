@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Containment Playbooks · Defensive security tools</title>
+<meta name="description" content="Build an ordered containment plan for telecom nodes: owner, approval, service effect and way back per step, with a check that peers can carry the traffic.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/containment-playbooks/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/containment-playbooks/"><meta property="og:title" content="SAANO Containment Playbooks"><meta property="og:description" content="Build an ordered containment plan for telecom nodes: owner, approval, service effect and way back per step, with a check that peers can carry the traffic."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#4B5BB5;--ad:#A6B4FF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Containment Playbooks","url":"https://saano-io.pages.dev/tools/containment-playbooks/","description":"Build an ordered containment plan for telecom nodes: owner, approval, service effect and way back per step, with a check that peers can carry the traffic.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="containment-playbooks" data-code="CYB-09" data-name="Containment Playbooks" data-accent="#4B5BB5" data-layout="console" data-tiles="dot" data-type="plain">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cyb">Network security</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">CYB-09 · Network security</p>
+<h1><span>SAANO</span> Containment Playbooks</h1><p class="val">Writes the order in which to contain an incident on your own nodes: who does each step, who approves it, what customers notice and how to undo it.</p><p class="who">For incident leads, core network engineers and the operations centre.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Choose the kind of incident and mark the affected nodes in your list. Before a node is taken out, the tool works out whether its peers have room for its traffic and how many subscribers would lose service.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the nodes</b><span></span></li><li><b>Choose the steps</b><span></span></li><li><b>Find room for the traffic</b><span></span></li><li><b>Write the order</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without load, capacity or subscriber figures for an affected node it stops, because the effect on customers could not be stated.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Node list:</b> CSV or Excel: node, service, owner, load, capacity, subscribers, peers (A;B), affected (yes)</li><li><b>Step list (optional):</b> Optional: incident, phase (start, node, close), step, owner, approval, effect, way_back, minutes, takes_node_down. A starter set is built in.</li><li><b>Your settings:</b> kind of incident, time to move a node's traffic, approval above, who approves above it</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Containment playbook (DOCX, PDF):</b> The steps with owner, approval, effect and way back, and the pictures, ready to print for the incident room.</li><li><b>Containment checklist (XLSX, CSV):</b> The same steps as rows with empty columns for the real time and the name of the person who did it.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Rehearsing an incident on paper with the real node list</li><li>Finding nodes that cannot leave service because their peer is too full</li><li>Handing the night shift a list that says who may decide</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>The starter steps are general. Replace them with your own procedures and have the node owners read them before an incident.</li><li>It gives no node commands and connects to nothing.</li><li>Traffic is shared among the peers in proportion to their free room. Subscribers without service are the share of the node's load that no peer can take, so a peer list that is out of date gives a wrong figure.</li><li>Times run one step after the other. Teams that work side by side finish sooner.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final" target="_blank" rel="noopener">NIST SP 800-61 Rev. 3</a>: April 2025, incident response within risk management: contain, remove, recover, learn</li></ul></div>
+<div><h2>About the sample</h2><p>Nodes, loads and subscriber numbers are invented. The starter steps were written for this page.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Containment%20Playbooks%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/threat-exposure-brief/">SAANO Threat Exposure Brief<small>Turns a list of security findings into one page for managers: which services are exposed, for how long, whether it is getting better, and three decisions to take.</small></a></li><li><a href="/tools/ciso-risk-board/">SAANO CISO Risk Board<small>Works out what security incidents may cost in a year, how likely a very bad year is, and which planned controls save more than they cost.</small></a></li><li><a href="/tools/vendor-security-questions/">SAANO Vendor Security Questions<small>Picks the security questions that fit one supplier, scores the answers against the evidence shown, and says what to settle before you sign and when to look again.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="twin dash flow" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

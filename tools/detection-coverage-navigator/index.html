@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Detection Coverage Navigator · Defensive security tools</title>
+<meta name="description" content="Map detection rules to MITRE ATT&amp;CK technique IDs and see what is covered, untested or blind, weighted by your own threat list. Navigator layer included.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/detection-coverage-navigator/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/detection-coverage-navigator/"><meta property="og:title" content="SAANO Detection Coverage Navigator"><meta property="og:description" content="Map detection rules to MITRE ATT&amp;CK technique IDs and see what is covered, untested or blind, weighted by your own threat list. Navigator layer included."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#3E6070;--ad:#A5CFE2}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Detection Coverage Navigator","url":"https://saano-io.pages.dev/tools/detection-coverage-navigator/","description":"Map detection rules to MITRE ATT&CK technique IDs and see what is covered, untested or blind, weighted by your own threat list. Navigator layer included.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="detection-coverage-navigator" data-code="CYB-03" data-name="Detection Coverage Navigator" data-accent="#3E6070" data-layout="bench" data-tiles="dot" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cyb">Network security</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">CYB-03 · Network security</p>
+<h1><span>SAANO</span> Detection Coverage Navigator</h1><p class="val">Compares your detection rules with the attack techniques that matter to you and marks each technique as covered, untested or blind.</p><p class="who">For the people who write and maintain detections in a security operations centre.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the rule list with its MITRE ATT&amp;CK technique IDs and your own threat list with weights. A rule only counts as cover when a recent test proved that it fires.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read rules and threats</b><span></span></li><li><b>Check the technique IDs</b><span></span></li><li><b>Judge each technique</b><span></span></li><li><b>Weigh the result</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without test dates every technique with a rule is shown as untested. A row without a valid technique ID is listed and does not count.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Detection rules:</b> CSV or Excel: rule_id, rule, techniques (T1078;T1110.003), status, last_tested, result</li><li><b>Threat list:</b> CSV or Excel: technique, name, tactic, weight (higher matters more)</li><li><b>Technique list (optional):</b> Optional: id, name, state, replaced_by. Finds rules mapped to a retired ID.</li><li><b>Your settings:</b> date of the check, a test counts for</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Coverage report (PDF, DOCX):</b> The tile board, the weighted percentage and the work list in order of weight.</li><li><b>Navigator layer (JSON):</b> A layer file that opens in MITRE's ATT&amp;CK Navigator, coloured by state.</li><li><b>Coverage table (XLSX, CSV):</b> Every technique with weight, state, reason and rule counts.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Choosing the next detection to write by threat weight, not by habit</li><li>Finding rules that were never tested after a platform change</li><li>Repairing mappings after a new ATT&amp;CK release</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Covered means that one enabled rule passed a recent test. It does not mean every variant of the technique is seen.</li><li>A rule for a sub-technique counts for its parent. A rule for the parent does not count for a sub-technique on your list.</li><li>The weights are yours: another threat list gives another percentage.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://attack.mitre.org/techniques/enterprise/" target="_blank" rel="noopener">MITRE ATT&amp;CK Enterprise</a>: technique names, tactics and IDs; the sample follows version 20.2 of October 2026</li><li><a href="https://github.com/mitre-attack/attack-navigator/tree/master/layers" target="_blank" rel="noopener">ATT&amp;CK Navigator layer format 4.5</a>: the layer file you can download</li><li>MITRE ATT&amp;CK is a registered trademark of The MITRE Corporation, which does not endorse this page.</li></ul></div>
+<div><h2>About the sample</h2><p>Rules, dates and weights are made up. Technique names and IDs are the public ones from MITRE ATT&amp;CK.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Detection%20Coverage%20Navigator%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/component-exposure-ledger/">SAANO Component Exposure Ledger<small>Matches the components inside your software against security advisories and lists every affected system, those facing the internet first, with the version that fixes each.</small></a></li><li><a href="/tools/privilege-path-mapper/">SAANO Privilege Path Mapper<small>Follows accounts through groups inside groups to the systems that matter most, names the administrators nobody approved and the few memberships to remove.</small></a></li><li><a href="/tools/attack-chain-breaker/">SAANO Attack Chain Breaker<small>Takes the threat model you drew, with the controls that stop each step, and finds the smallest or cheapest set of controls that breaks every chain.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="wave grid flow" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

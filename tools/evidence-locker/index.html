@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Evidence Locker · Audit tools for telecom networks</title>
+<meta name="description" content="Seal audit files with SHA-256 in a chained manifest, then check later copies: same, changed, missing, renamed or new. Files stay in your browser.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/evidence-locker/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/evidence-locker/"><meta property="og:title" content="SAANO Evidence Locker"><meta property="og:description" content="Seal audit files with SHA-256 in a chained manifest, then check later copies: same, changed, missing, renamed or new. Files stay in your browser."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#3E6070;--ad:#A5CFE2}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Evidence Locker","url":"https://saano-io.pages.dev/tools/evidence-locker/","description":"Seal audit files with SHA-256 in a chained manifest, then check later copies: same, changed, missing, renamed or new. Files stay in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="evidence-locker" data-code="AU-01" data-name="Evidence Locker" data-accent="#3E6070" data-layout="rail" data-tiles="boxed" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-au">Network audit</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">AU-01 · Network audit</p>
+<h1><span>SAANO</span> Evidence Locker</h1><p class="val">Gives each audit file a SHA-256 fingerprint and locks who, when and what into a chained manifest. Load the files again later and it shows which are the same, changed, missing or new.</p><p class="who">For auditors, fraud teams and anyone who must show that a file was not touched.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the evidence as you received it. Add an earlier manifest to check the files against it, or leave that box empty to seal them for the first time.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Hash each file</b><span></span></li><li><b>Follow the chain</b><span></span></li><li><b>Compare the files</b><span></span></li><li><b>Lock the new rows</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without an earlier manifest nothing can be compared, so the files are sealed as a first delivery. Without a name and a time no seal is made.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Evidence files:</b> Any type and any number of files: exports, logs, captures, photos, signed forms</li><li><b>Earlier manifest (optional):</b> CSV with the locked rows, a sha256sum list, or any table with file and sha256</li><li><b>Your settings:</b> collected by, collected at, what this delivery is, last lock you wrote down</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Evidence manifest (CSV):</b> The chained list with this delivery added: keep it next to the files and load it at the next check.</li><li><b>Evidence receipt (PDF, DOCX):</b> Files, fingerprints, collector and the last lock, with lines for two signatures.</li><li><b>Evidence check (XLSX):</b> The comparison and the state of each locked row, on two sheets.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Seal log exports on the day they arrive, before anyone opens them in a spreadsheet</li><li>Show that the file behind a finding is the one the node owner delivered</li><li>Check a shared folder again before the report goes out</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It proves that a file is unchanged since it was sealed, not that it was true on the day you received it.</li><li>Someone who rewrites the whole list can make a new chain that holds. Write the last lock on the signed receipt, outside the list.</li><li>File names count without their folders, so two files with one name need different names first.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final" target="_blank" rel="noopener">FIPS 180-4</a>: the SHA-256 hash</li><li><a href="https://www.iso.org/standard/44381.html" target="_blank" rel="noopener">ISO/IEC 27037</a>: identifying, collecting and preserving digital evidence</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Evidence%20Locker%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/request-list/">SAANO Request List<small>Turns an audit scope into an evidence request with a sample size for each control, then follows what arrived: complete, in part, late or overdue, by owner, with the date of the next reminder.</small></a></li><li><a href="/tools/change-matcher/">SAANO Change Matcher<small>Lays every changing command from the node logs over the approved change tickets and shows what was covered, what ran outside its window, what had no ticket and which tickets were never carried out.</small></a></li><li><a href="/tools/role-miner/">SAANO Role Miner<small>Reads who holds which permission and proposes the few roles that explain most of it, then lists rights outside any role, people who hold two duties that must stay apart, and accounts nobody uses.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="saw dash fall" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

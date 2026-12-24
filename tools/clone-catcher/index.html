@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Clone Catcher · Audit tools for telecom networks</title>
+<meta name="description" content="Find copied SIMs in event records: same identity in two places at once or travelling impossibly fast, with border cells and wrong cell positions kept out.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/clone-catcher/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/clone-catcher/"><meta property="og:title" content="SAANO Clone Catcher"><meta property="og:description" content="Find copied SIMs in event records: same identity in two places at once or travelling impossibly fast, with border cells and wrong cell positions kept out."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#5C6B12;--ad:#CBDD5C}@media (min-width:980px){body[data-layout="board"] .res>.tiles{grid-row:1/4}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Clone Catcher","url":"https://saano-io.pages.dev/tools/clone-catcher/","description":"Find copied SIMs in event records: same identity in two places at once or travelling impossibly fast, with border cells and wrong cell positions kept out.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="clone-catcher" data-code="AU-09" data-name="Clone Catcher" data-accent="#5C6B12" data-layout="board" data-tiles="dot" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-au">Network audit</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">AU-09 · Network audit</p>
+<h1><span>SAANO</span> Clone Catcher</h1><p class="val">Finds identities that are in two places at once or travel faster than anyone can: the mark of a copied SIM. Quick changes between neighbouring cells and wrongly placed cells are kept out.</p><p class="who">For fraud teams, SIM security and auditors of subscriber data.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load events with time, identity and cell, and the positions of the cells. Identities are masked on screen and in each download; row numbers lead you back to your own file.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the events</b><span></span></li><li><b>Test each move</b><span></span></li><li><b>Doubt odd cells</b><span></span></li><li><b>Judge each identity</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Events on a cell without a position are left out and counted. Without a duration each event counts as a moment, so overlaps cannot show.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Subscriber events:</b> CSV or Excel: time, imsi (or another identity), cell, duration_s; optional event and imei</li><li><b>Cell positions:</b> CSV or Excel: cell, lat, lon</li><li><b>Your settings:</b> highest believable speed, ignore moves shorter than, clock difference allowed, doubt a cell after</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Clone cases (CSV, XLSX):</b> Each impossible pair with masked identity, times, cells, distance and speed, and the row numbers in your file.</li><li><b>Clone report (PDF, DOCX):</b> The judgement, the time picture of the clearest case and the list for the fraud team.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Weekly run on voice and data records to catch copied cards early</li><li>Check a complaint about calls the customer never made</li><li>Find cells with a wrong position before a location service depends on them</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It sees behaviour, not cards. Confirm with the authentication records of the identity before you block anyone.</li><li>Two cards used in the same town look like one person.</li><li>Roaming records with a home time stamp, or a node with a wrong clock, look like impossible travel. Load records of one clock.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li>Great-circle distance (haversine) on a sphere with a radius of 6,371 km, the mean radius of the Earth.</li><li>Speed is distance divided by the time from the end of the earlier event to the start of the next one, with one second as the least time.</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. Its identities use the test network code 001-01, which belongs to no operator, and they are masked like yours would be.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Clone%20Catcher%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/area-experience-audit/">SAANO Area Experience Audit<small>Works out the service quality of each area again from summed cell counters, so busy cells count for the people they serve. Areas that look good only because quiet cells pull the average up are named, with their true place in the ranking.</small></a></li><li><a href="/tools/evidence-locker/">SAANO Evidence Locker<small>Gives each audit file a SHA-256 fingerprint and locks who, when and what into a chained manifest. Load the files again later and it shows which are the same, changed, missing or new.</small></a></li><li><a href="/tools/request-list/">SAANO Request List<small>Turns an audit scope into an evidence request with a sample size for each control, then follows what arrived: complete, in part, late or overdue, by owner, with the date of the next reminder.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="beat dash drift" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

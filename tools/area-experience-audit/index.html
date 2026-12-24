@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Area Experience Audit · Audit tools for telecom networks</title>
+<meta name="description" content="Recompute area service quality from summed cell counters, find areas that look good only through averaging and see the ranking of areas change.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/area-experience-audit/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/area-experience-audit/"><meta property="og:title" content="SAANO Area Experience Audit"><meta property="og:description" content="Recompute area service quality from summed cell counters, find areas that look good only through averaging and see the ranking of areas change."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#8A3D7C;--ad:#F09BE0}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Area Experience Audit","url":"https://saano-io.pages.dev/tools/area-experience-audit/","description":"Recompute area service quality from summed cell counters, find areas that look good only through averaging and see the ranking of areas change.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="area-experience-audit" data-code="AU-10" data-name="Area Experience Audit" data-accent="#8A3D7C" data-layout="rail" data-tiles="rows" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-au">Network audit</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">AU-10 · Network audit</p>
+<h1><span>SAANO</span> Area Experience Audit</h1><p class="val">Works out the service quality of each area again from summed cell counters, so busy cells count for the people they serve. Areas that look good only because quiet cells pull the average up are named, with their true place in the ranking.</p><p class="who">For quality managers, regulators and regional directors who are judged on area averages.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load attempts and successes for each cell and the area table that was reported. Any quality measure works that is a share of good results: calls set up, pages loaded, tests within a limit.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Add up the counters</b><span></span></li><li><b>Find how it was averaged</b><span></span></li><li><b>Judge each area</b><span></span></li><li><b>Rank them again</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Areas that stand in one file only are named and left out of the ranking. A row where successes exceed attempts is left out and counted.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Cell counters:</b> CSV or Excel: area, cell, attempts, successes, one or more periods; optional traffic</li><li><b>Reported areas:</b> CSV or Excel: area, reported value in %</li><li><b>Your settings:</b> target, too many in poor cells</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Area audit report (PDF, DOCX):</b> The two rankings, the clearest area cell by cell, and the judgement for each area.</li><li><b>Area figures (XLSX, CSV):</b> Both figures, both ranks and the shares by area; Excel adds a sheet with each cell.</li><li><b>Cells to repair first (CSV):</b> The poor cells of all areas, by number of failed attempts above the target.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Check a regional league table before bonuses or budgets follow it</li><li>Pick the area where repairs reach the most people, not the one with the most weak cells</li><li>Answer a regulator who asks how the area figures were averaged</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Attempts stand for people here. A few people who retry often weigh more than their number.</li><li>Failures the network never counted, such as calls from places with no signal, are missing in both figures.</li><li>The order of areas a few hundredths apart can be chance. Read the difference, not just the place.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.itu.int/rec/T-REC-E.840" target="_blank" rel="noopener">ITU-T E.840</a>: statistical framework for scoring and ranking network performance</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Area%20Experience%20Audit%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/evidence-locker/">SAANO Evidence Locker<small>Gives each audit file a SHA-256 fingerprint and locks who, when and what into a chained manifest. Load the files again later and it shows which are the same, changed, missing or new.</small></a></li><li><a href="/tools/request-list/">SAANO Request List<small>Turns an audit scope into an evidence request with a sample size for each control, then follows what arrived: complete, in part, late or overdue, by owner, with the date of the next reminder.</small></a></li><li><a href="/tools/change-matcher/">SAANO Change Matcher<small>Lays every changing command from the node logs over the approved change tickets and shows what was covered, what ran outside its window, what had no ticket and which tickets were never carried out.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="saw bolt tick" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

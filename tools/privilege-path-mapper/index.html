@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Privilege Path Mapper · Defensive security tools</title>
+<meta name="description" content="Trace accounts through nested groups and roles to your critical telecom systems, find unapproved administrators and the fewest memberships to remove.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/privilege-path-mapper/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/privilege-path-mapper/"><meta property="og:title" content="SAANO Privilege Path Mapper"><meta property="og:description" content="Trace accounts through nested groups and roles to your critical telecom systems, find unapproved administrators and the fewest memberships to remove."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#0B6E5E;--ad:#4FE0C4}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Privilege Path Mapper","url":"https://saano-io.pages.dev/tools/privilege-path-mapper/","description":"Trace accounts through nested groups and roles to your critical telecom systems, find unapproved administrators and the fewest memberships to remove.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="privilege-path-mapper" data-code="CYB-05" data-name="Privilege Path Mapper" data-accent="#0B6E5E" data-layout="ledger" data-tiles="tint" data-type="plain">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cyb">Network security</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">CYB-05 · Network security</p>
+<h1><span>SAANO</span> Privilege Path Mapper</h1><p class="val">Follows accounts through groups inside groups to the systems that matter most, names the administrators nobody approved and the few memberships to remove.</p><p class="who">For identity teams, system owners and internal auditors.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the memberships from your directory, the list of names with the critical systems marked, and the administrators you approved. Every account is followed step by step to each critical system.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the memberships</b><span></span></li><li><b>Follow every account</b><span></span></li><li><b>Compare with the approved list</b><span></span></li><li><b>Choose the removals</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without the approved list, an account counts as hidden when it gets in through two groups or more. Without a system marked as critical it stops.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Memberships:</b> CSV or Excel: member, belongs_to. Account in group, group in group, group in role, role on system.</li><li><b>Names and types:</b> name, type (user, group, role, system), critical (yes)</li><li><b>Approved administrators (optional):</b> Optional: account, system</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Access clean up plan (PDF, DOCX):</b> The map, the memberships to remove in order and the accounts each owner has to confirm.</li><li><b>Access paths (XLSX, CSV):</b> Every account that reaches a critical system, approved or not, with its shortest way in.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>The yearly access review of subscriber, charging and lawful request systems</li><li>After a project ends, to find the groups it left behind</li><li>Before a vendor contract ends, to see what its accounts still reach</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It sees the memberships you export. Local accounts and shared passwords are outside its view.</li><li>The removals are chosen one at a time, each the best at that moment, so another set of equal size may exist.</li><li>Check with the group owner before removing: a membership can also give access to systems that are not marked critical.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" target="_blank" rel="noopener">NIST SP 800-53 Rev. 5</a>: control AC-6, least privilege, the aim of the clean-up</li></ul></div>
+<div><h2>About the sample</h2><p>The directory is invented. Account names are numbers and stand for nobody.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Privilege%20Path%20Mapper%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/attack-chain-breaker/">SAANO Attack Chain Breaker<small>Takes the threat model you drew, with the controls that stop each step, and finds the smallest or cheapest set of controls that breaks every chain.</small></a></li><li><a href="/tools/purple-team-planner/">SAANO Purple Team Planner<small>Turns a list of techniques to exercise into a week by week plan that respects owners, hours and readiness, and shows how much proved detection each week adds.</small></a></li><li><a href="/tools/detection-rule-drafter/">SAANO Detection Rule Drafter<small>Writes a detection rule in the open Sigma format from a few fields and tries it at once on your log: what it catches, what it raises wrongly and what it misses.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="zig clock fall" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

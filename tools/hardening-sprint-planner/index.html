@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Hardening Sprint Planner · Compliance tools for telecom</title>
+<meta name="description" content="Plan security findings into sprints by risk removed per hour, within team hours, dependencies and change windows, compared with order of arrival.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/hardening-sprint-planner/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/hardening-sprint-planner/"><meta property="og:title" content="SAANO Hardening Sprint Planner"><meta property="og:description" content="Plan security findings into sprints by risk removed per hour, within team hours, dependencies and change windows, compared with order of arrival."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#0B6E5E;--ad:#4FE0C4}@media(max-width:700px){.vizbox svg{min-width:860px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Hardening Sprint Planner","url":"https://saano-io.pages.dev/tools/hardening-sprint-planner/","description":"Plan security findings into sprints by risk removed per hour, within team hours, dependencies and change windows, compared with order of arrival.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="hardening-sprint-planner" data-code="CMP-03" data-name="Hardening Sprint Planner" data-accent="#0B6E5E" data-layout="rail" data-tiles="rules" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cmp">Compliance and regulation</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">CMP-03 · Compliance and regulation</p>
+<h1><span>SAANO</span> Hardening Sprint Planner</h1><p class="val">Puts open security findings into sprints so that each hour of work takes away as much risk as it can, within team hours, dependencies and change windows, and shows what that gains over working in order of arrival.</p><p class="who">For security leads and engineering managers who have more findings than hours.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Bring the open findings with an owner and an effort, the hours each team can give, and the change windows. The plan is worked out again each time you change a setting.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read findings, hours and windows</b><span></span></li><li><b>Set aside what cannot be planned</b><span></span></li><li><b>Fill the sprints both ways</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A finding without hours, with a prerequisite that is not in the list, or with an owner who has no hours is set aside and named with the reason. It is never slipped into the plan.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Findings:</b> id, title, owner, area, severity (a word or points), effort_h, change_h (hours of change window), depends_on, raised, state</li><li><b>Team hours:</b> owner, sprint (a number, or all), hours for hardening work. A row for one sprint replaces the row for all.</li><li><b>Change windows (optional):</b> sprint, area, hours. Needed only for findings with change hours.</li><li><b>Your settings:</b> number of sprints, length of a sprint, first day, risk points per severity</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Hardening sprint plan (XLSX, CSV):</b> Every finding with its sprint, dates, owner and order, and the ones set aside with the reason; ready to import into a ticket system.</li><li><b>Sprint plan brief (PDF, DOCX):</b> Two pages for the steering meeting: the board, the risk curve against order of arrival, and the blocked findings.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>After an audit, to turn a long list into the first two weeks of work</li><li>When hours are cut, to see what stays open and for how long</li><li>To show a team why a small finding that unblocks three others goes first</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>The order comes from a rule: take the finding, with everything it waits for, that removes the most points per hour and still fits. That is a good plan, not a proof that no better one exists.</li><li>Risk points are your weights. Double the points of critical findings and the plan changes, as it should.</li><li>Work is not split across sprints: a finding larger than one sprint has to be cut into parts first.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li>The plan uses your own weights, hours and windows. No outside standard sets the order.</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Hardening%20Sprint%20Planner%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/interconnect-shield-check/">SAANO Interconnect Shield Check<small>Reads the log of an agreed test of your signalling firewall and works out, message by message, what was stopped, what slipped through and which partner loses traffic that it is allowed to send.</small></a></li><li><a href="/tools/manual-defect-tracker/">SAANO Manual Defect Tracker<small>Follows the errors your engineers found in supplier documents: which entries are the same error, how long each has been open, whether the newest version still carries it, and which of your procedures rest on the wrong text.</small></a></li><li><a href="/tools/scas-readiness-matrix/">SAANO SCAS Readiness Matrix<small>Sets each network product against the 3GPP security assurance specifications that apply to it, and shows which test reports still count, which are stale and which are missing.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="saw ring fall" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

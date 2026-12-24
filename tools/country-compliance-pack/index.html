@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Country Compliance Pack · Compliance tools for telecom</title>
+<meta name="description" content="Build a compliance pack per country from your obligations and evidence: due dates, gaps, owners, expiring documents and statements still to sign.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/country-compliance-pack/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/country-compliance-pack/"><meta property="og:title" content="SAANO Country Compliance Pack"><meta property="og:description" content="Build a compliance pack per country from your obligations and evidence: due dates, gaps, owners, expiring documents and statements still to sign."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#4B5BB5;--ad:#A6B4FF}@media(max-width:700px){.vizbox svg{min-width:880px}}.csel{min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);padding:6px 12px;margin:0 0 12px;max-width:100%}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Country Compliance Pack","url":"https://saano-io.pages.dev/tools/country-compliance-pack/","description":"Build a compliance pack per country from your obligations and evidence: due dates, gaps, owners, expiring documents and statements still to sign.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="country-compliance-pack" data-code="CMP-07" data-name="Country Compliance Pack" data-accent="#4B5BB5" data-layout="bench" data-tiles="rows" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cmp">Compliance and regulation</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">CMP-07 · Compliance and regulation</p>
+<h1><span>SAANO</span> Country Compliance Pack</h1><p class="val">Joins your list of obligations in each country with the evidence you hold, and builds one pack per country: what is due, what backs it, what is missing, who owns it and which statements still need a signature.</p><p class="who">For regulatory affairs and legal teams who answer to more than one authority.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the obligations your lawyers have confirmed and your evidence register. Each piece of evidence is tested on the day it will be needed, so a certificate that runs out a week too early shows up now.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read obligations and evidence</b><span></span></li><li><b>Test each piece on its day</b><span></span></li><li><b>Sort by country and owner</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A duty without a due date is named and left out of the count. Without an evidence register every document asked for is shown as missing.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Obligations:</b> country, obligation_id, title, authority, frequency, due_date, owner, evidence_needed (parted by semicolons), signed_statement (yes or no), signatory, filed_on</li><li><b>Evidence register (optional):</b> evidence_id, country, obligation_id, type, file, valid_from, valid_to, signed_by, signed_on</li><li><b>Your settings:</b> date of the check, look ahead</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Country packs (ZIP):</b> One Word file per country with its due dates, evidence index, open points and signature lines.</li><li><b>Compliance register (XLSX, CSV):</b> All countries in one list with state, open points, evidence numbers and signatory.</li><li><b>Due dates (ICS):</b> A calendar file with every duty not yet filed, its owner and a reminder before the day.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>At the start of a quarter, to give each owner their own list</li><li>Before a visit from an authority, to hand over one pack and not a folder of mails</li><li>When a group runs several markets and head office wants one view</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It holds no law. The sample duties are invented, and the list you load is only as right as the lawyer who wrote it.</li><li>It checks that a document of the right kind is held, valid and signed. It does not read what the document says.</li><li>Nothing is filed from here. The pack is prepared for a person to check, sign and send.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li>Your own list of obligations. The page names no country's law, and the calendar file follows the public iCalendar format (IETF RFC 5545).</li></ul></div>
+<div><h2>About the sample</h2><p>Country A to Country D, their authorities, duties, dates and documents are all invented. None of it describes the rules of a real country.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Country%20Compliance%20Pack%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/advisory-composer/">SAANO Advisory Composer<small>Works out a CVSS v3.1 base score, then writes the advisory around it: affected and corrected versions, workaround and timeline, as a readable document and as a CSAF 2.0 file for machines.</small></a></li><li><a href="/tools/evidence-trail-explorer/">SAANO Evidence Trail Explorer<small>Draws what rests on what in an audit file, finds the controls and findings that hang on a single source or on none, and checks each loaded file against the fingerprint in your register.</small></a></li><li><a href="/tools/audit-sampling-planner/">SAANO Audit Sampling Planner<small>Works out how many records an audit has to check, picks them at random in a way anyone can repeat, and says what the errors found allow you to conclude about the whole list.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="wave grid flow" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
