@@ -35,6 +35,18 @@ A push to `site` is a publication. Show the owner the change and get a yes first
 - Counting something new on a page means adding it to `/privacy/` in the same change.
 - Read `docs/PRODUCT.md` before adding a feature, `docs/DESIGN.md` before changing how a page looks or reads, and `docs/SECURITY.md` before touching file reading, trial codes or counting.
 
+## Working in small steps
+
+Taken from the values and principles of the [Agile Manifesto](https://agilemanifesto.org/principles.html), kept to what helps one owner working with Claude.
+
+- Make one change that works by itself, finish it, then start the next. If a request holds several, do the one a visitor gains most from first.
+- Show the owner a working page early, not a written plan. A page that works is the only measure of progress.
+- A change of mind late in the work is welcome. Small, separate commits keep it cheap.
+- Leave out what nobody asked for. Removing something is as good a change as adding it.
+- Most pages carry their own copy of the code. When you fix a fault in one, look for it in the others and fix the cause everywhere.
+
+Small steps are ready to publish, not published. The owner's yes still comes first, and if the owner has paused new work, the pause holds.
+
 ## Before you say it is done
 
 Run the `verify-site` skill (`.claude/skills/verify-site/`) and report what it printed, including anything it could not check.

@@ -41,3 +41,7 @@ The short addresses and the counter need Cloudflare, so they can't be tried on t
 ## 4. Report
 
 Say what you ran, what it printed, what you looked at, and what you did not check and why. No browser means "not seen in a browser", not "looks fine". After publishing, open the live page before saying it is live.
+
+## 5. Learn from a miss
+
+If the owner or a visitor found something these checks passed, add a check that catches it, or one rule to the notes, in the same change as the fix. Take out a check or rule that no longer matches the site.

@@ -26,6 +26,12 @@ Engineers and managers at mobile operators, and people in banks, payment firms, 
 - No vendor command, counter or parameter without the vendor's manual for that release behind it.
 - No tool that changes a network. Tools read and report; people decide.
 
+## Deciding what comes next
+
+What customers and visitors do and ask decides the next change, ahead of any earlier plan: a question someone sent, a file a tool couldn't read, a step where the visit totals show people leaving. With none of those behind it, an idea waits.
+
+Start with the smallest version that gives one person a correct answer, and see it used before adding to it.
+
 ## Choosing between two options
 
 Pick the one that gets the visitor to a correct result sooner. If both do, pick the one with less to read.
