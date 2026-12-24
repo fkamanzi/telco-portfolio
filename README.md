@@ -1,10 +1,10 @@
-<a href="https://saano-io.pages.dev/"><img src="https://raw.githubusercontent.com/fkamanzi/fkamanzi/main/hero.svg" alt="Evidence to root cause" width="100%"></a>
+<a href="https://saano-io.pages.dev/"><img src="https://raw.githubusercontent.com/saano-io/saano-io/main/hero.svg" alt="Evidence to root cause" width="100%"></a>
 
 # SAANO · Telco Portfolio: 37 browser tools for telecom operators, banks, utilities and government
 
 <p>
   <a href="https://saano-io.pages.dev/tools/"><img src="https://img.shields.io/badge/Open%20the%20tools-live-F5A623?style=for-the-badge&labelColor=0B1426" alt="Open the tools"></a>
-  <a href="https://github.com/fkamanzi/telco-portfolio/stargazers"><img src="https://img.shields.io/github/stars/fkamanzi/telco-portfolio?style=for-the-badge&logo=github&label=Stars&color=4FC3F7&labelColor=0B1426" alt="Stars"></a>
+  <a href="https://github.com/saano-io/telco-portfolio/stargazers"><img src="https://img.shields.io/github/stars/saano-io/telco-portfolio?style=for-the-badge&logo=github&label=Stars&color=4FC3F7&labelColor=0B1426" alt="Stars"></a>
   <img src="https://img.shields.io/badge/Runs%20in-your%20browser-3DDC97?style=for-the-badge&labelColor=0B1426" alt="Runs in your browser">
   <img src="https://img.shields.io/badge/Uploads-none-3DDC97?style=for-the-badge&labelColor=0B1426" alt="No uploads">
 </p>
@@ -15,7 +15,7 @@ Each tool reads one export on your own machine and returns the finding and the m
 
 **How to use:** open a tool → press **Sample** to see a full result on built-in data → load your own file with a 3-day trial code ([ask on WhatsApp](https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20me%20a%203-day%20trial%20code.)).
 
-<img src="https://raw.githubusercontent.com/fkamanzi/fkamanzi/main/domains.svg" alt="Tools by domain" width="100%">
+<img src="https://raw.githubusercontent.com/saano-io/saano-io/main/domains.svg" alt="Tools by domain" width="100%">
 
 ## Telecom radio, core & quality
 
@@ -49,7 +49,7 @@ Each tool reads one export on your own machine and returns the finding and the m
 
 ## Need this on your own data?
 
-<a href="mailto:saanoainetworks@gmail.com?subject=Root%20cause%20request"><img src="https://raw.githubusercontent.com/fkamanzi/fkamanzi/main/rca.svg" alt="Send the log, get a written root cause in 3 days" width="100%"></a>
+<a href="mailto:saanoainetworks@gmail.com?subject=Root%20cause%20request"><img src="https://raw.githubusercontent.com/saano-io/saano-io/main/rca.svg" alt="Send the log, get a written root cause in 3 days" width="100%"></a>
 
 Send one trace, alarm export or KPI file to **[saanoainetworks@gmail.com](mailto:saanoainetworks@gmail.com?subject=Root%20cause%20request)**. You get the scope and a fixed price before any work starts.
 
