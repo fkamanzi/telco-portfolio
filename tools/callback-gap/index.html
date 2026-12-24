@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Callback Gap · Quick checks for telecom engineers</title>
+<meta name="description" content="Find one-ring (wangiri) ranges in your call records, how fast customers call back, what it costs and what blocking the range earlier would have saved.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/callback-gap/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/callback-gap/"><meta property="og:title" content="SAANO Callback Gap"><meta property="og:description" content="Find one-ring (wangiri) ranges in your call records, how fast customers call back, what it costs and what blocking the range earlier would have saved."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#1D5F9E;--ad:#7FC0FF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Callback Gap","url":"https://saano-io.pages.dev/tools/callback-gap/","description":"Find one-ring (wangiri) ranges in your call records, how fast customers call back, what it costs and what blocking the range earlier would have saved.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="callback-gap" data-code="DEC-04" data-name="Callback Gap" data-accent="#1D5F9E" data-layout="paper" data-tiles="rows" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-dec">Quick checks</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">DEC-04 · Quick checks</p>
+<h1><span>SAANO</span> Callback Gap</h1><p class="val">Finds foreign number ranges that ring your customers once so that they call back at a high price. It measures how fast people call back, what it costs, and how much an early block of the range would have saved.</p><p class="who">For fraud teams, interconnect billing and regulators.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load international call records in both directions, with the unanswered calls. A callback is a customer who dials the same number after a missed call from it.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the calls</b><span></span></li><li><b>Match callbacks</b><span></span></li><li><b>Judge the ranges</b><span></span></li><li><b>Place the block</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Records without unanswered calls cannot show the pattern. Without a rate file every callback is priced at one cost per minute.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>International calls:</b> CSV or Excel: time, a_number, b_number, duration_s, with 0 for unanswered calls</li><li><b>Cost by prefix (optional):</b> prefix, cost_per_minute. The longest matching prefix counts.</li><li><b>Your settings:</b> own prefixes, cost per minute otherwise, longest one-ring call, a callback counts within, digits that make a range, customers before a block, time to put the block in, one-ring share from</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Range block list (CSV, XLSX):</b> Ranges to block with the time the block would have stood, customers rung, callbacks, cost and saving. No customer number is included.</li><li><b>Callback fraud report (PDF, DOCX):</b> The ring and echo picture per range, the delay of callbacks and the saving, for the carrier dispute or the fraud committee.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Set the number of customers at which a live rule should block, with its price in view</li><li>Back a payment dispute with the carrier for a range</li><li>Decide if a daily check is enough: the delay chart gives the answer</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>The saving assumes that the block would have stood from that moment to the end of the file, and that nobody was charged after it.</li><li>The one-ring share is judged on the whole file, so a live rule sees less at the time of the block. Use a higher number of customers when you copy the rule.</li><li>A range that starts and ends its wave inside your reaction time cannot be stopped this way.</li><li>Callbacks to a different number than the one shown are not found.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.itu.int/rec/T-REC-E.156" target="_blank" rel="noopener">ITU-T E.156</a>: how misuse of international numbers is reported</li><li><a href="https://www.itu.int/rec/T-REC-E.164" target="_blank" rel="noopener">ITU-T E.164</a>: structure of the numbers</li></ul></div>
+<div><h2>About the sample</h2><p>The outside numbers in the sample start with 999, a code that belongs to no country. The calls are made up.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Callback%20Gap%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/codec-match/">SAANO Codec Match<small>Reads the offers and answers of a call, says which codec, bandwidth and modes were agreed on each leg, and finds the points where the voice is transcoded.</small></a></li><li><a href="/tools/float-forecast/">SAANO Float Forecast<small>Forecasts at which hour each mobile money agent runs out of float on the next day, and gives the size and time of the top-up that prevents it. The forecast is tested on days it has not seen, and the score is shown.</small></a></li><li><a href="/tools/diameter-overload/">SAANO Diameter Overload<small>Checks from logs whether Diameter clients cut their requests by the share an overloaded server asked for, which priorities they dropped, and where reports came late or ran out.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="swell bars bunch" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

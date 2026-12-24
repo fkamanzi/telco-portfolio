@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO RTT Health Bands · Automation and accelerator tools</title>
+<meta name="description" content="Find the network paths whose round trip time left its normal band, spot step changes, and tell a sick path from one that is only far away.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/rtt-health-bands/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/rtt-health-bands/"><meta property="og:title" content="SAANO RTT Health Bands"><meta property="og:description" content="Find the network paths whose round trip time left its normal band, spot step changes, and tell a sick path from one that is only far away."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#7A5A00;--ad:#F0C64A}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO RTT Health Bands","url":"https://saano-io.pages.dev/tools/rtt-health-bands/","description":"Find the network paths whose round trip time left its normal band, spot step changes, and tell a sick path from one that is only far away.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="rtt-health-bands" data-code="AIR-02" data-name="RTT Health Bands" data-accent="#7A5A00" data-layout="band" data-tiles="tint" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-air">Network automation</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">AIR-02 · Network automation</p>
+<h1><span>SAANO</span> RTT Health Bands</h1><p class="val">Learns the normal round trip time of every path for each hour of the day, then separates the paths that became sick from the ones that are only far away.</p><p class="who">For transport, core and peering engineers.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the probe results. The first days teach the band and the rest is judged against it. Route lengths let the tool take off what the cable itself costs.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the samples</b><span></span></li><li><b>Learn the band</b><span></span></li><li><b>Judge the later days</b><span></span></li><li><b>Take off the distance</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without route lengths no path is called far away; a slow steady path is then listed as slow by design.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Round trip samples:</b> CSV or Excel: time, path or cell, rtt_ms</li><li><b>Path lengths (optional):</b> CSV or Excel: path, route_km along the cable</li><li><b>Your settings:</b> reference days, band width, narrowest half band, share outside that is sick, step worth reporting, fine below, samples needed per hour, delay of one kilometre</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Path delay report (PDF, DOCX):</b> The verdict per path, the reach picture and the band of the worst path.</li><li><b>Hourly bands (CSV, XLSX):</b> Low, middle and high of every path and hour, ready to load as alarm limits.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>After a transport reroute, to see which paths paid for it</li><li>Before opening a peering ticket: a far path gives the other side nothing to repair</li><li>Setting delay alarms per hour, so that the busy evening stops raising false ones</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>A path that was already sick in the reference days looks normal. Pick quiet days.</li><li>Round trip time does not say which direction or which hop is slow.</li><li>Probes without an answer are counted and left out: this is a delay check, not a loss check.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.itu.int/rec/T-REC-G.114" target="_blank" rel="noopener">ITU-T G.114</a>: planning value of 5 µs per kilometre for optical fibre systems</li><li><a href="https://www.rfc-editor.org/rfc/rfc2681" target="_blank" rel="noopener">RFC 2681</a>: what a round trip delay sample is</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20RTT%20Health%20Bands%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/inference-pulse/">SAANO Inference Pulse<small>Turns the request log of a model server into the figures its users feel: wait for the first token, writing speed, queue and errors, by hour, by prompt size and by server.</small></a></li><li><a href="/tools/gpu-headroom/">SAANO GPU Headroom<small>Reads the use log of your accelerator cards and shows the room left on each, the date it fills up, and how the same work packs onto fewer cards.</small></a></li><li><a href="/tools/uplink-experience-guard/">SAANO Uplink Experience Guard<small>Finds the cells where video calls and live uploads fall below the rate they need, and says whether the phones ran out of power or the cell ran out of room.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="straight key tick" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
