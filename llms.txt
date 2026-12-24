@@ -1,6 +1,6 @@
 # SAANO AI Networks
 
-> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and a catalogue of 235 telecom tools: 193 ready to run and 42 in development. 31 trials are open on the website. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors mainly Ericsson and ZTE, with Nokia in managed services and adjacent Huawei exposure).
+> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and a catalogue of 235 telecom tools: 193 ready to run and 42 in development. Self-serve trials are open on the website. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors mainly Ericsson and ZTE, with Nokia in managed services and adjacent Huawei exposure).
 
 ## Field answers
 - [VoLTE call setup failure: how to find the root cause end to end](https://saano-io.pages.dev/answers/volte-call-setup-failure-root-cause/): Follow the call along its path and find the first boundary where a request is refused or times out.
@@ -11,7 +11,7 @@
 - [What evidence a telecom root cause analysis needs, and why each item matters](https://saano-io.pages.dev/answers/telecom-rca-evidence-checklist/): A root cause can only be proven from evidence that covers the incident window and a normal baseline.
 
 ## Tools
-- [Trial tools](https://saano-io.pages.dev/tools/): 31 self-serve checks that read one export in the browser; the file is not uploaded
+- [Trial tools](https://saano-io.pages.dev/tools/): self-serve checks that read one export in the browser; the file is not uploaded
 - [Signalling Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
 - [3G Switch-off Readiness](https://saano-io.pages.dev/tools/sunset-readiness/): VoLTE readiness and 3G-only devices by area
 - [3G Device Census](https://saano-io.pages.dev/tools/device-census/): devices that stop working at the switch-off
@@ -27,7 +27,7 @@
 - VoLTE and 3G switch-off readiness pilot, one cluster, 5 working days: RWF 2,500,000 (USD 1,700)
 - Network energy baseline and MRV, up to 50 sites, 10 working days: RWF 5,000,000 (USD 3,300)
 - 5G hands-on training, 2 days, up to 12 people: RWF 2,000,000 (USD 1,300)
-- Full version of the 31 trial tools: RWF 300,000 a month (USD 200 outside Rwanda); free 3-day trial code
+- Full version of the tools open on the website: RWF 300,000 a month (USD 200 outside Rwanda); free 3-day trial code
 - Order: WhatsApp +250 788 312 423 or email; prices on https://saano-io.pages.dev/#prices
 
 ## Company
