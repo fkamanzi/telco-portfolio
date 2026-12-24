@@ -45,6 +45,9 @@
     if (es[0].isIntersecting) { ob.disconnect(); step("prices-seen"); }
   }).observe(pr);
 
+  /* Home page: the problem picked and the sector opened, as plain daily totals */
+  document.addEventListener("saano-step", function (e) { if (/^(need|for)-[a-z]{2,8}$|^list-kept$/.test(e.detail || "")) step(e.detail); });
+
   /* Contact and price links */
   function onLink(ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null; if (!a) return;
