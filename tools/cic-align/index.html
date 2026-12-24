@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO CIC Align · Core integration and cutover tools</title>
+<meta name="description" content="Load the circuit lists of two exchanges and see every CIC that is missing, shifted, one-way or blocked at one end, drawn per E1 line and timeslot.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/cic-align/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/cic-align/"><meta property="og:title" content="SAANO CIC Align"><meta property="og:description" content="Load the circuit lists of two exchanges and see every CIC that is missing, shifted, one-way or blocked at one end, drawn per E1 line and timeslot."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#4B5BB5;--ad:#A6B4FF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO CIC Align","url":"https://saano-io.pages.dev/tools/cic-align/","description":"Load the circuit lists of two exchanges and see every CIC that is missing, shifted, one-way or blocked at one end, drawn per E1 line and timeslot.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="cic-align" data-code="INT-02" data-name="CIC Align" data-accent="#4B5BB5" data-layout="board" data-tiles="cap" data-type="black">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-int">Core integration</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">INT-02 · Core integration</p>
+<h1><span>SAANO</span> CIC Align</h1><p class="val">Compares the circuit identification codes on both ends of ISUP and BICC trunk groups, timeslot by timeslot, and finds circuits that are missing, numbered differently, one-way or blocked at one end.</p><p class="who">For switching engineers who open or repair trunks between two exchanges.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the circuit list of each end. When both lists name the line and the timeslot, circuits are matched by where they physically are, so a wrong number shows as a wrong number and not as two missing circuits.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read both ends</b><span></span></li><li><b>Match the circuits</b><span></span></li><li><b>Compare number, state and direction</b><span></span></li><li><b>Work out the lost room</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without line and timeslot the circuits are matched by CIC alone. Without a state or direction column that comparison is left out, and the result says so.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Circuits at end A:</b> CSV or Excel: trunk group, line (one name for the E1 at both ends), timeslot, CIC, state, direction (in, out, both)</li><li><b>Circuits at end B:</b> The same columns. Trunk group and line must carry the names used in the first list.</li><li><b>Your settings:</b> signalling, loss target</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Circuit alignment report (PDF, DOCX):</b> The timeslot picture and the work list for the meeting with the other exchange.</li><li><b>Circuit work list (XLSX, CSV):</b> Every circuit that needs a change, with its CIC, state and direction at each end.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>The night a new trunk group is opened, before the first test call</li><li>When callers report silence or the wrong party on some calls only, which is how a shifted CIC sounds</li><li>After an exchange is replaced, to prove that every circuit came back at both ends</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It compares two lists. A crossed cable shows only after a continuity or call test.</li><li>Busy at one end and idle at the other is not reported, because the two lists are never taken in the same second.</li><li>The Erlang figure uses the Erlang B formula and assumes that every circuit serves both directions.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.itu.int/rec/T-REC-Q.763" target="_blank" rel="noopener">ITU-T Q.763</a>: layout of the ISUP circuit identification code on 2048 kbit/s lines</li><li><a href="https://www.itu.int/rec/T-REC-Q.1902.3" target="_blank" rel="noopener">ITU-T Q.1902.3</a>: the longer code used by BICC</li><li><a href="https://www.itu.int/rec/T-REC-E.501" target="_blank" rel="noopener">ITU-T E.501</a>: traffic offered to a circuit group</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20CIC%20Align%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/gt-route-guard/">SAANO GT Route Guard<small>Follows global title numbers through the translation tables of all your STPs and finds loops, gaps in number ranges, entries that can never answer and routes without a backup.</small></a></li><li><a href="/tools/realm-route-guard/">SAANO Realm Route Guard<small>Follows Diameter requests for each roaming partner and application through the realm tables of all your agents, and finds loops, missing routes, wrong peers, badly written realms and routes without a backup.</small></a></li><li><a href="/tools/pool-shift-planner/">SAANO Pool Shift Planner<small>Plans how to take one MME or AMF out of a pool and bring it back: weight steps, subscribers moved each hour, load on the others and what happens if a second member fails meanwhile.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="beat bolt bunch" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

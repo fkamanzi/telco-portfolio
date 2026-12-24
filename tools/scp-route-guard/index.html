@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO SCP Route Guard · Prepaid and CAMEL tools</title>
+<meta name="description" content="Check service keys, global titles, point codes and subsystem numbers from switch to STP to SCP, with single routes and the load on each SCP.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/scp-route-guard/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/scp-route-guard/"><meta property="og:title" content="SAANO SCP Route Guard"><meta property="og:description" content="Check service keys, global titles, point codes and subsystem numbers from switch to STP to SCP, with single routes and the load on each SCP."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#6B4FA0;--ad:#C6AEFF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO SCP Route Guard","url":"https://saano-io.pages.dev/tools/scp-route-guard/","description":"Check service keys, global titles, point codes and subsystem numbers from switch to STP to SCP, with single routes and the load on each SCP.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="scp-route-guard" data-code="IN-04" data-name="SCP Route Guard" data-accent="#6B4FA0" data-layout="bench" data-tiles="rows" data-type="cond">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-in">Prepaid voice and CAMEL</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">IN-04 · Prepaid voice and CAMEL</p>
+<h1><span>SAANO</span> SCP Route Guard</h1><p class="val">Follows each prepaid trigger from the switch through the STPs to the control point, and finds the numbers that do not match, the triggers with one route only and the load on each SCP.</p><p class="who">For signalling, switching and prepaid teams.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Three teams keep three lists: triggers, translations and control points. Load them together, and each path is walked from end to end.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the three lists</b><span></span></li><li><b>Walk each path</b><span></span></li><li><b>Look for a second route</b><span></span></li><li><b>Add up the load</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without attempts the paths are still checked and the load is left out. Without capacities the load has no percentage.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Switch triggers:</b> CSV or Excel: switch, trigger, service_key, scp_gt, ssn, attempts_per_hour (optional)</li><li><b>STP translations:</b> CSV or Excel: stp, gt (end it with * for a prefix), point_code, ssn if the STP sets it, weight</li><li><b>SCP list:</b> CSV or Excel: scp, point_code, gt, ssn, service_keys (several with a space between), capacity_per_hour (optional)</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>SCP route faults (XLSX, CSV):</b> Every fault with its trigger and the fix, and the full list of paths.</li><li><b>SCP route report (PDF, DOCX):</b> The route picture and the corrections, for the change request.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Before an SCP is taken out of service for an upgrade</li><li>After a new service key goes live on some switches and not on others</li><li>One switch shows more default handling than the rest</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It compares lists. It does not send a test message, so a path that is right on paper can still be blocked on a link.</li><li>Each switch is taken to share its traffic evenly over the STPs that know the title.</li><li>Point codes in the form 2-101-1 are read as 3, 8 and 3 bits. Other national forms must be written as one number.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/23003.htm" target="_blank" rel="noopener">3GPP TS 23.003</a>: subsystem numbers: CAP uses 146, MAP at the gsmSCF uses 147</li><li><a href="https://www.itu.int/rec/T-REC-Q.713" target="_blank" rel="noopener">ITU-T Q.713</a>: global title, point code and subsystem number in the called address</li><li><a href="https://www.itu.int/rec/T-REC-Q.708" target="_blank" rel="noopener">ITU-T Q.708</a>: the 3-8-3 form of international point codes</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20SCP%20Route%20Guard%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/volte-prepaid-parity/">SAANO VoLTE Prepaid Parity<small>Puts the same prepaid test calls on 2G or 3G and on VoLTE side by side, and shows where the price, the announcement, the cut-off or the result is not the same.</small></a></li><li><a href="/tools/camel-reach-map/">SAANO CAMEL Reach Map<small>Shows in which partner networks your prepaid roamers cannot be charged while they call, text or use data, because the visited node offers a lower CAMEL phase than the service needs.</small></a></li><li><a href="/tools/scp-outage-simulator/">SAANO SCP Outage Simulator<small>Plays an outage of the prepaid control point against your real call attempts, and shows how many calls are refused, how many run free, and which default setting costs the least for each trigger.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="wave bars burst" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

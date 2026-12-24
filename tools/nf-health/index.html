@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO NF Health · Core signalling and planning tools</title>
+<meta name="description" content="Score AMF, SMF, UPF and UDM health from NRF statistics, HTTP/2 codes, pod metrics and licence reports, with the time left before each limit.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/nf-health/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/nf-health/"><meta property="og:title" content="SAANO NF Health"><meta property="og:description" content="Score AMF, SMF, UPF and UDM health from NRF statistics, HTTP/2 codes, pod metrics and licence reports, with the time left before each limit."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#A23B1E;--ad:#FF9A78}@media(max-width:700px){.vizbox svg{min-width:840px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO NF Health","url":"https://saano-io.pages.dev/tools/nf-health/","description":"Score AMF, SMF, UPF and UDM health from NRF statistics, HTTP/2 codes, pod metrics and licence reports, with the time left before each limit.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="nf-health" data-code="CO-04" data-name="NF Health" data-accent="#A23B1E" data-layout="cockpit" data-tiles="rows" data-type="cond">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-co">Core network</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">CO-04 · Core network</p>
+<h1><span>SAANO</span> NF Health</h1><p class="val">Scores every network function on seven vital signs, from discovery failures and HTTP/2 errors to memory and licence use, and gives the time left before a limit is reached.</p><p class="who">For 5G core operations and capacity teams.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the service statistics of your network functions and, if you have them, the metrics of their pods and the licence report. Service signs and platform signs are put side by side per function, against limits you set.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Time to UTC</b><span></span></li><li><b>Aligned per minute</b><span></span></li><li><b>Pods mapped to functions</b><span></span></li><li><b>Scored per function</b><span></span></li><li><b>Reason recorded</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without platform metrics the score uses the service signs only and says so. A sign with no data is left out of the score, never counted as healthy.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>NRF and discovery statistics:</b> CSV, one row per function and minute: status, late heartbeats, discovery requests and failures, sessions</li><li><b>HTTP/2 error counts per function (optional):</b> CSV: time, function, service, status code, count</li><li><b>Pod CPU, memory, restarts (optional):</b> Prometheus text or query export, or a CSV with pod, CPU % and memory %</li><li><b>Licence capacities (optional):</b> CSV: date, function, licensed capacity, daily peak</li><li><b>Your settings:</b> discovery failure limit, http/2 error limit, cpu and memory limit, licence warning level, warn ahead by, window for 'now'</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>NF Health Board (HTML):</b> One page with every sign of every function, the findings and the curves.</li><li><b>Headroom Forecast (XLSX, PNG):</b> The date each licence reaches your warning level and its capacity, and the hours left on CPU and memory.</li><li><b>Early Warnings (CSV):</b> One row per warning: function, sign, value, your limit, pod and detail.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Tie a rise in discovery failures to the pod that is running out of memory.</li><li>Order a licence extension weeks before the peak reaches the capacity you bought.</li><li>Compare two instances of the same function to see whether a fault is local.</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It reads exports. It does not connect to your platform and does not poll it.</li><li>The time to full is a straight line through recent samples: one hour for CPU and memory, all days in the report for licences. A sudden jump breaks it.</li><li>A sign counts 1 when it is within your limit, one half when its trend reaches the limit within your horizon, and 0 when it is over. The score is the share of points.</li><li>Pods are matched to functions by name. A pod with an unrelated name is listed in the log and not scored.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/29510.htm" target="_blank" rel="noopener">3GPP TS 29.510</a>: NRF registration, heartbeat and discovery services</li><li><a href="https://www.3gpp.org/dynareport/29500.htm" target="_blank" rel="noopener">3GPP TS 29.500</a>: HTTP status codes on the service based interfaces</li><li><a href="https://prometheus.io/docs/instrumenting/exposition_formats/" target="_blank" rel="noopener">Prometheus text format</a>: layout of the metrics export</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20NF%20Health%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/signalling-monitor/">SAANO Signalling Monitor<small>Shows which signalling partner is failing over SS7, Diameter or SEPP, whether the cause is lost answers, error answers or a link that keeps dropping, and in which 15 minutes.</small></a></li><li><a href="/tools/roaming-check/">SAANO Roaming Check<small>Compares each roaming partner's IR.21 with your realm routing and firewall list, and ties every drop in roaming success to the field that no longer matches.</small></a></li><li><a href="/tools/ims-voice-check/">SAANO IMS Voice Check<small>Joins every failed voice call with its bearer record and its cell, and says whether radio, packet core, IMS or fallback lost it.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="step bars bunch" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO CNF Fit Check · Core integration and cutover tools</title>
+<meta name="description" content="Check whether 5G core pods fit your worker nodes by CPU, memory, huge pages, SR-IOV and anti-affinity, with every worker lost in turn.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/cnf-fit-check/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/cnf-fit-check/"><meta property="og:title" content="SAANO CNF Fit Check"><meta property="og:description" content="Check whether 5G core pods fit your worker nodes by CPU, memory, huge pages, SR-IOV and anti-affinity, with every worker lost in turn."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#1D5F9E;--ad:#7FC0FF}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO CNF Fit Check","url":"https://saano-io.pages.dev/tools/cnf-fit-check/","description":"Check whether 5G core pods fit your worker nodes by CPU, memory, huge pages, SR-IOV and anti-affinity, with every worker lost in turn.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="cnf-fit-check" data-code="INT-08" data-name="CNF Fit Check" data-accent="#1D5F9E" data-layout="cockpit" data-tiles="cap" data-type="cond">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-int">Core integration</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">INT-08 · Core integration</p>
+<h1><span>SAANO</span> CNF Fit Check</h1><p class="val">Places the pods of a cloud-native core on your worker nodes by CPU, memory, huge pages, SR-IOV functions and spreading rules, and shows what does not fit, also when one worker is lost.</p><p class="who">For teams who size or accept a cluster for 5G core or IMS functions.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load what each workload asks for and what each worker can give. The largest pods are placed first, each on an allowed worker. Eight orders are tried, and the one that leaves the fewest pods out is kept. The same is then done again without each worker in turn.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read pods and workers</b><span></span></li><li><b>Place every pod</b><span></span></li><li><b>Lose each worker in turn</b><span></span></li><li><b>Look for wasted room</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Huge pages, SR-IOV and pool columns may be left out when nothing asks for them. CPU, memory and replicas are needed.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Pod requests:</b> workload, replicas, cpu (cores or 500m), memory (32Gi), hugepages, sriov, spread (yes when replicas must sit on different workers), pool</li><li><b>Worker nodes:</b> worker, cpu, memory, hugepages, sriov, pool</li><li><b>Your settings:</b> kept free on each worker</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Cluster fit report (PDF, DOCX):</b> The racks with all workers up and in the worst loss, what is left out and the totals.</li><li><b>Placement (XLSX, CSV):</b> Each pod with its worker, and each worker with what is left.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Before servers are ordered for a new core, with the figures from the vendor's data sheet</li><li>When a pod stays pending and nobody sees which resource is missing</li><li>To show what a rule that keeps replicas apart costs in servers</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>Placing pods is a puzzle without a quick perfect answer. When the totals fit but a pod is left out, another order may still find a place.</li><li>A real scheduler follows its own scoring, so pods can land on other workers than shown here.</li><li>Processor sockets, storage and network zones are not looked at.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/" target="_blank" rel="noopener">Kubernetes: resource management</a>: placing by requests against allocatable resources</li><li><a href="https://kubernetes.io/docs/tasks/manage-hugepages/scheduling-hugepages/" target="_blank" rel="noopener">Kubernetes: huge pages</a>: huge pages are asked for in full and never shared out twice</li><li><a href="https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/" target="_blank" rel="noopener">Kubernetes: assigning pods to nodes</a>: node labels and rules that keep replicas apart</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20CNF%20Fit%20Check%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/uat-gate-pack/">SAANO UAT Gate Pack<small>Holds acceptance test runs, defects and requirements against your exit criteria, says which criteria are met and how much is missing, and builds the pack for the signature.</small></a></li><li><a href="/tools/touch-list/">SAANO Touch List<small>Starts from one node that will change and follows the dependencies to everything it touches: what stops, what loses its spare way, how many steps away it is, whom to tell and which tests to run.</small></a></li><li><a href="/tools/identity-clash/">SAANO Identity Clash<small>Compares the identities planned for new core nodes with those already in use, and finds duplicates, overlapping ranges, values of the wrong size and AMF identities that turn into another node's MME identity.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="step page bunch" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

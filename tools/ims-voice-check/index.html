@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO IMS Voice Check · Core signalling and planning tools</title>
+<meta name="description" content="Join IMS call records, voice bearer records and release causes to see whether radio, packet core or IMS lost each failed VoLTE or VoNR call.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/ims-voice-check/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/ims-voice-check/"><meta property="og:title" content="SAANO IMS Voice Check"><meta property="og:description" content="Join IMS call records, voice bearer records and release causes to see whether radio, packet core or IMS lost each failed VoLTE or VoNR call."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#2F6B2A;--ad:#86D97C}@media(max-width:700px){.vizbox svg{min-width:840px}}@media(min-width:1000px){body[data-layout="board"] .res{row-gap:0}body[data-layout="board"] .res>*{margin:0 0 16px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO IMS Voice Check","url":"https://saano-io.pages.dev/tools/ims-voice-check/","description":"Join IMS call records, voice bearer records and release causes to see whether radio, packet core or IMS lost each failed VoLTE or VoNR call.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="ims-voice-check" data-code="CO-07" data-name="IMS Voice Check" data-accent="#2F6B2A" data-layout="board" data-tiles="boxed" data-type="plain">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-co">Core network</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">CO-07 · Core network</p>
+<h1><span>SAANO</span> IMS Voice Check</h1><p class="val">Joins every failed voice call with its bearer record and its cell, and says whether radio, packet core, IMS or fallback lost it.</p><p class="who">For VoLTE and VoNR teams and the people who assign voice trouble tickets.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load IMS call records with their SIP codes and, if you have them, the voice bearer records, release causes per cell and the SRVCC and EPS fallback counts. Numbers are masked first. Busy, cancelled, declined and unanswered calls are left out.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Identities masked</b><span></span></li><li><b>Time to UTC</b><span></span></li><li><b>Joined per call</b><span></span></li><li><b>Domain assigned</b><span></span></li><li><b>Gaps marked</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Only the IMS records are needed. A call whose bearer or release record is not in the files is marked as owner not known, never put on a domain by guess.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>IMS statistics and CDRs:</b> CSV, one row per call: time, final SIP code, nodes, cell, charging ID, duration, how it ended</li><li><b>Voice bearer records (optional):</b> CSV: charging ID, result, result code, node</li><li><b>Release causes (optional):</b> CSV: hour, cell, cause, count</li><li><b>SRVCC and EPS fallback statistics (optional):</b> CSV: day, node, procedure, attempts, successes, cause</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Voice Failure Split (PDF, PNG):</b> The failures per domain, node and day with the evidence for each group.</li><li><b>SIP Codes By Node (XLSX):</b> Each SIP code per node with its count and first and last time, and the failed calls one per row.</li><li><b>Fallback Success (XLSX, PNG):</b> SRVCC and EPS fallback attempts, successes and causes per node and per day.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Send each group of failed calls to one team, with the node and the code.</li><li>Follow the failures per domain and per day after a restart or a change.</li><li>Compare SRVCC and EPS fallback between nodes that should behave alike.</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>A dropped call is put on radio when its cell reported a loss of radio contact in the hour the call ended. That is a match by cell and hour, not a trace of the call.</li><li>Fallback failures are counted above the rate of the best node in the same procedure, and only from half a point of difference.</li><li>It reads call records and counters. Speech quality and one-way audio are not in them.</li><li>When a call shows more than one failure, the bearer refusal is taken before the SIP code.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.rfc-editor.org/rfc/rfc3261" target="_blank" rel="noopener">RFC 3261</a>: SIP response codes</li><li><a href="https://www.3gpp.org/dynareport/29214.htm" target="_blank" rel="noopener">3GPP TS 29.214</a>: Rx result codes for voice bearers</li><li><a href="https://www.3gpp.org/dynareport/36413.htm" target="_blank" rel="noopener">3GPP TS 36.413</a>: S1 release causes, such as radio connection with UE lost</li><li><a href="https://www.3gpp.org/dynareport/23216.htm" target="_blank" rel="noopener">3GPP TS 23.216</a>: SRVCC</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20IMS%20Voice%20Check%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/cs-route-analyser/">SAANO CS Route Analyser<small>Sets the blocking measured on each voice route against what Erlang B gives for its circuits, so that a route short of circuits is told apart from one with a fault.</small></a></li><li><a href="/tools/subscriber-profile-audit/">SAANO Subscriber Profile Audit<small>Compares every subscriber profile with the rule of its tariff plan and groups the differences by fault, so that one wrong provisioning flow becomes one list to correct.</small></a></li><li><a href="/tools/charging-check/">SAANO Charging Check<small>Finds the data sessions that used the network and were never charged, with the result code, the charging node and the hour behind each one.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="beat ring drift" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

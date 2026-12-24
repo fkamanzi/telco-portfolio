@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO CAMEL Reach Map · Prepaid and CAMEL tools</title>
+<meta name="description" content="See which roaming partners cannot support live prepaid charging: the CAMEL phase of each VLR and SGSN against the phase your services need.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/camel-reach-map/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/camel-reach-map/"><meta property="og:title" content="SAANO CAMEL Reach Map"><meta property="og:description" content="See which roaming partners cannot support live prepaid charging: the CAMEL phase of each VLR and SGSN against the phase your services need."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#96304B;--ad:#FF9DB4}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO CAMEL Reach Map","url":"https://saano-io.pages.dev/tools/camel-reach-map/","description":"See which roaming partners cannot support live prepaid charging: the CAMEL phase of each VLR and SGSN against the phase your services need.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="camel-reach-map" data-code="IN-01" data-name="CAMEL Reach Map" data-accent="#96304B" data-layout="console" data-tiles="boxed" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-in">Prepaid voice and CAMEL</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">IN-01 · Prepaid voice and CAMEL</p>
+<h1><span>SAANO</span> CAMEL Reach Map</h1><p class="val">Shows in which partner networks your prepaid roamers cannot be charged while they call, text or use data, because the visited node offers a lower CAMEL phase than the service needs.</p><p class="who">For roaming, prepaid and switching teams.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the phase each visited node offers and the phase each prepaid service needs. Roamers are counted service by service, so a partner that is fine for calls and not for data stands out.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the services</b><span></span></li><li><b>Read the partners</b><span></span></li><li><b>Match phase with need</b><span></span></li><li><b>Look for a fallback</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A node with an empty phase is counted as not charged live and shown in grey, because nobody can promise it works.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Partner nodes:</b> CSV or Excel: partner, country, node, type (VLR or SGSN), offered_phase, prepaid_roamers. Leave the phase empty if it is not known</li><li><b>Prepaid services:</b> CSV or Excel: service, runs_on, phase_needed, fallback, value_per_day (one roamer, optional)</li><li><b>Your settings:</b> phase of your own scp</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>CAMEL reach by partner (XLSX, CSV):</b> Each partner with its roamers and the number left out per service, plus the node list.</li><li><b>CAMEL partner request (PDF, DOCX):</b> The reach picture and the phase to ask each partner for, for the roaming team.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Before you open prepaid roaming with a new partner</li><li>Roamers say calls work and data does not in the same country</li><li>To decide which partners to press for a higher phase first</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>A partner may support a phase in its nodes and still leave it out of the roaming agreement. Put the agreed phase in the file when the two differ.</li><li>The same person can be on a VLR and an SGSN at once. Totals take the larger of the two, so the true number can be higher. A service listed for both counts a roamer once at each.</li><li>The phase per service is yours to set: it depends on how your prepaid service is built.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/23078.htm" target="_blank" rel="noopener">3GPP TS 23.078</a>: CAMEL phases, and the handling agreed for visited networks that do not support the phase</li><li><a href="https://www.3gpp.org/dynareport/29002.htm" target="_blank" rel="noopener">3GPP TS 29.002</a>: how a VLR or SGSN tells the HLR which phases it supports</li><li><a href="https://www.3gpp.org/dynareport/22078.htm" target="_blank" rel="noopener">3GPP TS 22.078</a>: what the operator can control in each phase</li></ul></div>
+<div><h2>About the sample</h2><p>Partners, phases and roamer numbers are invented. The phases per service follow the usual split: call duration control from phase 2, sent SMS and data sessions from phase 3.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20CAMEL%20Reach%20Map%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/scp-outage-simulator/">SAANO SCP Outage Simulator<small>Plays an outage of the prepaid control point against your real call attempts, and shows how many calls are refused, how many run free, and which default setting costs the least for each trigger.</small></a></li><li><a href="/tools/cap-dialogue-ladder/">SAANO CAP Dialogue Ladder<small>Draws each prepaid call dialogue between the switch and the control point, and flags the answers that never came, operations in the wrong order, and talk time that was not charged.</small></a></li><li><a href="/tools/scp-route-guard/">SAANO SCP Route Guard<small>Follows each prepaid trigger from the switch through the STPs to the control point, and finds the numbers that do not match, the triggers with one route only and the load on each SCP.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="twin dash flow" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

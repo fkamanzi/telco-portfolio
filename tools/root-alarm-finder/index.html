@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><script>try{document.documentElement.setAttribute("data-theme",localStorage.getItem("saano_theme")==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAANO Root Alarm Finder · Core signalling and planning tools</title>
+<meta name="description" content="Load an alarm export and your core topology to see the one router, host or route behind an alarm storm, the first alarm and the alarms that followed.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/tools/root-alarm-finder/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://saano-io.pages.dev/tools/root-alarm-finder/"><meta property="og:title" content="SAANO Root Alarm Finder"><meta property="og:description" content="Load an alarm export and your core topology to see the one router, host or route behind an alarm storm, the first alarm and the alarms that followed."><meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
+<style>:root{--ac:#96304B;--ad:#FF9DB4}@media(max-width:700px){.vizbox svg{min-width:840px}}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Root Alarm Finder","url":"https://saano-io.pages.dev/tools/root-alarm-finder/","description":"Load an alarm export and your core topology to see the one router, host or route behind an alarm storm, the first alarm and the alarms that followed.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
+</head>
+<body data-slug="root-alarm-finder" data-code="CO-13" data-name="Root Alarm Finder" data-accent="#96304B" data-layout="cockpit" data-tiles="boxed" data-type="wide">
+<main class="wrap">
+<nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-co">Core network</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
+<header class="head"><p class="code">CO-13 · Core network</p>
+<h1><span>SAANO</span> Root Alarm Finder</h1><p class="val">Groups an alarm flood into storms and names the one shared router, host or route behind each, with the alarm that came first and every alarm that followed from it.</p><p class="who">For core NOC shifts and the people who review major incidents.</p>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<div class="work">
+<section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load your alarm history and a table of the core: each function with its host, router, DNS and signalling route. Alarms raised close together form a storm. The resource that most of them share, and that spoke up first, is the root.</p>
+<div id="inputs"></div>
+<div class="actions" id="actions"><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+<div id="runs" aria-live="polite"></div>
+<div class="unlock" id="unlock" hidden><button class="uclose" id="uclose" type="button" aria-label="Close">×</button><h3>Go on with a 3-day code</h3><p>The sample stays free. After 3 free runs on your own files, a code opens every tool it covers for 3 days.</p>
+<form id="uform" autocomplete="off"><label for="ucode">Trial code</label><div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div></form>
+<p class="uerr" id="uerr" role="alert" hidden></p><p>No code yet? <a id="uwa" href="https://wa.me/250788312423" target="_blank" rel="noopener">Ask Frutos on WhatsApp</a> or call +250 731 000 163. <a href="/tools/#prices">Prices</a></p></div>
+<div class="err" id="err" role="alert" hidden></div>
+<p class="safe">Read, worked on and saved inside your browser. Nothing you load here is sent anywhere.</p></section>
+<section class="zone report" id="report" aria-label="Result"></section>
+<section class="zone" id="deliver"><h2>Downloads</h2><p class="sub">Built from the result above and saved on your device.</p><div class="inst"><label for="inst">Prepared for</label><input id="inst" placeholder="your organisation" spellcheck="false" maxlength="60"></div><div class="dlv" id="dlv"></div></section>
+<section class="zone" id="worth"><h2>What it is worth</h2><p class="sub">Put in your own figures. Empty boxes stay empty: no value is assumed for you.</p><div class="formula-box"></div></section>
+<section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Integrity check</b><span></span></li><li><b>Time to UTC</b><span></span></li><li><b>Alarm text kept verbatim</b><span></span></li><li><b>Objects on topology</b><span></span></li><li><b>Storms grouped</b><span></span></li><li><b>Unknown objects listed</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without a topology the earliest alarm of each storm is shown and no shared resource is named. An alarmed object that is missing from the topology is listed and stays in the count.</p><div class="log" id="log">No run yet.</div></section>
+</div>
+<section class="gate" id="gate" hidden></section>
+<section class="about" aria-label="About this tool">
+<div><h2>What it reads</h2><ul><li><b>Alarm history:</b> CSV or XLSX: raise time, clear time, managed object, severity, alarm text</li><li><b>Core topology (optional):</b> CSV: function, host, router, DNS, signalling route</li><li><b>Tickets from a past storm (optional):</b> CSV, one row per ticket</li><li><b>Your settings:</b> gap that splits storms, smallest storm</li></ul></div>
+<div><h2>What you can take away</h2><ul><li><b>Storm Root Report (PDF):</b> The root, the shared resource, the first minutes and the child alarms by object.</li><li><b>Linked Children (CSV):</b> One row per alarm of every storm with its root and the seconds between them.</li><li><b>First Minutes Timeline (PNG):</b> Alarms per 10 seconds from the start of the storm, as a picture.</li></ul></div>
+<div><h2>What it is good for</h2><ul><li>Open one ticket on the shared resource while the storm is still running.</li><li>Close the child alarms in one go with the list that ties each to the root.</li><li>Review a past storm and count the tickets that one root should have needed.</li></ul></div>
+<div><h2>What it does not do</h2><ul><li>It is as good as the topology. A dependency that is not in the table cannot be found.</li><li>If the failed resource raised no alarm, it is still named from the topology, and the report says that it was silent.</li><li>Clocks matter: a node whose clock is wrong can seem to alarm first.</li><li>Two faults in the same minutes make one storm. Alarms not behind the root are kept apart so that a second fault can be seen.</li></ul></div>
+<div><h2>Where the rules come from</h2><ul><li><a href="https://www.3gpp.org/dynareport/32111-2.htm" target="_blank" rel="noopener">3GPP TS 32.111-2</a>: fields of an alarm: object, severity, raise and clear time</li><li><a href="https://www.itu.int/rec/T-REC-X.733" target="_blank" rel="noopener">ITU-T X.733</a>: severity levels and correlated alarms</li></ul></div>
+<div><h2>About the sample</h2><p>The sample is made up for this page. It holds no operator's records and no subscriber's details.</p></div>
+</section>
+<section class="offer"><p>Want this run on your network, with your vendors, releases and file formats? Frutos Kamanzi sets it up and stands behind the result.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20tried%20SAANO%20Root%20Alarm%20Finder%20and%20I%20would%20like%20it%20on%20our%20own%20network." target="_blank" rel="noopener">Write on WhatsApp</a></section>
+<section class="next"><h2>Close to this one</h2><ul><li><a href="/tools/core-config-compare/">SAANO Core Config Compare<small>Compares the configuration of two nodes that must be able to replace each other, and lists what would be missing on the day one of them fails.</small></a></li><li><a href="/tools/counter-and-alarm-lookup/">SAANO Counter and Alarm Lookup<small>Answers what a counter counts or what clears an alarm with the exact passage from your own vendor documents, for the release each node runs.</small></a></li><li><a href="/tools/mop-builder/">SAANO MOP Builder<small>Turns a change request and the vendor's own procedure into a step list, one node at a time with a check after each, and lists what the documents leave open.</small></a></li></ul></section>
+<div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div>
+<footer class="foot"><span>Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS</span><a href="/privacy/">Privacy</a><a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></footer>
+</main>
+<script src="/tools/kit/kit.js" defer></script>
+<script src="tool.js" defer></script>
+<script src="/line.js" data-l="step clock drift" defer></script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
