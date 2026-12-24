@@ -8,12 +8,12 @@
   var q = function (s) { return D.querySelector(s); }, all = function (s) { return [].slice.call(D.querySelectorAll(s)); };
   var c = D.createElement("canvas"), g = c.getContext("2d"), W = 72, H = 0, dpr = 1, X = 0, A = 0, S = 1, stops = [], lit = -1, tick = 0, on = false, bend = { y: 0, d: 0, v: 0 }, last = 0;
   var report = q("#report"), err = q("#err"), intake = q(".intake"), tool = !!(report && intake);
-  c.setAttribute("aria-hidden", "true"); c.style.cssText = "position:fixed;top:0;pointer-events:none;z-index:0;display:block";
+  c.setAttribute("aria-hidden", "true"); c.id = "saano-line"; c.style.cssText = "position:fixed;top:0;pointer-events:none;z-index:0;display:block";
 
   function top(e) { return e.getBoundingClientRect().top + scrollY; }
   function seen(e) { return e && !e.hidden && e.getClientRects().length > 0; }
   function measure() {
-    var main = q("main .answer") || intake || q("main h1") || q("#rail") || q("main"); if (!main) return;
+    var main = q("main .answer") || intake || q(".head") || q("main h1") || q("#rail") || q("main"); if (!main) return;
     var left = main.getBoundingClientRect().left, wide = left > 46; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
     X = wide ? left - 30 : Math.max(6, left / 2); A = wide ? 11 : 2.6; S = wide ? 1 : .62;
     c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px"; c.style.left = (X - W / 2) + "px";
