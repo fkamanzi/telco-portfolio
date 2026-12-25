@@ -73,6 +73,7 @@
     var goal = Math.min(yN, Math.max(y0 + 1, scrollY + H * .62)); if (H + scrollY >= R.scrollHeight - 4) goal = yN; if (still || lit < 0) lit = goal; else lit += (goal - lit) * .14;
     var a = Math.max(y0, scrollY - 20), b = Math.min(yN, scrollY + H + 20); if (b <= a) return;
     var end = Math.min(b, lit); g.lineCap = "round"; g.lineJoin = "round";
+    g.lineCap = "round"; g.lineWidth = X > 20 ? 13 : 6; g.strokeStyle = dark ? "#06181B" : "#FFFDF3"; trace(a, b); g.stroke();
     if (b > end) { g.setLineDash([1, 9]); g.lineWidth = 2.4; g.strokeStyle = bad ? "#C62828" : dark ? "#125776" : "#C6BA8C"; trace(Math.max(a, end), b); g.stroke(); g.setLineDash([]); }
     if (end > a) {
       var ink = bad ? "#C62828" : blue;

@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#777;font:13px monospace}#g{display:flex;flex-wrap:wrap;gap:8px;padding:8px}.c{overflow:hidden;background:#fff}iframe{border:0;transform-origin:0 0;display:block}pre{background:#fff;margin:8px;padding:6px;white-space:pre-wrap;font-size:12px}</style>
 <div id="g" aria-hidden="true"></div><pre id="o">wait</pre>
 <script>
-(async()=>{const q=new URLSearchParams(location.search),ps=(q.get('p')||'/').split(','),ws=(q.get('w')||'1280').split(',').map(Number),H=+(q.get('h')||800),s=+(q.get('s')||.5),ys=(q.get('y')||'0').split(','),th=q.get('t')||'light',still=q.get('still'),day=q.get('day'),out=[];
+(async()=>{await new Promise(r=>setTimeout(r,2500));const q=new URLSearchParams(location.search),ps=(q.get('p')||'/').split(','),ws=(q.get('w')||'1280').split(',').map(Number),H=+(q.get('h')||800),s=+(q.get('s')||.5),ys=(q.get('y')||'0').split(','),th=q.get('t')||'light',still=q.get('still'),day=q.get('day'),out=[];
 try{localStorage.setItem('saano_theme',th)}catch(e){}
 const g=document.getElementById('g'),o=document.getElementById('o');
 for(const p of ps)for(const w of ws)for(const y of ys){const c=document.createElement('div');c.className='c';c.style.cssText=`width:${w*s}px;height:${H*s}px`;const f=document.createElement('iframe');f.tabIndex=-1;f.style.cssText=`width:${w}px;height:${H}px;transform:scale(${s})`;c.append(f);g.append(c);
