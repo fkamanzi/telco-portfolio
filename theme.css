@@ -22,8 +22,8 @@ html .btn.ghost,html .btn.small,html input:not([type=range]):not([type=file]):no
 /* the hills that close each page; land.js draws them */
 #land{display:block;position:relative;width:100%;height:clamp(150px,20vw,270px);margin-top:clamp(40px,7vw,96px);overflow:hidden;pointer-events:none}
 #land svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
-#land i{position:absolute;inset:0 auto 0 0;width:46%;background:radial-gradient(closest-side,rgba(255,236,150,.5),rgba(255,236,150,0));animation:rwlight 46s ease-in-out infinite alternate}
-:root[data-theme="dark"] #land i{background:radial-gradient(closest-side,rgba(130,215,245,.16),rgba(130,215,245,0))}
+#land i{position:absolute;inset:0 auto 0 0;width:46%;background:radial-gradient(closest-side,rgba(255,244,170,.75),rgba(255,244,170,0));mix-blend-mode:soft-light;animation:rwlight 46s ease-in-out infinite alternate}
+:root[data-theme="dark"] #land i{background:radial-gradient(closest-side,rgba(130,215,245,.22),rgba(130,215,245,0));mix-blend-mode:screen}
 @keyframes rwlight{from{transform:translateX(-30%)}to{transform:translateX(150%)}}
 @media (prefers-reduced-motion:reduce){#land i{animation:none;transform:translateX(60%)}}
 @media print{#land,html body::before{display:none!important}}

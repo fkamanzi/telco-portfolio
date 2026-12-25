@@ -1102,7 +1102,7 @@ section[id],.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip}
     c.globalAlpha=1; }
   /* the same hills once the sun is up: house walls and roofs in place of lights */
   function morning(th,rh,cw,ch,f){ var n=layer(),c=n[1],M=[["#EEE4BF","#E1D4A2"],["#D7CCA2","#BBB086"],["#9DB28E","#7B916B"],["#6E845D","#446E54"]]; noon=n[0]; R=77;
-    function town(k){ var m=Math.round(W*(small?.13:.12)*[0,.1,.16,.1][k]),q; for(q=0;q<m;q++){ var x=rnd()*W,top=ridge(k,x)+4,bot=(k<3?ridge(k+1,x):B+16)-3,y=top+Math.pow(rnd(),1.4)*Math.min(bot-top,S*.27); if(y>bot-2) continue; var z=(k===1?2.6:k===2?4:7)*(.8+rnd()*.5)*(small?.86:1);
+    function town(k){ var m=Math.round(W*(small?.13:.12)*[0,0,0,0][k]),q; for(q=0;q<m;q++){ var x=rnd()*W,top=ridge(k,x)+4,bot=(k<3?ridge(k+1,x):B+16)-3,y=top+Math.pow(rnd(),1.4)*Math.min(bot-top,S*.27); if(y>bot-2) continue; var z=(k===1?2.6:k===2?4:7)*(.8+rnd()*.5)*(small?.86:1);
         c.fillStyle=rnd()<.7?"#FFFDF6":"#F2E9C6"; c.fillRect(x-z,y-z*.8,z*2,z*1.1); c.fillStyle=["#B4532F","#A58004","#8F4A33","#5A8095"][Math.floor(rnd()*rnd()*4)]; c.beginPath(); c.moveTo(x-z*1.25,y-z*.8); c.lineTo(x-z*.7,y-z*1.5); c.lineTo(x+z*.7,y-z*1.5); c.lineTo(x+z*1.25,y-z*.8); c.fill();
         if(rnd()<.8){ c.fillStyle=k<2?"#839D6F":"#376B4C"; c.beginPath(); c.arc(x+z*2.6,y-z*.3,z*(.6+rnd()*.7),0,7); c.fill(); } } }
     hill(c,0,P.h[0][0],P.h[0][1]); hill(c,1,P.h[1][0],P.h[1][1]); mast(c,N[2],rh,1); town(1); hill(c,2,P.h[2][0],P.h[2][1]); mast(c,N[1],th,0); town(2); hill(c,3,P.h[3][0],P.h[3][1]); town(3);
