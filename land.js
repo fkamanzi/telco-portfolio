@@ -18,5 +18,7 @@
   }
   function paint() { var c = R.getAttribute("data-theme") === "dark" ? night : day; stops.forEach(function (s, i) { s[0].setAttribute("stop-color", c[i][0]); s[1].setAttribute("stop-color", c[i][1]); }); }
   box.appendChild(svg); box.appendChild(light); paint(); D.body.appendChild(box);
+  function wide() { box.style.width = box.style.marginLeft = ""; var r = box.getBoundingClientRect(), w = R.clientWidth; if (r.width < w - 1 || r.left > 1) { box.style.marginLeft = (parseFloat(getComputedStyle(box).marginLeft) || 0) - r.left + "px"; box.style.width = w + "px"; box.style.maxWidth = "none"; } }
+  wide(); addEventListener("resize", wide); addEventListener("load", wide);
   new MutationObserver(paint).observe(R, { attributes: true, attributeFilter: ["data-theme"] });
 })();
