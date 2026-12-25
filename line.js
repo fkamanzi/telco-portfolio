@@ -68,22 +68,22 @@
     return a + (t * 72 + i * L / n) % L;
   }
   function draw(now) {
-    var t = still ? 1.7 : now / 1000, dark = R.getAttribute("data-theme") === "dark", y0 = stops[0], yN = stops[stops.length - 1], blue = dark ? "#3FD0FF" : "#0B75B1", bad = tool && seen(err) && !seen(report), i, y;
+    var t = still ? 1.7 : now / 1000, dark = R.getAttribute("data-theme") === "dark", y0 = stops[0], yN = stops[stops.length - 1], blue = dark ? "#4CC8F5" : "#006C9B", bad = tool && seen(err) && !seen(report), i, y;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); if (stops.length < 2) return;
     var goal = Math.min(yN, Math.max(y0 + 1, scrollY + H * .62)); if (H + scrollY >= R.scrollHeight - 4) goal = yN; if (still || lit < 0) lit = goal; else lit += (goal - lit) * .14;
     var a = Math.max(y0, scrollY - 20), b = Math.min(yN, scrollY + H + 20); if (b <= a) return;
     var end = Math.min(b, lit); g.lineCap = "round"; g.lineJoin = "round";
-    if (b > end) { g.setLineDash([1, 9]); g.lineWidth = 2.4; g.strokeStyle = bad ? "#C62828" : dark ? "#34507d" : "#C9B98C"; trace(Math.max(a, end), b); g.stroke(); g.setLineDash([]); }
+    if (b > end) { g.setLineDash([1, 9]); g.lineWidth = 2.4; g.strokeStyle = bad ? "#C62828" : dark ? "#125776" : "#C6BA8C"; trace(Math.max(a, end), b); g.stroke(); g.setLineDash([]); }
     if (end > a) {
       var ink = bad ? "#C62828" : blue;
-      if (shape === "twin") { g.lineWidth = 1.8; g.strokeStyle = dark ? "#C9A24B" : "#B98A2F"; trace(a, end, -1); g.stroke(); }
+      if (shape === "twin") { g.lineWidth = 1.8; g.strokeStyle = dark ? "#BFA74B" : "#AA922E"; trace(a, end, -1); g.stroke(); }
       g.lineWidth = 2.6; g.strokeStyle = ink; trace(a, end); g.stroke();
-      if (fest) for (y = Math.ceil(a / 64) * 64; y < end; y += 64) { i = y / 64; var gl = still ? 1 : .62 + .38 * Math.sin(t * 2 + i * 1.7); g.fillStyle = ["#E3A62A", "#D2412E", "#2E9E5B", "#3C8FD0"][i % 4]; g.globalAlpha = gl; g.beginPath(); g.arc(W / 2 + off(y) + 5 * S, y - scrollY + 4, 3.1 * S + .4, 0, 7); g.fill(); g.globalAlpha = gl * .22; g.beginPath(); g.arc(W / 2 + off(y) + 5 * S, y - scrollY + 4, 8 * S, 0, 7); g.fill(); g.globalAlpha = 1; }
+      if (fest) for (y = Math.ceil(a / 64) * 64; y < end; y += 64) { i = y / 64; var gl = still ? 1 : .62 + .38 * Math.sin(t * 2 + i * 1.7); g.fillStyle = ["#D0B027", "#D2412E", "#1F9F61", "#1794C9"][i % 4]; g.globalAlpha = gl; g.beginPath(); g.arc(W / 2 + off(y) + 5 * S, y - scrollY + 4, 3.1 * S + .4, 0, 7); g.fill(); g.globalAlpha = gl * .22; g.beginPath(); g.arc(W / 2 + off(y) + 5 * S, y - scrollY + 4, 8 * S, 0, 7); g.fill(); g.globalAlpha = 1; }
       var n = move === "burst" ? 6 : move === "bunch" ? 5 : 3, from = Math.max(y0, scrollY - 120), to = Math.min(lit, scrollY + H + 120);
-      if (!bad) for (i = 0; i < n; i++) { y = where(i, n, t, from, to); if (y == null || near(y) < .3) continue; g.save(); g.translate(W / 2 + off(y), y - scrollY); g.scale(S, S); g.fillStyle = g.strokeStyle = i % 2 ? (dark ? "#5BD08E" : "#0B7A43") : (dark ? "#9FE6FF" : "#0A4F7D"); DRAW[glyph](t + i * .7); g.restore(); }
+      if (!bad) for (i = 0; i < n; i++) { y = where(i, n, t, from, to); if (y == null || near(y) < .3) continue; g.save(); g.translate(W / 2 + off(y), y - scrollY); g.scale(S, S); g.fillStyle = g.strokeStyle = i % 2 ? (dark ? "#5BD08E" : "#20603D") : (dark ? "#B0E2FF" : "#035272"); DRAW[glyph](t + i * .7); g.restore(); }
     }
     for (i = 0; i < stops.length; i++) { y = stops[i]; if (y < a - 20 || y > b + 20) continue; var hit = y <= lit + 1, r = 5.4 * S + .6;
-      g.beginPath(); g.arc(W / 2 + off(y), y - scrollY, r, 0, 7); g.fillStyle = hit ? (bad && i === 1 ? "#C62828" : i === stops.length - 1 && (!tool || seen(report)) ? (dark ? "#5BD08E" : "#0B7A43") : blue) : dark ? "#0A1628" : "#FCF9EE"; g.fill(); g.lineWidth = 2; g.strokeStyle = hit ? (dark ? "#0A1628" : "#fff") : dark ? "#34507d" : "#C9B98C"; g.stroke();
+      g.beginPath(); g.arc(W / 2 + off(y), y - scrollY, r, 0, 7); g.fillStyle = hit ? (bad && i === 1 ? "#C62828" : i === stops.length - 1 && (!tool || seen(report)) ? (dark ? "#5BD08E" : "#20603D") : blue) : dark ? "#0E262A" : "#FFFDF6"; g.fill(); g.lineWidth = 2; g.strokeStyle = hit ? (dark ? "#0E262A" : "#fff") : dark ? "#125776" : "#C6BA8C"; g.stroke();
       if (hit && !still && y > lit - 70) { g.globalAlpha = .28; g.lineWidth = 2; g.strokeStyle = bad ? "#C62828" : blue; g.beginPath(); g.arc(W / 2 + off(y), y - scrollY, r + 4 + 4 * Math.sin(t * 3) * S, 0, 7); g.stroke(); g.globalAlpha = 1; } }
   }
   function frame(now) {

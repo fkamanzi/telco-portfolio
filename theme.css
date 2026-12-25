@@ -1,0 +1,29 @@
+/* The site in a calm version of Rwanda's flag colours: warm white, sky blue at the top, a little yellow light, green hills at the foot.
+   Smooth surfaces only. Nothing sits behind the words but the plain ground. Loaded last on each page. */
+:root{--rw-blue:#00A1DE;--rw-yellow:#FAD201;--rw-green:#20603D}
+html{background:var(--bg,#FFFDF6)}
+html body{background-color:transparent!important;background-image:none!important;position:relative}
+/* sky: strongest above the page's first line, gone before the text gets dense */
+html body::before{content:"";position:absolute;z-index:-1;inset:0 0 auto 0;height:min(620px,90vh);pointer-events:none;
+ background:radial-gradient(60% 80% at 88% 0,rgba(250,210,1,.16),rgba(250,210,1,0) 70%),linear-gradient(#DDF2FB,rgba(221,242,251,0))}
+:root[data-theme="dark"] body::before{background:radial-gradient(55% 75% at 88% 0,rgba(76,200,245,.13),rgba(76,200,245,0) 70%),linear-gradient(#0B2F3C,rgba(11,47,60,0))}
+::selection{background:#FAD201;color:#0C2018}
+
+/* controls: one colour for the main step, edges that can be seen */
+html .btn:not(.ghost):not(.small):not(.wa),html .ep .ep-b{background:#005F89;color:#fff;border:1.5px solid #005F89}
+html .btn:not(.ghost):not(.small):not(.wa):hover,html .ep .ep-b:hover{background:#0C2018;border-color:#0C2018;color:#fff;filter:none}
+html .btn.wa{background:#20603D;color:#fff}
+:root[data-theme="dark"] .btn:not(.ghost):not(.small):not(.wa),:root[data-theme="dark"] .ep .ep-b{background:#4CC8F5;color:#04161A;border-color:#4CC8F5}
+:root[data-theme="dark"] .btn:not(.ghost):not(.small):not(.wa):hover,:root[data-theme="dark"] .ep .ep-b:hover{background:#FAD201;border-color:#FAD201;color:#04161A}
+:root[data-theme="dark"] .btn.wa{background:#6FD19B;color:#04161A}
+html .btn.ghost,html .btn.small,html input:not([type=range]):not([type=file]):not([type=checkbox]):not([type=radio]),html select,html textarea{border-color:#6B8783}
+:root[data-theme="dark"] .btn.ghost,:root[data-theme="dark"] .btn.small,:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{border-color:#7FA09B}
+
+/* the hills that close each page; land.js draws them */
+#land{display:block;position:relative;width:100%;height:clamp(150px,20vw,270px);margin-top:clamp(40px,7vw,96px);overflow:hidden;pointer-events:none}
+#land svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+#land i{position:absolute;inset:0 auto 0 0;width:46%;background:radial-gradient(closest-side,rgba(255,236,150,.5),rgba(255,236,150,0));animation:rwlight 46s ease-in-out infinite alternate}
+:root[data-theme="dark"] #land i{background:radial-gradient(closest-side,rgba(130,215,245,.16),rgba(130,215,245,0))}
+@keyframes rwlight{from{transform:translateX(-30%)}to{transform:translateX(150%)}}
+@media (prefers-reduced-motion:reduce){#land i{animation:none;transform:translateX(60%)}}
+@media print{#land,html body::before{display:none!important}}

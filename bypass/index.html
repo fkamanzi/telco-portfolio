@@ -16,16 +16,16 @@
 <style>
 /* Same instrument look as the trial tools: grid paper, ink rules, one accent. */
 :root{
-  --bg:#0E1512; --panel:#14201B; --panel2:#0B130F; --ink:#E8F0EA; --dim:#8BA596; --line:#27372F;
-  --grid:rgba(157,180,255,.07); --accent:#9DB4FF; --on-accent:#0A1024; --bad:#FF6B5E; --warn:#F2B134; --good:#39D98A;
+  --bg:#06181B; --panel:#0E262A; --panel2:#0A1E22; --ink:#EFF7F2; --dim:#B9CEC7; --line:#2E565B;
+  --grid:rgba(105,195,244,.07); --accent:#69C3F4; --on-accent:#001421; --bad:#FF8A73; --warn:#FAD201; --good:#6FD19B;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace; color-scheme:dark;
 }
 @media all{ :root:not([data-theme="dark"]){
-  --bg:#FCF9EE; --panel:#FFFFFF; --panel2:#FDFBF4; --ink:#121826; --dim:#55607A; --line:#E6DEC8;
-  --grid:rgba(140,108,20,.06); --accent:#3451D1; --on-accent:#FFFFFF; --bad:#C23A2E; --warn:#98660A; --good:#127F4E; color-scheme:only light } }
+  --bg:#FFFDF6; --panel:#FFFFFF; --panel2:#F7FAF9; --ink:#121826; --dim:#476576; --line:#C3D4D2;
+  --grid:rgba(133,112,21,.06); --accent:#086A92; --on-accent:#FFFFFF; --bad:#B4321F; --warn:#806700; --good:#20603D; color-scheme:only light } }
 :root[data-theme="light"]{
-  --bg:#FCF9EE; --panel:#FFFFFF; --panel2:#FDFBF4; --ink:#121826; --dim:#55607A; --line:#E6DEC8;
-  --grid:rgba(140,108,20,.06); --accent:#3451D1; --on-accent:#FFFFFF; --bad:#C23A2E; --warn:#98660A; --good:#127F4E; color-scheme:only light }
+  --bg:#FFFDF6; --panel:#FFFFFF; --panel2:#F7FAF9; --ink:#121826; --dim:#476576; --line:#C3D4D2;
+  --grid:rgba(133,112,21,.06); --accent:#086A92; --on-accent:#FFFFFF; --bad:#B4321F; --warn:#806700; --good:#20603D; color-scheme:only light }
 *{box-sizing:border-box} html,body{margin:0}
 body{background:var(--bg); color:var(--ink); font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:17px; line-height:1.6;
   -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;
@@ -104,9 +104,10 @@ h2 .n{font-family:var(--mono); font-weight:500; font-size:13px; letter-spacing:.
 @media (max-width:640px){ .grid2,.grid3,.lanes{grid-template-columns:1fr} .rung{grid-template-columns:1fr; gap:4px} .head-top{flex-direction:column-reverse} .theme{align-self:flex-end} }
 @media print{ :root,:root[data-theme]{--bg:#fff;--panel:#fff;--panel2:#f4f4f4;--ink:#111;--dim:#555;--line:#ccc;color-scheme:only light} body{background:#fff} .theme{display:none} }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
-<main class="wrap"><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="bypass" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
+<main class="wrap"><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="bypass" style="position:relative;overflow:hidden;border-radius:14px;background:#021722;height:clamp(116px,21vw,236px);margin:0"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
   <header class="head">
     <div class="head-top">
       <div>
@@ -280,6 +281,7 @@ lost per year            = bypassed minutes a day × 365 × lost per minute</div
 })();
 </script>
 <script src="/line.js" data-l="twin ring drift" defer></script>
+<script src="/land.js" defer></script>
 <script src="/visits.js" defer></script>
 </body>
 </html>

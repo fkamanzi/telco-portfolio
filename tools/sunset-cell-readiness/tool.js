@@ -4,14 +4,14 @@
   const nS = (n, e) => (String(n) === "1" ? "" : e || "s");
   const H = 3600000, DAY = 86400000;
   const ST = {
-    w1: { t: "Wave 1", c: "var(--green)", x: "#1A7F37", p: "green", o: 1, g: "wave" },
-    w2: { t: "Wave 2", c: "var(--purple)", x: "#6941C6", p: "purple", o: 2, g: "wave" },
-    w3: { t: "Wave 3", c: "var(--blue)", x: "#2E6FD8", p: "navy", o: 3, g: "wave" },
+    w1: { t: "Wave 1", c: "var(--green)", x: "#0B7F4B", p: "green", o: 1, g: "wave" },
+    w2: { t: "Wave 2", c: "var(--purple)", x: "#027172", p: "purple", o: 2, g: "wave" },
+    w3: { t: "Wave 3", c: "var(--blue)", x: "#0B7EAC", p: "navy", o: 3, g: "wave" },
     m2m: { t: "Risk: machines", s: "machines", c: "var(--red)", x: "#C8322C", p: "red", o: 4, g: "risk" },
     users: { t: "Risk: users", s: "users", c: "var(--red)", x: "#C8322C", p: "red", o: 5, g: "risk" },
     unk: { t: "Risk: unknown devices", s: "unknown devices", c: "var(--red)", x: "#C8322C", p: "red", o: 6, g: "risk" },
-    cov: { t: "Hold: 4G coverage", s: "4G coverage", c: "var(--amber)", x: "#C97A08", p: "amber", o: 7, g: "hold" },
-    volte: { t: "Hold: VoLTE", s: "VoLTE", c: "var(--amber)", x: "#C97A08", p: "amber", o: 8, g: "hold" },
+    cov: { t: "Hold: 4G coverage", s: "4G coverage", c: "var(--amber)", x: "#B0890A", p: "amber", o: 7, g: "hold" },
+    volte: { t: "Hold: VoLTE", s: "VoLTE", c: "var(--amber)", x: "#B0890A", p: "amber", o: 8, g: "hold" },
     nocov: { t: "Off the list: no coverage data", s: "no coverage data", c: "var(--muted)", x: "#5B6573", p: "gray", o: 9, g: "off" },
     nopm: { t: "Off the list: no traffic data", s: "no traffic data", c: "var(--muted)", x: "#5B6573", p: "gray", o: 10, g: "off" },
   };

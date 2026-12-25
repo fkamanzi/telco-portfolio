@@ -822,8 +822,8 @@ TK.htmlReport = (rep, imgs) => {
   }
   const meta = (rep.meta || []).map(([k, v]) => `<tr><th>${e(k)}</th><td>${e(v)}</td></tr>`).join("");
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(rep.title)}</title><style>
-:root{--bg:#F6F4EF;--fg:#1A1F26;--navy:#0E2A47;--teal:#05878C;--line:#D0D5DD;--muted:#5B6573;--red:#B42318;--amber:#B54708;--green:#1A7F37}
-@media (prefers-color-scheme:dark){:root{--bg:#0F151C;--fg:#E7EBF0;--navy:#9CC3E8;--teal:#4CC5C9;--line:#2C3845;--muted:#9AA6B4;--red:#F97066;--amber:#FDB022;--green:#47CD89;color-scheme:dark}}
+:root{--bg:#F6F4EF;--fg:#1A1F26;--navy:#002D42;--teal:#078691;--line:#D0D5DD;--muted:#5B6573;--red:#B42318;--amber:#896A06;--green:#0B7F4B}
+@media (prefers-color-scheme:dark){:root{--bg:#0F151C;--fg:#E7EBF0;--navy:#94C6E3;--teal:#4DC4D0;--line:#2C3845;--muted:#9AA6B4;--red:#F97066;--amber:#EDB911;--green:#47CD89;color-scheme:dark}}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 main{max-width:920px;margin:0 auto;padding:32px 20px 60px}
 header{border-bottom:3px solid var(--teal);padding-bottom:14px;margin-bottom:18px}
@@ -1839,7 +1839,7 @@ V.tree = (root, groups, o) => {
 };
 
 /* ---------- export helpers: SVG -> PNG/JPEG with resolved tokens ---------- */
-TK.EXPORT_TOKENS = { "--navy": "#1B3A2B", "--teal": "#05878C", "--red": "#C8322C", "--amber": "#C97A08", "--green": "#1A7F37", "--purple": "#6941C6", "--blue": "#2E6FD8", "--muted": "#5B6573", "--ink": "#1A1F26", "--line": "#D9DDE3", "--soft": "#ECEEF1", "--surface": "#FFFFFF", "--focus": "#FDECEC", "--bandfill": "#E7F4F4", "--mapbg": "#F3F5F7", "--bg": "#FFFFFF", "--panel": "#FFFFFF", "--panel2": "#FAFAF7", "--chip": "#ECEEF1", "--on": "#FFFFFF", "--accent": "#0E7490", "--font-display": "Arial, Helvetica, sans-serif", "--font-mono": "Arial, Helvetica, sans-serif", "--font-ui": "Arial, Helvetica, sans-serif" };
+TK.EXPORT_TOKENS = { "--navy": "#1B3A2B", "--teal": "#078691", "--red": "#C8322C", "--amber": "#B0890A", "--green": "#0B7F4B", "--purple": "#027172", "--blue": "#0B7EAC", "--muted": "#5B6573", "--ink": "#1A1F26", "--line": "#D9DDE3", "--soft": "#ECEEF1", "--surface": "#FFFFFF", "--focus": "#FDECEC", "--bandfill": "#E7F4F4", "--mapbg": "#F3F5F7", "--bg": "#FFFFFF", "--panel": "#FFFFFF", "--panel2": "#FAFAF7", "--chip": "#ECEEF1", "--on": "#FFFFFF", "--accent": "#006C9B", "--font-display": "Arial, Helvetica, sans-serif", "--font-mono": "Arial, Helvetica, sans-serif", "--font-ui": "Arial, Helvetica, sans-serif" };
 TK.resolveSvg = (svg) => {
   let s = svg.replace(/var\((--[\w-]+)\)/g, (m, k) => TK.EXPORT_TOKENS[k] || "#555");
   s = s.replace(/color-mix\(in srgb,\s*(#[0-9A-Fa-f]{6})\s+(\d+)%,\s*(#[0-9A-Fa-f]{6})\)/g, (m, a, p, b) => {
@@ -2775,7 +2775,7 @@ TK.geo.rx = (cell, lat, lon, o) => {
 };
 /* KML */
 TK.geo.kml = (name, o) => {
-  const esc = TK.xmlEsc; const col = (hex, a) => { const h = String(hex || "#05878C").replace("#", ""); return (a || "cc") + h.slice(4, 6) + h.slice(2, 4) + h.slice(0, 2); };
+  const esc = TK.xmlEsc; const col = (hex, a) => { const h = String(hex || "#078691").replace("#", ""); return (a || "cc") + h.slice(4, 6) + h.slice(2, 4) + h.slice(0, 2); };
   let k = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${esc(name)}</name><description>Made with SAANO tools</description>\n`;
   (o.styles || []).forEach((s) => (k += `<Style id="${s.id}"><IconStyle><color>${col(s.color)}</color><scale>${s.scale || 0.8}</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/shaded_dot.png</href></Icon></IconStyle><LineStyle><color>${col(s.color)}</color><width>${s.width || 2}</width></LineStyle><PolyStyle><color>${col(s.color, "99")}</color><outline>0</outline></PolyStyle></Style>\n`));
   (o.points || []).forEach((p) => (k += `<Placemark><name>${esc(p.name || "")}</name>${p.desc ? `<description>${esc(p.desc)}</description>` : ""}${p.style ? `<styleUrl>#${p.style}</styleUrl>` : ""}<Point><coordinates>${p.lon},${p.lat},0</coordinates></Point></Placemark>\n`));
@@ -2787,7 +2787,7 @@ TK.geo.square = (lat, lon, sizeM) => { const P = TK.geo.proj(lat, lon); const h 
 TK.geo.sector = (lat, lon, az, bw, rKm, n) => { const pts = [[lat, lon]]; const N = n || 12; for (let i = 0; i <= N; i++) { const a = ((az - bw / 2 + (bw * i) / N) * Math.PI) / 180; pts.push([lat + (rKm / 110.574) * Math.cos(a), lon + (rKm / (111.32 * Math.cos((lat * Math.PI) / 180))) * Math.sin(a)]); } return pts; };
 /* RSRP colour ramp by user thresholds [good, fair, weak] */
 TK.geo.rampColor = (v, th) => (!Number.isFinite(v) ? "var(--muted)" : v >= th[0] ? "var(--green)" : v >= th[1] ? "var(--teal)" : v >= th[2] ? "var(--amber)" : "var(--red)");
-TK.geo.rampHex = (v, th) => (!Number.isFinite(v) ? "#8A94A3" : v >= th[0] ? "#1A7F37" : v >= th[1] ? "#05878C" : v >= th[2] ? "#C97A08" : "#C8322C");
+TK.geo.rampHex = (v, th) => (!Number.isFinite(v) ? "#8A94A3" : v >= th[0] ? "#0B7F4B" : v >= th[1] ? "#078691" : v >= th[2] ? "#B0890A" : "#C8322C");
 /* sample sites around a centre */
 TK.geo.sampleSites = (lat0, lon0, n, seed) => {
   const r = TK.rng(seed || 3); const sites = []; const P = TK.geo.proj(lat0, lon0);

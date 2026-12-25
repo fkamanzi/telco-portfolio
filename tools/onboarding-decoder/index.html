@@ -15,21 +15,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0E1512; --panel:#14201B; --panel2:#0B130F; --ink:#E8F0EA; --dim:#8BA596; --line:#27372F;
-  --grid:rgba(190,242,100,.07); --accent:#BEF264; --accent2:#A3E635; --warn:#F2B134; --bad:#FF6B5E; --good:#39D98A;
+  --bg:#06181B; --panel:#0E262A; --panel2:#0A1E22; --ink:#EFF7F2; --dim:#B9CEC7; --line:#2E565B;
+  --grid:rgba(178,244,120,.07); --accent:#B2F478; --accent2:#A3E468; --warn:#FAD201; --bad:#FF8A73; --good:#6FD19B;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
 }
 @media all{
   :root:not([data-theme="dark"]){
-    --bg:#FCF9EE; --panel:#FFFFFF; --panel2:#FDFBF4; --ink:#102018; --dim:#5A6E62; --line:#E6DEC8;
-    --grid:rgba(140,108,20,.06); --accent:#4D7C0F; --accent2:#3F6212; --warn:#98660A; --bad:#C23A2E; --good:#127F4E;
+    --bg:#FFFDF6; --panel:#FFFFFF; --panel2:#F7FAF9; --ink:#0C2018; --dim:#3B4F46; --line:#C3D4D2;
+    --grid:rgba(133,112,21,.06); --accent:#4D7C0F; --accent2:#3F6212; --warn:#806700; --bad:#B4321F; --good:#20603D;
     color-scheme:only light;
   }
 }
 :root[data-theme="light"]{
-  --bg:#FCF9EE; --panel:#FFFFFF; --panel2:#FDFBF4; --ink:#102018; --dim:#5A6E62; --line:#E6DEC8;
-  --grid:rgba(140,108,20,.06); --accent:#4D7C0F; --accent2:#3F6212; --warn:#98660A; --bad:#C23A2E; --good:#127F4E;
+  --bg:#FFFDF6; --panel:#FFFFFF; --panel2:#F7FAF9; --ink:#0C2018; --dim:#3B4F46; --line:#C3D4D2;
+  --grid:rgba(133,112,21,.06); --accent:#4D7C0F; --accent2:#3F6212; --warn:#806700; --bad:#B4321F; --good:#20603D;
   color-scheme:only light;
 }
 *{box-sizing:border-box}
@@ -127,7 +127,7 @@ body{
 .gate{margin-top:16px; border:1.5px solid var(--accent); background:var(--panel); padding:20px 16px; text-align:center}
 .gate h2{font-family:"Archivo",sans-serif; font-stretch:125%; font-size:19px; margin:0 0 6px}
 .gate p{margin:0 auto 14px; font-size:14.5px; color:var(--dim); max-width:48ch}
-.gate .btn{background:var(--accent); border-color:var(--accent); color:#06140D; text-decoration:none; display:inline-block}
+.gate .btn{background:var(--accent); border-color:var(--accent); color:#04161A; text-decoration:none; display:inline-block}
 
 .foot{margin-top:20px; font-family:var(--mono); font-size:11px; color:var(--dim); line-height:1.7}
 .err{color:var(--bad); font-family:var(--mono); font-size:12.5px; margin-top:10px}
@@ -233,9 +233,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .fl-bad{color:var(--bad)} .fl-warn{color:var(--warn)} .fl-info{color:var(--dim)}
 @media (max-width:560px){ .loop{grid-template-columns:repeat(2,1fr)} .kv{grid-template-columns:1fr} .kv dt{margin-top:6px} }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
-<main class="wrap"><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="onboarding" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
+<main class="wrap"><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="onboarding" style="position:relative;overflow:hidden;border-radius:14px;background:#021722;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
   <header class="head">
     <div class="head-top">
       <div>
@@ -1187,6 +1188,7 @@ G.init();
 
 <script src="/ep/ep.js" defer></script>
 <script src="/line.js" data-l="arc sim burst" defer></script>
+<script src="/land.js" defer></script>
 <script src="/visits.js" defer></script>
 </body>
 </html>
