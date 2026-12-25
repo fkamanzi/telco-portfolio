@@ -45,7 +45,7 @@
   }
   const RANK = { none: 0, "one weak": 1, "weak only": 2, thin: 3 };
   const ST = { none: ["nothing", "red"], "one weak": ["one weak item", "amber"], "weak only": ["weak items only", "amber"], thin: ["not deep enough", "navy"], covered: ["covered", "green"], over: ["more than needed", "purple"] };
-  const fillOf = (c) => ({ none: "var(--red)", "one weak": "var(--amber)", "weak only": "color-mix(in srgb, var(--amber) 55%, var(--surface))", thin: "color-mix(in srgb, var(--green) 32%, var(--surface))", covered: "color-mix(in srgb, var(--green) 72%, var(--surface))", over: "var(--purple)" })[c.state];
+  const fillOf = (c) => ({ none: "var(--red)", "one weak": "var(--amber)", "weak only": "color-mix(in srgb, var(--amber) 55%, var(--surface))", thin: "color-mix(in srgb, var(--green) 32%, var(--surface))", covered: "color-mix(in srgb, var(--green) 84%, var(--surface))", over: "var(--purple)" })[c.state];
   /* own picture: every clause a tile, chapter by chapter; the figure is its depth */
   function wall(res, sel) {
     const w = 840, L = 118, most = Math.max(...res.chapters.map((x) => x[1].length)), cw = TK.clamp((w - L) / most, 54, 96), ch = 46, per = Math.max(1, Math.floor((w - L) / cw + 1e-9)); let y = 0, s = "";
