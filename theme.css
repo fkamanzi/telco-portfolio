@@ -19,7 +19,7 @@ html .btn.wa{background:#20603D;color:#fff}
 html .btn.ghost,html .btn.small,html input:not([type=range]):not([type=file]):not([type=checkbox]):not([type=radio]),html select,html textarea{border-color:#6B8783}
 :root[data-theme="dark"] .btn.ghost,:root[data-theme="dark"] .btn.small,:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{border-color:#7FA09B}
 
-html .sev.serious i{color:#0b0b0b} html .dirtag.UL{background:#00648B} html .dirtag.DL{background:#A33F16}
+html .sev.serious i,html[data-theme=dark] .sev.info i{color:#0b0b0b} html input{max-width:100%} html .dirtag.UL{background:#00648B} html .dirtag.DL{background:#A33F16}
 
 html .btn.btn.btn.btn:disabled{opacity:1;background:#E6ECE8;color:#40524A;border-color:#8FA398;box-shadow:none}
 html[data-theme=dark] .btn.btn.btn.btn:disabled{background:#1C383C;color:#BFD0C9;border-color:#55706B}

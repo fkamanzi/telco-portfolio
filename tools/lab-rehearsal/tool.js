@@ -629,7 +629,7 @@ TK.docs.defs = function (doc) {
       s += `<text x="${w - 14}" y="${y + 36}" text-anchor="end" class="vtag" fill="${col}">${c.lab || (c.s === "plan" ? "TO RUN" : c.s.toUpperCase())}</text>`;
     });
     const vy = T + n * rh + 4, vc = res.verdict.go ? "var(--green)" : res.verdict.cond ? "var(--amber)" : res.planned ? "var(--navy)" : "var(--red)";
-    s += `<rect x="0" y="${vy}" width="${w}" height="56" rx="12" fill="${vc}"/><text x="${w / 2}" y="${vy + 25}" text-anchor="middle" class="vbig">${TK.esc(res.verdict.t)}</text><text x="${w / 2}" y="${vy + 44}" text-anchor="middle" class="vs" fill="#FFFFFF">${TK.esc(TK.viz.clip(res.verdict.d, 110))}</text>`;
+    s += `<rect x="0" y="${vy}" width="${w}" height="56" rx="12" fill="${vc}"/><text x="${w / 2}" y="${vy + 25}" text-anchor="middle" class="vbig">${TK.esc(res.verdict.t)}</text><text x="${w / 2}" y="${vy + 44}" text-anchor="middle" class="vs" fill="var(--surface)">${TK.esc(TK.viz.clip(res.verdict.d, 110))}</text>`;
     return TK.viz.svg(w, h, s);
   }
   function chartSvg(res) {
