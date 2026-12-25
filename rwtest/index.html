@@ -11,6 +11,6 @@ for(const p of ps)for(const w of ws)for(const y of ys){const c=document.createEl
  else{f.src=p;await new Promise(r=>{f.onload=r;setTimeout(r,15000)});}
  try{f.contentWindow.addEventListener('error',e=>err.push(e.message))}catch(e){}
  await (async()=>{await new Promise(r=>setTimeout(r,500));const d=f.contentDocument,W=f.contentWindow,e=d.documentElement;let Y=y;if(/^[.#]/.test(y)){const el=d.querySelector(y);Y=el?el.getBoundingClientRect().top+W.scrollY-60:0}else if(y=='end')Y=1e7;e.style.scrollBehavior='auto';W.scrollTo(0,+Y);await new Promise(r=>setTimeout(r,2600));
- W.requestAnimationFrame=()=>0;out.push(`${p} w${w} y${y}: wall=${e.getAttribute('data-wall-on')} docW=${e.scrollWidth}/${e.clientWidth} docH=${e.scrollHeight} ${W.FAIL||''} err=${err.join('|')}`);o.textContent=out.sort().join('\n')+(out.length==ps.length*ws.length*ys.length?'\nDONE':'')})();
+ W.requestAnimationFrame=()=>0;out.push(`${p} w${w} y${y}: wall=${e.getAttribute('data-wall-on')} docW=${e.scrollWidth}/${e.clientWidth} docH=${e.scrollHeight} ${e.scrollWidth>e.clientWidth?'WIDE '+[...d.body.querySelectorAll('*')].filter(x=>{const r=x.getBoundingClientRect();return r.width&&r.right>e.clientWidth+1&&getComputedStyle(x).position!='fixed'}).slice(0,6).map(x=>x.tagName+'.'+x.className+'#'+x.id+' '+Math.round(x.getBoundingClientRect().right)).join(', '):''} err=${err.join('|')}`);o.textContent=out.sort().join('\n')+(out.length==ps.length*ws.length*ys.length?'\nDONE':'')})();
 }})();
 </script></html>

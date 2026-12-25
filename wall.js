@@ -105,12 +105,16 @@
     if (at) { var a = D.querySelectorAll(at); for (var i = 1; i < walls.length && i <= a.length; i++) edges.push((a[i - 1].getBoundingClientRect().top + sy) * PAR + vh * (1 - PAR) / 2); }
   }
   var PAR = still ? 1 : .62, ramp, near;
+  var keep = new Float32Array(GX * GY), one = new Float32Array(64);
+  function pass(g, r, step, len, rows, low) { for (var j = 0, i, k, b; j < rows; j++) { var o = step === 1 ? j * len : j; for (i = 0; i < len; i++) { b = low ? 9 : -9; for (k = Math.max(0, i - r); k <= i + r && k < len; k++) { var v = g[o + k * step]; if (low ? v < b : v > b) b = v; } one[i] = b; } for (i = 0; i < len; i++) g[o + i * step] = one[i]; } }
   function aim(dy) { /* how high the ridges should stand in each cell of a coarse grid */
     ramp = vw < 700 ? 38 : 84; near = vw < 700 ? 8 : 18; var cx = vw / GX, cy = vh / GY, sy = scrollY, i, j, k, n = 0, live = [];
     for (k = 0; k < rects.length; k += 4) if (rects[k + 3] - sy > -140 && rects[k + 1] - sy < vh + 140) live.push(rects[k], rects[k + 1] - sy + Math.min(0, -dy * 3), rects[k + 2], rects[k + 3] - sy + Math.max(0, -dy * 3));
     for (j = 0; j < GY; j++) for (i = 0; i < GX; i++, n++) { var x = (i + .5) * cx, y = (j + .5) * cy, m = 1e6;
       for (k = 0; k < live.length; k += 4) { var a = Math.max(live[k] - x, x - live[k + 2], 0), b = Math.max(live[k + 1] - y, y - live[k + 3], 0), d = a * a + b * b; if (d < m) { m = d; if (!d) break; } }
       m = Math.max(0, Math.min(1, (Math.sqrt(m) - near) / ramp)); goal[n] = m * m * (3 - 2 * m); }
+    var w = vw < 700 ? 13 : 36, rx = Math.ceil(w / cx), ry = Math.ceil(w / cy); /* scraps too small to read as wall go flat */
+    keep.set(goal); pass(keep, rx, 1, GX, GY, 1); pass(keep, ry, GX, GY, GX, 1); pass(keep, rx, 1, GX, GY, 0); pass(keep, ry, GX, GY, GX, 0); for (n = 0; n < goal.length; n++) if (keep[n] < goal[n]) goal[n] = keep[n];
   }
   function ease(f) { for (var n = 0, d; n < goal.length; n++) { d = goal[n] - now[n]; now[n] += d * (f ? 1 : d < 0 ? .34 : .07); bytes[n] = now[n] * 255; } }
 
