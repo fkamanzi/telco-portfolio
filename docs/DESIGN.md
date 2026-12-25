@@ -4,6 +4,8 @@
 
 - Light by default for everyone, on warm white. Dark is a choice the visitor makes, kept on their device under `saano_theme`.
 - Colours come from the variables at the top of each page (`--bg`, `--panel`, `--ink`, `--dim`, `--line`, `--accent`). Use those, not new hex values, and set both the light and the dark value.
+- The palette is Rwanda's flag: blue `#00A1DE`, yellow `#FAD201`, green `#20603D`, with darker blues and golds for text. Colours only: never the flag itself, its sun, or its stripe order. Red is kept for faults.
+- `/wall.js` draws a moving imigongo wall behind every page, a different one for each address, and lays it flat under text. `/theme.css` loads last and holds the openings and main buttons. A new page needs both. `data-wall="flat"` keeps the wall flat under an element.
 - Text is Archivo; labels and figures use the `--mono` stack.
 - Each tool and each subject page has its own layout and accent. Don't turn them into one template, and don't copy a neighbour's layout for a new page.
 
