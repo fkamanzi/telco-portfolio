@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#0E7490;--ad:#35D3EC}.inp p,.about li{overflow-wrap:anywhere}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Cluster Health Gate","url":"https://saano-io.pages.dev/tools/cluster-health-gate/","description":"Paste the saved output of kubectl get nodes, get pods and top nodes to get a go or no-go before a cluster change, with every blocker named.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="cluster-health-gate" data-code="CLD-03" data-name="Cluster Health Gate" data-accent="#0E7490" data-layout="board" data-tiles="dot" data-type="wide">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cld">Telco cloud</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">CLD-03 · Telco cloud</p>
 <h1><span>SAANO</span> Cluster Health Gate</h1><p class="val">Reads the output of four kubectl commands and answers one question before a change: go or no-go, with every node and pod that stands in the way.</p><p class="who">For whoever opens the maintenance window on a Kubernetes cluster.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Do Not Travel Yet</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Save the printed output of each command to a text file and load it. Set the limits your change process allows.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the output</b><span></span></li><li><b>Check the nodes</b><span></span></li><li><b>Check the pods</b><span></span></li><li><b>Open or close the gate</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Node use and images are optional; their checks then read not checked and do not open the gate for you.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="lines" data-in="flip" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on Cluster Health Gate <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Do Not Travel Yet</h2><p class="pr-p">The contractor’s team leaves home only when the system is ready for them.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The team drives through the night and finds the system unhealthy. With Do Not Travel Yet: A light checks the platform hours before. Red means nobody leaves home."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><dl class="pr-f"><div><dt>Who pays</dt><dd>Operators and contractors, a fee per visit</dd></div><div><dt>First test</dt><dd>Apply the light to 20 past visits and count wasted trips.</dd></div><div><dt>To settle first</dt><dd>Green hours earlier does not prove health at work time; repeat the check at the start.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Do%20Not%20Travel%20Yet." target="_blank" rel="noopener">Ask for the first test</a></p></div><div class="pr-foot"><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The team drives through the night and finds the system unhealthy.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Do Not Travel Yet</b><span>A simple light checks the platform hours before. Red means do not travel, and the rule says who pays for the lost trip.</span></button></div></div></div><script type="application/json">{"s": "@road;van -2.3 2.1 x=-2.3>-2.9 y=1.1 c=paper b=?>x;light 0 0 s=1.6 n=.9>.05 b=->clock;rack 2.1 -2.3 s=1.2 on=.3 b=!>!;eng -0.2 2.6 b=moon>v;house -2.6 -0.2;coins 2.1 2.1 n=.7>.1;~2>1 dot w=b c=bad"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Nodes:</b> The printed table with its header line</li><li><b>Pods:</b> The printed table with its header line</li><li><b>Node use (optional):</b> The printed table; needed for pressure and for the room to lose a node</li><li><b>Images (optional):</b> The printed table; finds a half-finished upgrade</li><li><b>Your settings:</b> nodes not ready, at most, unhealthy pods, at most, waiting pods, at most, restarts that matter, restarted within, node cpu, at most, node memory, at most</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Go no go record (PDF, DOCX):</b> The decision, every check with its limit, the rack picture and the pods to clear, for the change ticket.</li><li><b>Pods to clear (CSV, XLSX):</b> Pod, state, restarts, node and next step; the workbook adds the checks.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="beat grid drift" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

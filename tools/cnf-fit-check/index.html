@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#1D5F9E;--ad:#7FC0FF}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO CNF Fit Check","url":"https://saano-io.pages.dev/tools/cnf-fit-check/","description":"Check whether 5G core pods fit your worker nodes by CPU, memory, huge pages, SR-IOV and anti-affinity, with every worker lost in turn.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="cnf-fit-check" data-code="INT-08" data-name="CNF Fit Check" data-accent="#1D5F9E" data-layout="cockpit" data-tiles="cap" data-type="cond">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-int">Core integration</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">INT-08 · Core integration</p>
 <h1><span>SAANO</span> CNF Fit Check</h1><p class="val">Places the pods of a cloud-native core on your worker nodes by CPU, memory, huge pages, SR-IOV functions and spreading rules, and shows what does not fit, also when one worker is lost.</p><p class="who">For teams who size or accept a cluster for 5G core or IMS functions.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Fit Letter</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load what each workload asks for and what each worker can give. The largest pods are placed first, each on an allowed worker. Eight orders are tried, and the one that leaves the fewest pods out is kept. The same is then done again without each worker in turn.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read pods and workers</b><span></span></li><li><b>Place every pod</b><span></span></li><li><b>Lose each worker in turn</b><span></span></li><li><b>Look for wasted room</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Huge pages, SR-IOV and pool columns may be left out when nothing asks for them. CPU, memory and replicas are needed.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="track" data-in="flip" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The software is paid for, and then it does not fit the buyer’s servers. With Fit Letter: Needs and servers are compared before the contract, and a letter says it fits or what is missing."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><p class="pr-top">Product built on CNF Fit Check <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Fit Letter</h2><p class="pr-p">A software seller proves that its product will fit the buyer’s cloud, before the contract.</p><div class="pr-st" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The software is paid for, and then it does not fit the buyer’s servers.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Fit Letter</b><span>The service compares the seller’s needs with the buyer’s real cloud and issues a letter saying it fits, or what is missing.</span></button></div></div><div class="pr-foot"><dl class="pr-f"><div><dt>Who pays</dt><dd>Software sellers and operators, a fee per letter</dd></div><div><dt>First test</dt><dd>Write letters for three products already installed and compare with reality.</dd></div><div><dt>To settle first</dt><dd>A paper comparison cannot prove performance under load; the letter must state it covers declared requirements only.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Fit%20Letter." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@table;puzzle 0 0 s=1.7 n=0>1 b=?>v;cloud 2.1 -2.3 z=.3 s=1.2;crate -2.3 2.1 s=1 n=1;letter 2.1 2.1 n=0>1 v=0>1 s=1.3;doc -2.6 -0.2 k=list n=.4>1;doc -0.2 -2.6 k=list n=.4>1;man -0.2 2.6 c=roof b=?>-;~4>0 doc w=b;~5>0 doc w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Pod requests:</b> workload, replicas, cpu (cores or 500m), memory (32Gi), hugepages, sriov, spread (yes when replicas must sit on different workers), pool</li><li><b>Worker nodes:</b> worker, cpu, memory, hugepages, sriov, pool</li><li><b>Your settings:</b> kept free on each worker</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Cluster fit report (PDF, DOCX):</b> The racks with all workers up and in the worst loss, what is left out and the totals.</li><li><b>Placement (XLSX, CSV):</b> Each pod with its worker, and each worker with what is left.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="step page bunch" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#8A3D7C;--ad:#F09BE0}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO SMS Paging Path","url":"https://saano-io.pages.dev/tools/sms-paging-path/","description":"Works out what each SMS path (5G NAS, SGs, IMS and MAP) costs in cell pages for every message delivered, and finds messages for which two paths paged the same phone at once. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="sms-paging-path" data-code="PGS-04" data-name="SMS Paging Path" data-accent="#8A3D7C" data-layout="hero" data-tiles="rows" data-type="black">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-pgs">Paging</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <div class="stage"><header class="head"><p class="code">PGS-04 · Paging</p>
 <h1><span>SAANO</span> SMS Paging Path</h1><p class="val">Works out what each SMS path (5G NAS, SGs, IMS and MAP) costs in cell pages for every message delivered, and finds messages for which two paths paged the same phone at once.</p><p class="who">For messaging and core teams that run several SMS paths side by side.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Best Road for Login Codes</a></nav></header>
 <div id="lead"></div></div>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load a log with one row per delivery try. The number of pages is multiplied by the cells they were sent in, so a message found in one cell and a message searched in a hundred are not counted alike.</p>
@@ -37,6 +37,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the tries</b><span></span></li><li><b>Price each path</b><span></span></li><li><b>Find double paging</b><span></span></li><li><b>Rank the paths</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A row without pages or cells is left out and counted. A path with no delivered message has no price and is shown without one.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="track" data-in="hold" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The login code takes any road and arrives after it has expired. With Best Road for Login Codes: Each path is measured, and the code takes the one that works best in that area."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><p class="pr-top">Product built on SMS Paging Path <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Best Road for Login Codes</h2><p class="pr-p">Each login code takes the path that has worked best for phones in that area.</p><div class="pr-ctl"><button type="button">Press and hold to see today</button></div><div class="pr-st" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The login code takes any road and arrives after it has expired.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Best Road for Login Codes</b><span>The service measures each path and chooses the best for codes that expire in a minute.</span></button></div></div><div class="pr-foot"><dl class="pr-f"><div><dt>Who pays</dt><dd>Banks and app companies, a price per delivered code</dd></div><div><dt>First test</dt><dd>Compare paths in five areas for a week.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Best%20Road%20for%20Login%20Codes." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@cross;bank -2.3 2.1 s=1;phone 2.1 -2.3 k=sign:?>txt:4821 s=1.3 b=clock>v;rack -2.2 -2.2 s=1 b=x>-;rack 0 0 s=1.1 b=?>v;rack 2.1 2.1 s=1 b=x>-;sand 2.6 -0.2 n=.3>.6 s=.9;~0>2 sms w=a c=bad;~2>1 stop w=a c=bad;~0>3 sms w=b c=good;~3>1 sms w=b c=good;~0>4 sms w=a c=bad"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Delivery log:</b> CSV or Excel: time, message_id, path, pages (0 when the phone was already connected), cells_per_page, result</li><li><b>Your settings:</b> double paging window</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>SMS paging cost report (PDF, DOCX):</b> The price of each path, the mix and the double paging, for the routing decision.</li><li><b>SMS path table (CSV, XLSX):</b> The same figures as a table, path by path.</li></ul></div>
@@ -54,5 +55,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="arc bars burst" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

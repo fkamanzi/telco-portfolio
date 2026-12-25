@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#96304B;--ad:#FF9DB4}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Uplink Experience Guard","url":"https://saano-io.pages.dev/tools/uplink-experience-guard/","description":"Find cells where video calls and live uploads miss the uplink rate they need, split into phones at full power and full cells, with an order of fixes.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="uplink-experience-guard" data-code="AIR-05" data-name="Uplink Experience Guard" data-accent="#96304B" data-layout="ledger" data-tiles="cap" data-type="cond">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-air">Network automation</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">AIR-05 · Network automation</p>
 <h1><span>SAANO</span> Uplink Experience Guard</h1><p class="val">Finds the cells where video calls and live uploads fall below the rate they need, and says whether the phones ran out of power or the cell ran out of room.</p><p class="who">For radio optimisation and customer experience teams.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Sign Language Lane</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load samples of users who were sending, plus the rate each service needs. Power headroom and cell load decide the cause of every low sample.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the samples</b><span></span></li><li><b>Hold them to the need</b><span></span></li><li><b>Tell the cause</b><span></span></li><li><b>Order the fixes</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Power headroom and load are both required, since without them no cause can be named. Without the buffer column, pauses in the sending count as low.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="post" data-in="flip" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: In a video call the hands blur, and a signed sentence is lost. With Sign Language Lane: What you send is protected during the call, with a guarded upload and delay target."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><p class="pr-top">Product built on Uplink Experience Guard <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Sign Language Lane</h2><p class="pr-p">Video calls in sign language get protected sending quality, because hands cannot be blurred.</p><dl class="pr-f"><div><dt>Who pays</dt><dd>Public services and disability funds, a sponsored plan</dd></div><div><dt>First test</dt><dd>Test with ten signers and ask them to rate understanding with and without the lane.</dd></div><div><dt>To settle first</dt><dd>Registration reveals disability; paid priority may conflict with net-neutrality rules; radio quality cannot be fully guaranteed.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Sign%20Language%20Lane." target="_blank" rel="noopener">Ask for the first test</a></p></div><div class="pr-foot"><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>In a video call the hands blur, and a signed sentence is lost.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Sign Language Lane</b><span>Registered users get a guarded upload and delay target during calls, and the setting is checked for each supported app.</span></button></div></div></div><script type="application/json">{"s": "@street;phone -1.2 1.1 s=1.7 k=sign:x>sign:eye n=1 b=down>v;phone 1.1 -1.2 s=1.7 k=sign:eye n=1;man -2.3 2.1 c=pink b=!>heart;man 2.1 -2.3 c=teal;mast -2.2 -2.2 s=1.1;shield 2.1 2.1 v=0>1 k=up s=1.1;~0>1 dot w=a q=1 c=steel;~0>1 dot w=b q=6 c=good"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Uplink user samples:</b> CSV or Excel, one row per equal period: time, cell, user, service, ul_mbps, power_headroom_db, cell_ul_load_pct; buffer_kb if present</li><li><b>Needed rates:</b> CSV or Excel: service, needed_mbps</li><li><b>Your settings:</b> full power at or below, cell full from, low time you accept</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Uplink fix list (XLSX, CSV):</b> Cells in order with cause, first action and how much each one solves; masked users in the workbook.</li><li><b>Uplink experience report (PDF, DOCX):</b> Both pictures and the ordered list for the radio meeting.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="zig dash fall" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

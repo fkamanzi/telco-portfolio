@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#0E7490;--ad:#35D3EC}@media(max-width:640px){.vizbox svg.viz{min-width:800px}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Delivery Timer Collision","url":"https://saano-io.pages.dev/tools/delivery-timer-collision/","description":"Compare SMSC, MSC, MME, SMSF, IMS and phone SMS timers on one time line. Find waits that end too early and retries that cause duplicate messages.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="delivery-timer-collision" data-code="SMS-01" data-name="Delivery Timer Collision" data-accent="#0E7490" data-layout="rail" data-tiles="boxed" data-type="plain">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-sms">Messaging</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">SMS-01 · Messaging</p>
 <h1><span>SAANO</span> Delivery Timer Collision</h1><p class="val">Lays the waiting timers of every SMS hop on one time line and shows where the SMSC stops listening while the message can still reach the phone.</p><p class="who">For SMSC, core and interconnect engineers who chase duplicate or falsely failed messages.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Say It Once</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Each node waits for the next one. If the outer wait ends first, a delivered message is written down as failed and sent again. Load your timers; the retry schedule and an answer log make the check complete.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the timers</b><span></span></li><li><b>Compare outer and inner waits</b><span></span></li><li><b>Place the retries</b><span></span></li><li><b>Count late answers</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without a retry schedule the duplicate check is left out; without a log you get the timer check only, and the result says so.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="track" data-in="flip" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: One system gives up waiting too early, and the same alert arrives twice. With Say It Once: Waiting times on the path are aligned, and each double that still comes earns a credit."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><p class="pr-top">Product built on Delivery Timer Collision <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Say It Once</h2><p class="pr-p">Your bank alert should arrive once. If it comes twice, the sender is paid back.</p><div class="pr-st" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>One system gives up waiting too early, and the same alert arrives twice.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Say It Once</b><span>The service aligns the waiting times on the path to reduce doubles, and gives a credit for each one that still happens.</span></button></div></div><div class="pr-foot"><dl class="pr-f"><div><dt>Who pays</dt><dd>Banks and app companies, a price per message</dd></div><div><dt>First test</dt><dd>Count duplicate alerts for one bank for a week, before and after.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Say%20It%20Once." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@round;bank -2.3 2.1 s=1.1;phone 2.1 -2.3 k=chat n=1>.2 s=1.6 b=2>1;rack 0 0 s=1.1 on=1 b=back,bad>v;mast -2.2 -2.2 s=1;coins 2.1 2.1 v=0>1 n=.4 b=->back;man 2.6 0.5 c=roof b=?>v;~0>2 sms;~2>1 sms w=a q=6 c=bad;~2>1 sms w=b q=2 c=good"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Timers per hop:</b> CSV or Excel: path, level (1 is the SMSC), node, timer, seconds, starts_after_s (seconds after the SMSC sends), waits_for</li><li><b>Retry schedule (optional):</b> path, retry (1, 2, 3), wait_s counted from the moment the SMSC gives up</li><li><b>Answer log (optional):</b> path, message_ref, attempt, answer_after_s, result (delivered or failed)</li><li><b>Your settings:</b> margin for the way back, share of answers to cover</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Timer collision report (PDF, DOCX):</b> The time line, every early wait and the value to set, for the change meeting.</li><li><b>Timer change sheet (XLSX, CSV):</b> One row per path: today's wait, the wait it needs, the first retry and the measured late answers.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="saw dash fall" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

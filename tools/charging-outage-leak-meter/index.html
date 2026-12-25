@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#4B5BB5;--ad:#A6B4FF}@media(max-width:640px){.vizbox svg.viz{min-width:780px}}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Charging Outage Leak Meter","url":"https://saano-io.pages.dev/tools/charging-outage-leak-meter/","description":"Work out SMS revenue lost while online charging was down: minutes, messages sent free or refused, and the value per outage and per system.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="charging-outage-leak-meter" data-code="SMS-04" data-name="Charging Outage Leak Meter" data-accent="#4B5BB5" data-layout="band" data-tiles="rows" data-type="black">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-sms">Messaging</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">SMS-04 · Messaging</p>
 <h1><span>SAANO</span> Charging Outage Leak Meter</h1><p class="val">Works out how many SMS went out unbilled, or were refused, while online charging was down, from the outage times and your traffic curve.</p><p class="who">For revenue assurance, charging operations and the owner of the fail-over policy.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Priced Minute Contract</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">An outage at 02:00 and one at 20:00 cost very different sums. Each outage is laid over the traffic of its own minutes, and overlapping outages are never counted twice.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read outages and traffic</b><span></span></li><li><b>Lay them over each other</b><span></span></li><li><b>Count and price the messages</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Outage minutes without traffic data are listed and left out of the sum. They are never filled with an average.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="wide" data-in="hold" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on Charging Outage Leak Meter <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Priced Minute Contract</h2><p class="pr-p">The price of each minute of billing failure is agreed before the system is bought.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The billing system stops, and both sides argue about what was lost. With Priced Minute Contract: The price of each minute, by hour and season, was signed with the purchase."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><div class="pr-ctl"><button type="button">Press and hold to see today</button></div><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The billing system stops, and both sides argue about what was lost.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Priced Minute Contract</b><span>Here a table by hour and season is signed with the purchase. When the system stops, the table gives the amount with no discussion.</span></button></div><dl class="pr-f"><div><dt>Who pays</dt><dd>Operators and billing suppliers, a fee per contract</dd></div><div><dt>First test</dt><dd>Build the table for one week and apply it to a past failure.</dd></div><div><dt>To settle first</dt><dd>Amounts far above the likely loss can be treated as a penalty and be void.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Priced%20Minute%20Contract." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@hex;clock 0 0 s=1.8 n=.1>.6 on=1 c=roof;map 2.1 2.1 k=grid n=.1>1 s=.9;rack 2.1 -2.3 s=1.2 on=1>.0 b=v>x;man -2.3 2.1 c=roof b=->coin;eng -2.6 -0.2 c=warn b=->v;coins 2.6 -0.2 n=.0>.8;stamp -0.2 2.6 on=1 s=.9 c=ac;~0>5 coin w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Charging outages:</b> CSV or Excel: system, start, end, policy (free pass or block), share_pct (part of the SMS traffic it charges)</li><li><b>SMS traffic:</b> time and sms, one row per interval of any fixed length, covering the outage days</li><li><b>Your settings:</b> price of one sms, blocked sms sent later, policy if not in the file</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Charging leak report (PDF, DOCX):</b> The day strips, each outage with its loss and the policy comparison.</li><li><b>Outage loss sheet (XLSX, CSV):</b> One row per outage and one per system, for the revenue assurance ledger.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="straight bars tick" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

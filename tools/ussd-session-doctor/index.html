@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#4B5BB5;--ad:#A6B4FF}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO USSD Session Doctor","url":"https://saano-io.pages.dev/tools/ussd-session-doctor/","description":"Find the USSD menu where users drop out, tell time-outs from network faults, and set the session timer from real thinking times.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="ussd-session-doctor" data-code="VAS-02" data-name="USSD Session Doctor" data-accent="#4B5BB5" data-layout="ledger" data-tiles="tint" data-type="wide">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-vas">Value added services</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">VAS-02 · Value added services</p>
 <h1><span>SAANO</span> USSD Session Doctor</h1><p class="val">Reads the step log of your USSD code and shows at which menu people leave, whether they gave up, ran out of time or were cut by the network, and how close their thinking time is to the session timer.</p><p class="who">For USSD, mobile money and self-care product teams.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Finish It at the Agent</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Each session is followed from menu to menu. The log only needs a session number, a time, an event and the name of the menu.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the steps</b><span></span></li><li><b>Build the menu tree</b><span></span></li><li><b>See how sessions end</b><span></span></li><li><b>Thinking time and timer</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A session that ends after a reply with no next menu counts as ended by the network. One that ends on a menu with no further event is shown as a log that stops.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="plate" data-in="flip" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on USSD Session Doctor <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Finish It at the Agent</h2><p class="pr-p">If your payment menu breaks, a nearby agent can finish it with you, and you approve on your own phone.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The payment menu breaks, and the customer starts again from the first step. With Finish It at the Agent: An agent reopens the last safe step with a code, and only your own phone can approve it."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The payment menu breaks, and the customer starts again from the first step.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Finish It at the Agent</b><span>The service saves the last safe step and sends a short code. An agent enters the code and reopens that step. Only the customer’s own phone can approve, with the PIN.</span></button></div><dl class="pr-f"><div><dt>Who pays</dt><dd>Banks and mobile money companies, a fee per finished payment</dd></div><div><dt>First test</dt><dd>Offer it at three agents and count the broken payments that were finished.</dd></div><div><dt>To settle first</dt><dd>An agent must never see or type the PIN. Check the payment state first to avoid paying twice.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Finish%20It%20at%20the%20Agent." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@street;old -2.3 2.1 k=sign:x>sign:lock s=1.5 b=!>v;kiosk 2.1 -2.3 s=1.4 b=->v;man -1.5 2.8 c=roof;man 1.7 -0.9 c=ac;stairs 0 0 n=.5>1 s=1.3 b=x>v;bank -2.2 -2.2 s=.8;ticket 2.1 2.1 k=txt:Code v=0>1 s=1.1;~0>4 stop w=a;~6>1 dot w=b;~0>4 lock w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Step log:</b> CSV or Excel: session, time, event (menu shown, user reply, time-out, user cancelled, network error, completed), menu. Leave phone numbers out</li><li><b>Your settings:</b> reply timer, close to the timer from</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>USSD menu figures (XLSX, CSV):</b> Every menu with its losses and times, and every path with its result.</li><li><b>USSD session report (PDF, DOCX):</b> The menu tree, the thinking times and the menus to change first.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="zig key tick" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#8B4A12;--ad:#FFB27A}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO eSIM Download Funnel","url":"https://saano-io.pages.dev/tools/esim-download-funnel/","description":"Follows every eSIM download through its six public steps and shows at which step, on which phone model and for what reason customers end up without a profile. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="esim-download-funnel" data-code="DEC-10" data-name="eSIM Download Funnel" data-accent="#8B4A12" data-layout="board" data-tiles="rows" data-type="cond">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-dec">Quick checks</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">DEC-10 · Quick checks</p>
 <h1><span>SAANO</span> eSIM Download Funnel</h1><p class="val">Follows every eSIM download through its six public steps and shows at which step, on which phone model and for what reason customers end up without a profile.</p><p class="who">For eSIM product owners, device teams and the people who run the profile server.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: eSIM Rescue Desk</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the step log of your profile server or app. Transactions are followed from the first authentication to the notification, and tries by the same chip are put together.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the log</b><span></span></li><li><b>Follow each transaction</b><span></span></li><li><b>Find the losing step</b><span></span></li><li><b>Join the retries</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without a device column the funnel still works, but models and retries are not shown. A transaction that just stops is counted at the step it never reached.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="fold" data-in="scrub" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on eSIM Download Funnel <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">eSIM Rescue Desk</h2><p class="pr-p">Stuck while installing a travel eSIM? Someone sees the step and helps before you leave the airport.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The travel SIM stops at one step, and the traveller cannot say which. With eSIM Rescue Desk: Someone sees the step and sends the right help before the traveller leaves the airport."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-b pr-half"><label class="pr-ctl">Today <input type="range" min="0" max="100" value="100" aria-label="Move from today to the product"> With it</label><div class="pr-st" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The travel SIM stops at one step, and the traveller cannot say which.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With eSIM Rescue Desk</b><span>The service sees the step and sends the right help by airport Wi-Fi, or to a person at a desk.</span></button></div></div><div class="pr-c pr-half"><dl class="pr-f"><div><dt>Who pays</dt><dd>Travel SIM sellers and airports, a fee per rescue</dd></div><div><dt>First test</dt><dd>Help 100 travellers and compare success with those who were not helped.</dd></div><div><dt>To settle first</dt><dd>A third party cannot see installation steps without cooperation of the eSIM seller or phone maker.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20eSIM%20Rescue%20Desk." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@sea;airport -2.6 -0.2 s=.9;phone 0 0 s=1.6 k=list n=.5>1 b=!>v;man 2.1 2.1 c=roof b=?>-;bag 2.9 1.6 s=.9;plane -0.2 -2.6 z=1.3 s=1.1;desk 2.1 -2.3 v=.5>1 s=1.1;nurse 2.3 -1.1 v=0>1 b=->sms;~6>1 sms w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Download log:</b> CSV or Excel: time, transaction_id, step, result; and eid, device_model, reason when you have them</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>eSIM funnel report (PDF, DOCX):</b> The funnel, the models and the reasons, for the product or device meeting.</li><li><b>Lost downloads (CSV, XLSX):</b> Every lost transaction with its chip masked, model, step and reason.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="beat bolt bunch" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

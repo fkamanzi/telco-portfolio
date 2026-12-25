@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#96304B;--ad:#FF9DB4}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Countdown Board","url":"https://saano-io.pages.dev/tools/countdown-board/","description":"One ordered board for certificates, licences, contracts, batteries and filling counters: days left, start-by dates and trends that admit when they are unsure.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="countdown-board" data-code="PT-06" data-name="Countdown Board" data-accent="#96304B" data-layout="console" data-tiles="dot" data-type="plain">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-pt">Daily patrol</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">PT-06 · Daily patrol</p>
 <h1><span>SAANO</span> Countdown Board</h1><p class="val">Puts everything that will run out on one board, soonest first: certificates, licences, contracts and batteries by date, and filling counters by their trend.</p><p class="who">For operations managers who keep these dates in five different lists.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Auto-Order Fuse</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load your expiry dates, your counters, or both. A counter gets a straight line through its readings, and the board says when that line meets the limit and how sure that date is.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the dates</b><span></span></li><li><b>Fit the counters</b><span></span></li><li><b>Order the board</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> One of the two lists is enough. A counter with fewer than four readings gets no date and is named under the board.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="frame" data-in="flip" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The network fills up while the order for more capacity waits for a signature. With Auto-Order Fuse: The order is signed in advance and starts by itself, unless finance stops it."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-head"><p class="pr-top">Product built on Countdown Board <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Auto-Order Fuse</h2><p class="pr-p">The order for more capacity is already signed, and starts itself when a number of days remains.</p></div><div class="pr-side"><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The network fills up while the order for more capacity waits for a signature.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Auto-Order Fuse</b><span>The buyer and supplier agree on price and trigger in advance. When the countdown to full reaches, for example, 90 days, the order becomes active unless the finance director stops it.</span></button></div><dl class="pr-f"><div><dt>Who pays</dt><dd>Operators and their suppliers, a small fee per trigger</dd></div><div><dt>First test</dt><dd>Replay two years: when would the fuse have fired, and when was the real order?</dd></div><div><dt>To settle first</dt><dd>Commits money automatically; public buyers may be barred by procurement rules.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Auto-Order%20Fuse." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@round;sand 0 0 s=1.8 n=.2>.9 b=->!;dial -2.3 2.1 n=.6>.1 s=1.4;doc 2.1 -2.3 k=lines n=1 b=clock>v s=1.3;crate 2.6 -0.2 v=0>1 n=1;truck 2.1 2.1 v=0>1;button -0.2 2.6 on=1 b=?>-;mast -2.2 -2.2 s=1.1;~0>2 bolt w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Expiry dates (optional):</b> CSV or Excel: item, type, owner, expiry date, days needed to renew</li><li><b>Counters with a limit (optional):</b> One row per reading: counter, type, owner, date, value, limit. The limit may lie above or below.</li><li><b>Your settings:</b> date of the check, red within, amber within</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Countdown list (XLSX, CSV):</b> The whole board with days left, start-by dates, ranges and owners.</li><li><b>Start by dates (ICS):</b> A calendar file with one all-day entry per item on the day its renewal should start.</li><li><b>Countdown report (PDF, DOCX):</b> The board and the trends on paper, with the rows that need a decision.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="twin bolt burst" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

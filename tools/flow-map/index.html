@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#A23B1E;--ad:#FF9A78}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Flow Map","url":"https://saano-io.pages.dev/tools/flow-map/","description":"Origin-destination matrix from hashed cell events: stays, trips between zones, morning and evening flows, small groups suppressed. Runs in your browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="flow-map" data-code="CDR-01" data-name="Flow Map" data-accent="#A23B1E" data-layout="bench" data-tiles="rows" data-type="cond">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cdr">Call record analysis</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">CDR-01 · Call record analysis</p>
 <h1><span>SAANO</span> Flow Map</h1><p class="val">Turns cell events into trips between zones: who moves is never shown, only how many people go from where to where, in the morning and in the evening.</p><p class="who">For planners of transport, sites and shops who work with an operator's anonymous records.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Bus Follows the Market</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load cell events with hashed subscribers and a cell list with zones. A stay is a run of events in one zone; a change from one stay to another is a trip.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Place the events</b><span></span></li><li><b>Find the stays</b><span></span></li><li><b>Count the trips</b><span></span></li><li><b>Hold back small groups</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Events on cells that are not in the list are left out and counted. Without zones or coordinates the tool stops and names the missing column.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="post" data-in="scrub" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: On market day people travel one way and the buses run another. With Bus Follows the Market: Totals by hour show where people go, and the city opens a permit for that day."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><p class="pr-top">Product built on Flow Map <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Bus Follows the Market</h2><p class="pr-p">Temporary bus lines that appear on market days, where people really travel.</p><dl class="pr-f"><div><dt>Who pays</dt><dd>Cities and bus cooperatives, a fee per permit</dd></div><div><dt>First test</dt><dd>Compare one market day’s flows with the bus seats offered.</dd></div><div><dt>To settle first</dt><dd>Small-area totals can identify people; needs minimum group sizes and regulator approval.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Bus%20Follows%20the%20Market." target="_blank" rel="noopener">Ask for the first test</a></p></div><div class="pr-foot"><label class="pr-ctl">Today <input type="range" min="0" max="100" value="100" aria-label="Move from today to the product"> With it</label><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>On market day people travel one way and the buses run another.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Bus Follows the Market</b><span>Anonymous totals between districts show the change by hour. The city opens a short permit for that day and small bus owners apply.</span></button></div></div></div><script type="application/json">{"s": "@cross;stall 2.1 -2.3 s=1.1;stall 2.6 -0.2 c=ac;crowd -2.6 -0.2 n=1 s=.9 b=?>-;bus -2.3 2.1 v=1 c=metal;cal 2.1 2.1 n=0>1;map -0.2 2.6 k=map n=.2>1 s=.8;stall 0.4 -2.6 c=gold s=.9;~2>0 man w=a q=3;~3>0 bus w=b q=2"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Cell events:</b> CSV or Excel, one row per event: hashed subscriber, time, cell</li><li><b>Cell list with zones:</b> CSV or Excel: cell, zone, lat, lon</li><li><b>Your settings:</b> shortest stay, smallest group shown, longest unseen gap, morning starts, morning ends, evening starts, evening ends</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Flow map report (PDF, DOCX):</b> The three maps, the matrix and the largest flows, with the privacy rule written on it.</li><li><b>Origin destination table (CSV, XLSX):</b> Every shown zone pair with trips, people, time of day and both zone centres, for a mapping program.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="wave clock flow" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

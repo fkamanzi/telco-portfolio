@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#A23B1E;--ad:#FF9A78}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Experience Pulse","url":"https://saano-io.pages.dev/tools/experience-pulse/","description":"Turn outages and slow cells into people-minutes by hour and area: the pulse of a week, its worst hours and the areas that are hit again and again.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="experience-pulse" data-code="PT-10" data-name="Experience Pulse" data-accent="#A23B1E" data-layout="cockpit" data-tiles="boxed" data-type="plain">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-pt">Daily patrol</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">PT-10 · Daily patrol</p>
 <h1><span>SAANO</span> Experience Pulse</h1><p class="val">Counts what people went through: minutes without service and minutes on a slow cell, times the users who were there, hour by hour and area by area.</p><p class="who">For service quality managers who have to say who was hurt, not only what was down.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: School Hours Lost</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load outages, hourly cell speeds, or both. An outage at 03:00 in an empty quarter and one at 19:00 in the market stop looking the same.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the files</b><span></span></li><li><b>Count minutes without service</b><span></span></li><li><b>Count slow minutes</b><span></span></li><li><b>Look for repeat areas</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> One of the two files is enough. Rows without a number of users are left out and counted: a guess there would decide the whole result.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="plate" data-in="scrub" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on Experience Pulse <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">School Hours Lost</h2><p class="pr-p">Counts lesson time lost to bad network, in pupils and minutes.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The school counts as connected, and lessons stop when the network does. With School Hours Lost: Lost lesson time is counted in pupils and minutes, school by school."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><label class="pr-ctl">Today <input type="range" min="0" max="100" value="100" aria-label="Move from today to the product"> With it</label><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The school counts as connected, and lessons stop when the network does.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With School Hours Lost</b><span>The report counts how many pupils had weak service during lesson hours, and for how long. Ministries can see which connected schools are connected only on paper.</span></button></div><dl class="pr-f"><div><dt>Who pays</dt><dd>Education ministries and donors, a yearly fee per district</dd></div><div><dt>First test</dt><dd>Calculate one week for 20 connected schools and ask teachers to confirm.</dd></div><div><dt>To settle first</dt><dd>A weak signal is not proof that learning was lost.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20School%20Hours%20Lost." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@oct;school 0 0 s=1.5 on=.3>1 b=sig,bad>eye;kid -0.2 2.6;kid 0.5 3.1 c=pink;kid 1.8 2.3 c=gold;clock -2.3 2.1 n=.1>.6;board2 2.1 -2.3 k=bars n=.2>1 v=.3>1;mast -2.2 -2.2 on=.3 b=x>x;kid 2.6 1.7 c=leaf;~0>5 clock w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Cell outages (optional):</b> CSV or Excel: cell, area, start, end, users normally served at that time</li><li><b>Hourly cell speed (optional):</b> CSV or Excel: time, cell, area, user speed in Mbps, connected users</li><li><b>Your settings:</b> slow means under, a bad day for an area from, repeat area from</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Experience figures (XLSX, CSV):</b> People-minutes by area, by hour and by cell; the CSV holds the hours.</li><li><b>Experience report (PDF, DOCX):</b> The pulse, the area clock, the worst hours and the repeat areas, for the weekly service meeting.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="step key bunch" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

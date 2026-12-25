@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#4B5BB5;--ad:#A6B4FF}.pt5{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.pt5 [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.report h4{font-size:15px;margin:12px 0 4px}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Storm Reader","url":"https://saano-io.pages.dev/tools/storm-reader/","description":"Take an alarm storm apart from raised times alone: rise, peak, tail, nodes reached and the alarm pairs that arrive together. No topology needed.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="storm-reader" data-code="PT-05" data-name="Storm Reader" data-accent="#4B5BB5" data-layout="rail" data-tiles="cap" data-type="black">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-pt">Daily patrol</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">PT-05 · Daily patrol</p>
 <h1><span>SAANO</span> Storm Reader</h1><p class="val">Finds the alarm storms in a history and takes each one apart: how fast it rose, when it peaked, how long the tail was, and which alarms always arrive together.</p><p class="who">For NOC leads who review a storm the day after, without a network map at hand.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Next Update Promise</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load an alarm history with raised times. Only times, nodes and alarm names are used, so it works on a history from any system, even when the topology is unknown.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Count the arrivals</b><span></span></li><li><b>Cut out the storms</b><span></span></li><li><b>Look for pairs</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without node names the tool stops: it could not say how wide a storm was. Clear times are not needed and not used.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="wide" data-in="hold" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on Storm Reader <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Next Update Promise</h2><p class="pr-p">The outage message says when you will hear more, and a late update costs the sender money.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: &quot;We are working on it&quot; arrives, and then silence. With Next Update Promise: The message says when you will hear more, and a late update costs its sender money."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><div class="pr-ctl"><button type="button">Press and hold to see today</button></div><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>&quot;We are working on it&quot; arrives, and then silence.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Next Update Promise</b><span>One approved sentence says what failed and gives the time of the next update. That time is measured like a delivery. Late updates lower a public punctuality score and give business customers a credit.</span></button></div><dl class="pr-f"><div><dt>Who pays</dt><dd>Business customers, a paid clause in the contract</dd></div><div><dt>First test</dt><dd>Time the updates of five past outages against what was promised.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Next%20Update%20Promise." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@cross;phone 0 0 s=1.6 k=chat>txt:14:30 n=.2>1;clock 2.1 -2.3 n=.1>.7 b=->sms;mast -2.3 2.1 on=0>.4 b=x>-;crowd 2.1 2.1 n=.8 s=.9 b=?>clock;bars 2.8 0.3 n=.4>1 s=.8 v=0>1;coins -0.2 2.6 v=0>1 n=.4;~2>0 sms w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Alarm history:</b> CSV or Excel: raised time (with seconds if you have them), node, alarm name</li><li><b>Your settings:</b> storm starts at, storm ends below, together means within, pair shown from, pairs are looked for</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Storm review (PDF, DOCX):</b> The seismogram, the anatomy of the largest storm, its first and loudest alarms and the pairs.</li><li><b>Storms and pairs (XLSX, CSV):</b> All storms and all pairs as tables; the CSV holds the pairs, ready for a correlation rule.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="saw dash fall" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

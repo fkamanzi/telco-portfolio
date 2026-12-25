@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#0B6E5E;--ad:#4FE0C4}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO PRB Class Split","url":"https://saano-io.pages.dev/tools/prb-class-split/","description":"Split resource block use by service class for every cell and hour, find what fills the busy hour and which cells pass your load limit.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="prb-class-split" data-code="PRB-01" data-name="PRB Class Split" data-accent="#0B6E5E" data-layout="band" data-tiles="boxed" data-type="wide">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-prb">Radio capacity sharing</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">PRB-01 · Radio capacity sharing</p>
 <h1><span>SAANO</span> PRB Class Split</h1><p class="val">Splits the used resource blocks of every cell by service class and hour, says which class fills the busy hour, and lists the cells over your limit with the class that puts them there.</p><p class="who">For radio capacity planners who must decide between a policy change and a new carrier.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Wasted Air Statement</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load hourly counters of used blocks by class. Each cell is judged in its own busy hour, because a night download peak or a home internet cell hides in a network average.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Add up blocks by class</b><span></span></li><li><b>Find the busy hour</b><span></span></li><li><b>Judge every cell</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without the total blocks of a cell no load can be given, so the run stops. A class that is absent in an hour counts as zero in that hour.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="slope" data-in="scrub" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on PRB Class Split <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Wasted Air Statement</h2><p class="pr-p">Partners sharing a mast see how much radio air each one wasted, not only how much it used.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: Partners share one mast and argue about who uses too much of it. With Wasted Air Statement: The statement separates useful blocks from wasted ones, and shows the cheapest repair."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-foot"><div class="pr-half"><label class="pr-ctl">Today <input type="range" min="0" max="100" value="100" aria-label="Move from today to the product"> With it</label><div class="pr-st" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>Partners share one mast and argue about who uses too much of it.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Wasted Air Statement</b><span>The statement separates useful blocks from wasted ones for each partner and service, and shows the cheapest repair.</span></button></div></div><div class="pr-half"><dl class="pr-f"><div><dt>Who pays</dt><dd>Operators sharing networks, a fee per shared site</dd></div><div><dt>First test</dt><dd>Calculate one month for one shared site and rank the causes of waste.</dd></div><div><dt>To settle first</dt><dd>Weak-signal waste often comes from the host’s coverage, so blaming the partner may be unfair and disputed.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Wasted%20Air%20Statement." target="_blank" rel="noopener">Ask for the first test</a></p></div></div></div><script type="application/json">{"s": "@round;mast 0 0 s=1.4;bars -2.3 2.1 n=1 s=1.2 c=good;bars 2.1 -2.3 n=1 s=1.2 c=bad;bin 2.6 -0.2 s=1.2 v=.3>1 b=->down;man -0.2 2.6 c=roof b=x>v;man 2.1 2.1 c=blue b=x>v;receipt -0.2 -2.6 n=.2>1 v=0>1;~0>1 dot;~0>2 dot c=bad;~2>3 x w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Block counters by class:</b> CSV or Excel: time, cell, service_class, prb_used (average blocks), prb_total. One column per class also works.</li><li><b>Your settings:</b> load limit of a cell, trial cut of the leading class</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Block split report (PDF, DOCX):</b> The skyline, the network day and the cells over the limit with their leading class.</li><li><b>Cells by class (XLSX, CSV):</b> Every cell in its busy hour with the blocks of each class, ready to sort or join.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="straight dash fall" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

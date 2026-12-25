@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#4B5BB5;--ad:#A6B4FF}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Paging Split","url":"https://saano-io.pages.dev/tools/paging-split/","description":"Splits the paging channel by service and technology from your own counters, and shows how much of it goes to repeats and to phones that never answer. Free in your browser on sample data or your own files.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="paging-split" data-code="PGS-01" data-name="Paging Split" data-accent="#4B5BB5" data-layout="bench" data-tiles="boxed" data-type="plain">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-pgs">Paging</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">PGS-01 · Paging</p>
 <h1><span>SAANO</span> Paging Split</h1><p class="val">Splits the paging channel by service and technology from your own counters, and shows how much of it goes to repeats and to phones that never answer.</p><p class="who">For core and radio teams who see paging grow and must say why.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: On-Call Reach Score</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load hourly paging counters. A page sent in sixty cells weighs sixty times a page sent in one, so the split is by the load on the channel and not by messages alone.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the counters</b><span></span></li><li><b>Weigh by cells</b><span></span></li><li><b>Work out answers and repeats</b><span></span></li><li><b>Find the waste</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without cells_per_page each message counts once, and the page says so. Rows whose service name is not recognised are left out and named.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="slope" data-in="flip" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on Paging Split <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">On-Call Reach Score</h2><p class="pr-p">A hospital sees whether each on-call doctor’s phone can really be reached at home.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The doctor’s phone shows a signal at home and still misses the call. With On-Call Reach Score: A score shows how reliably it answers, without place or time, and proposes a remedy."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-foot"><div class="pr-half"><div class="pr-st" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The doctor’s phone shows a signal at home and still misses the call.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With On-Call Reach Score</b><span>With the doctor’s consent, the score shows, without place or time, how reliably that phone answers the network’s search for calls, texts and data in the home area, and proposes a remedy.</span></button></div></div><div class="pr-half"><dl class="pr-f"><div><dt>Who pays</dt><dd>Hospitals and emergency services, a fee per person per month</dd></div><div><dt>First test</dt><dd>Score 30 volunteers and compare with test calls at night.</dd></div><div><dt>To settle first</dt><dd>Reveals staff home presence to employer; consent may not be free. Share score only, never location or times.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20On-Call%20Reach%20Score." target="_blank" rel="noopener">Ask for the first test</a></p></div></div></div><script type="application/json">{"s": "@hills;house 0 0 s=1.4 on=1;nurse 0.7 1.6 s=1.2 b=sig>eye;hospital 2.1 -2.3 s=.95 b=?>v;mast -2.3 2.1 s=1.1 on=.4;dial 2.1 2.1 n=.2>.7 v=.4>1 s=1.2;phone -0.2 2.6 k=sign:call s=1;~2>1 stop w=a;~2>1 call w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Paging counters:</b> CSV or Excel: time, area, technology, service (voice, sms, data, signalling), first_pages, repeat_pages, answered, cells_per_page</li><li><b>Your settings:</b> tries in your policy</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Paging split report (PDF, DOCX):</b> The split, the day curve, the areas and the waste, for the capacity meeting.</li><li><b>Paging split table (CSV, XLSX):</b> Load, answers, repeats and unanswered load for each technology and service.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="wave dash flow" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

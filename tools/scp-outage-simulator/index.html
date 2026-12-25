@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#5C6B12;--ad:#CBDD5C}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO SCP Outage Simulator","url":"https://saano-io.pages.dev/tools/scp-outage-simulator/","description":"Test what happens when the prepaid SCP goes down: calls refused, calls passed free, and the cost of continue or release for each trigger.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="scp-outage-simulator" data-code="IN-02" data-name="SCP Outage Simulator" data-accent="#5C6B12" data-layout="paper" data-tiles="cap" data-type="black">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-in">Prepaid voice and CAMEL</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">IN-02 · Prepaid voice and CAMEL</p>
 <h1><span>SAANO</span> SCP Outage Simulator</h1><p class="val">Plays an outage of the prepaid control point against your real call attempts, and shows how many calls are refused, how many run free, and which default setting costs the least for each trigger.</p><p class="who">For prepaid, switching and continuity planners.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Prepaid Blackout Cover</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">When the control point does not answer, the switch does what the subscription tells it to: let the call go on, or release it. Put in an evening of traffic and test your settings before the day it matters.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the settings</b><span></span></li><li><b>Place the outage</b><span></span></li><li><b>Refuse or let through</b><span></span></li><li><b>Compare the settings</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A trigger without a setting, or a setting without its figures, stops the run and is named.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="wide" data-in="pair" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on SCP Outage Simulator <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Prepaid Blackout Cover</h2><p class="pr-p">Insurance that pays an operator by the minute when its prepaid platform is down.</p></div><div class="pr-fig pr-pair"><div><canvas role="img" aria-label="Drawing. Today: The prepaid platform stops, and nobody agrees what each minute cost."></canvas><div class="pr-s"><b>Today</b><span>The prepaid platform stops, and nobody agrees what each minute cost.</span></div></div><div><canvas role="img" aria-label="Drawing. With Prepaid Blackout Cover: A table agreed in advance sets the price, and the clock decides the payment."></canvas><div class="pr-s"><b>With Prepaid Blackout Cover</b><span>The loss from a prepaid failure is calculated before it happens, by hour and season. Insurer and operator agree on that table. When the platform stops, the clock itself decides the payment.</span></div></div></div><div class="pr-side"><dl class="pr-f"><div><dt>Who pays</dt><dd>Insurers and operators, a yearly premium</dd></div><div><dt>First test</dt><dd>Price three past failures with the table and compare with the finance figures.</dd></div><div><dt>To settle first</dt><dd>Needs a licensed insurer and an independent outage clock, because the operator controls the platform that is insured.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Prepaid%20Blackout%20Cover." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@hex;umbrella 0 0 s=1.9 z=.1 v=.0>1;rack 0 0 s=1.2 on=1>0 b=x>clock;clock 2.1 -2.3 n=.05>.5 s=1.2;coins 2.1 2.1 n=.1>.9;bank -2.3 2.1 s=1;doc -0.2 2.6 k=grid n=.8 s=1.1 v=.2>1;storm -2.2 -2.2 s=1;~4>3 coin w=b q=5"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Call attempts:</b> CSV or Excel: time, trigger, attempts, one row per time slot and trigger</li><li><b>Trigger settings:</b> CSV or Excel: trigger, default_handling (continue or release), answered_pct, talk_s, price_per_min, cost_per_min (what you pay other networks)</li><li><b>Your settings:</b> outage starts, outage ends, length of one row, calls that meet the failed scp, how it fails, wait timer in the switch, cost of one refused call</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Outage plan (PDF, DOCX):</b> The scenario, the loss of each setting and the change to make, for the continuity file.</li><li><b>Outage figures (XLSX, CSV):</b> Losses by trigger and setting, and the slots of the outage.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="swell bolt bunch" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

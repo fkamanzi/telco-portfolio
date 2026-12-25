@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#0E7490;--ad:#35D3EC}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Attack Chain Breaker","url":"https://saano-io.pages.dev/tools/attack-chain-breaker/","description":"Enter your threat model and control costs to find the smallest or cheapest set of security controls that breaks every chain, with proof and what-if ticks.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="attack-chain-breaker" data-code="CYB-06" data-name="Attack Chain Breaker" data-accent="#0E7490" data-layout="hero" data-tiles="rules" data-type="cond">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cyb">Network security</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <div class="stage"><header class="head"><p class="code">CYB-06 · Network security</p>
 <h1><span>SAANO</span> Attack Chain Breaker</h1><p class="val">Takes the threat model you drew, with the controls that stop each step, and finds the smallest or cheapest set of controls that breaks every chain.</p><p class="who">For security architects who have to defend a budget.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Pay per Broken Chain</a></nav></header>
 <div id="lead"></div></div>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the steps from your risk workshop and your list of controls with cost. Every chain from a beginning to an end is followed, and the set of controls is searched until no better one can exist.</p>
@@ -37,6 +37,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the threat model</b><span></span></li><li><b>Follow every chain</b><span></span></li><li><b>Search the smallest set</b><span></span></li><li><b>Test each control</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A control named in a step but absent from the list, or without a cost, is left out and named. A chain that no control stops is reported as unbreakable, never hidden.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="fold" data-in="flip" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on Attack Chain Breaker <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Pay per Broken Chain</h2><p class="pr-p">You pay for security only when a complete attack path is closed.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: Long lists of weaknesses hide the few that open a way in. With Pay per Broken Chain: The smallest set of repairs breaks every known path, and you pay for closed paths."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-b pr-half"><div class="pr-st" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>Long lists of weaknesses hide the few that open a way in.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Pay per Broken Chain</b><span>The service finds the smallest set of repairs that breaks every known path. The invoice counts closed paths, each proven by a second check.</span></button></div></div><div class="pr-c pr-half"><dl class="pr-f"><div><dt>Who pays</dt><dd>Banks, operators and utilities, a price per closed path</dd></div><div><dt>First test</dt><dd>Use one old audit and find the smallest set of repairs.</dd></div><div><dt>To settle first</dt><dd>Per-path billing invites splitting one path into many; needs a fixed counting rule, an independent recheck and written authorisation.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Pay%20per%20Broken%20Chain." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@deep;puzzle 1.5 1.7 n=1>0 s=1 c=bad;rack 2.1 -2.3 s=1.1 b=!>v;man -2.3 2.1 c=line s=1.2 b=?>x;router -0.8 0.8 s=.9;server 0.8 -0.8 s=.8;barrier -2.2 -2.2 n=1>0;coins 2.6 -0.2 n=.9>.3;lock -0.2 -2.6 n=0>1 s=.9;~2>3 dot w=ab c=bad;~3>4 cut w=b c=bad;~3>4 dot w=a c=bad;~4>1 dot w=a c=bad"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Threat model steps:</b> CSV or Excel: step, from, to, stopped_by (C01;C05)</li><li><b>Controls and cost:</b> CSV or Excel: control, name, cost, in_place (yes or no)</li><li><b>Your settings:</b> look for, unit of cost</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Control investment case (PDF, DOCX):</b> The chain picture, the chosen set with its cost, and what opens again if one control is dropped.</li><li><b>Chain and control table (XLSX):</b> All chains with the controls on them, and all controls with the chains they break.</li></ul></div>
@@ -54,5 +55,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="arc key burst" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

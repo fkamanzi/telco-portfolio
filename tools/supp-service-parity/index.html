@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#8A3D7C;--ad:#F09BE0}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Supp Service Parity","url":"https://saano-io.pages.dev/tools/supp-service-parity/","description":"Compare call forwarding, barring, waiting and caller identity settings in the HLR and in IMS before you move customers to VoLTE.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="supp-service-parity" data-code="VAS-05" data-name="Supp Service Parity" data-accent="#8A3D7C" data-layout="rail" data-tiles="cap" data-type="cond">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-vas">Value added services</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">VAS-05 · Value added services</p>
 <h1><span>SAANO</span> Supp Service Parity</h1><p class="val">Compares the supplementary services of each subscriber in the HLR with those in IMS, and shows which forwarding, barring or caller identity settings change when a customer moves to VoLTE.</p><p class="who">For HLR, HSS, IMS and customer migration teams.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Nothing Lost Move</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">A bar on international calls that exists in the HLR and not in IMS stops working on the day the customer gets VoLTE. Load both exports to find such cases first.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read both lists</b><span></span></li><li><b>Pair the subscribers</b><span></span></li><li><b>Compare each service</b><span></span></li><li><b>Look for risks</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without a segment column all subscribers go into one group. A subscriber who is in one list only is counted apart and not called different.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="lines" data-in="hold" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on Supp Service Parity <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Nothing Lost Move</h2><p class="pr-p">Change to a new phone and your forwarding, barring and other settings are still there, tested.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: You change phones, and your forwarding and barring quietly stay behind. With Nothing Lost Move: Each setting is listed, copied and proven with a test call."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><dl class="pr-f"><div><dt>Who pays</dt><dd>Operators and phone shops, a small fee per move</dd></div><div><dt>First test</dt><dd>Move 30 lines and count services that changed silently.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Nothing%20Lost%20Move." target="_blank" rel="noopener">Ask for the first test</a></p></div><div class="pr-foot"><div class="pr-ctl"><button type="button">Press and hold to see today</button></div><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>You change phones, and your forwarding and barring quietly stay behind.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Nothing Lost Move</b><span>Before the move the service lists yours, copies them and makes a test call to prove each one.</span></button></div></div></div><script type="application/json">{"s": "@two;old -2.3 2.1 s=1.6 k=list n=1 c=roof;phone 2.1 -2.3 s=1.5 k=list n=.4>1 b=?>v;crate -0.3 0.6 n=1>0 s=1.1 v=.6>1;man 1.7 2.6 c=blue b=!>v;switch -2.6 -0.2 s=.9;lever 1.2 -2.2 s=.9;~0>1 stop w=a;~0>2 doc w=b;~2>1 doc w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>HLR services:</b> CSV or Excel: subscriber, segment, service (CFU, CW, CLIR, BOIC and so on), state, forward_to. Numbers are masked in all results</li><li><b>IMS services:</b> CSV or Excel: subscriber, service (CDIV, OIP, OIR, CONF or the same short names), state, forward_to</li><li><b>Your settings:</b> your country code</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Service differences (CSV, XLSX):</b> Every difference with masked number, both settings and the row in each of your files.</li><li><b>Service parity report (PDF, DOCX):</b> The parity matrix and the groups to correct before the next migration wave.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="saw dash fall" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

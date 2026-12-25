@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#7A5A00;--ad:#F0C64A}.inp p,.about li{overflow-wrap:anywhere}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO CNF Resilience Audit","url":"https://saano-io.pages.dev/tools/cnf-resilience-audit/","description":"Audit Kubernetes manifests of network functions: copies, disruption budgets, anti-affinity, probes and requests, and what stops when one node goes.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="cnf-resilience-audit" data-code="CLD-04" data-name="CNF Resilience Audit" data-accent="#7A5A00" data-layout="rail" data-tiles="rows" data-type="black">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cld">Telco cloud</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">CLD-04 · Telco cloud</p>
 <h1><span>SAANO</span> CNF Resilience Audit</h1><p class="val">Reads the Kubernetes manifests of your network functions and shows which ones stop when a single node goes, and which protections are missing or too weak.</p><p class="who">For teams who accept or run containerised core functions.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Pick a Plug</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the manifests as YAML or JSON. Add where the pods run and you can take any node out and watch what is left.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the objects</b><span></span></li><li><b>Check eight points</b><span></span></li><li><b>Take a node out</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without the placement the loss is judged by the rules alone: copies that may share a node are assumed to share it.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="track" data-in="scrub" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The supplier shows on a slide that nothing can stop the service. With Pick a Plug: You choose the machine to switch off in a test copy, and watch what survives."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><p class="pr-top">Product built on CNF Resilience Audit <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Pick a Plug</h2><p class="pr-p">The customer chooses which machine to switch off, and watches the service continue.</p><label class="pr-ctl">Today <input type="range" min="0" max="100" value="100" aria-label="Move from today to the product"> With it</label><div class="pr-st" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The supplier shows on a slide that nothing can stop the service.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Pick a Plug</b><span>Here the customer points to one machine or rack in a test copy of the service and it is switched off. What survived and what stopped goes into the contract.</span></button></div></div><div class="pr-foot"><dl class="pr-f"><div><dt>Who pays</dt><dd>Large customers and suppliers, a fee per demonstration</dd></div><div><dt>First test</dt><dd>Offer one live demonstration on a laboratory system to a bank.</dd></div><div><dt>To settle first</dt><dd>Result from a test copy does not prove live behaviour; the contract must say so.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Pick%20a%20Plug." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@stage;plug 0 0 s=1.9 on=1>0 b=?>-;rack -2.6 -0.2 s=1.1 on=1>0 b=->x;rack -2.2 -2.2 s=1.1 b=->v;rack -0.2 -2.6 s=1.1 b=->v;man 2.1 2.1 c=roof b=?>eye;doc 2.1 -2.3 k=lines>list n=.7 s=1.2;phone -2.3 2.1 k=pulse n=1 s=1.2 b=->v;~3>6 dot;~2>6 dot"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Manifests:</b> YAML with one or many documents, or JSON</li><li><b>Where the pods run (optional):</b> The printed table, or CSV with namespace, pod, node</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Resilience audit report (PDF, DOCX):</b> The verdict, the loss of the worst node, the eight points and every finding.</li><li><b>Findings by workload (CSV, XLSX):</b> Every missing or weak point; the workbook adds one sheet with the loss of each node.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="saw bars tick" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#2F6B2A;--ad:#86D97C}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Consumer Harm Meter","url":"https://saano-io.pages.dev/tools/consumer-harm-meter/","description":"Rank outages and billing errors by harm to people: person-hours lost, wrong charges, complaints, vulnerable groups, and compensation at your own rate.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="consumer-harm-meter" data-code="CMP-15" data-name="Consumer Harm Meter" data-accent="#2F6B2A" data-layout="band" data-tiles="rules" data-type="black">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cmp">Compliance and regulation</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">CMP-15 · Compliance and regulation</p>
 <h1><span>SAANO</span> Consumer Harm Meter</h1><p class="val">Turns faults and billing errors into what people went through: hours without service, money taken wrongly, complaints, and who was hit hardest. Events are ranked by that, not by the number of sites down.</p><p class="who">For regulators, consumer affairs teams and operators who report on service to the public.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Refund Pot</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the events of a period. Shares of vulnerable people by area are optional. Every weight is yours to set, and the ranking moves with it.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the events</b><span></span></li><li><b>Read the groups</b><span></span></li><li><b>Measure the harm</b><span></span></li><li><b>Work out what is due</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> An event with people affected but no end time is left out and named. An area without group shares counts everyone once.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="tray" data-in="hold" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The company that made the billing error also decides when to pay it back. With Refund Pot: A trustee holds the money in advance, and a confirmed error pays people automatically."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><p class="pr-top">Product built on Consumer Harm Meter <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Refund Pot</h2><p class="pr-p">The money for billing mistakes is set aside before any mistake happens.</p></div><div class="pr-foot"><div class="pr-ctl"><button type="button">Press and hold to see today</button></div><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The company that made the billing error also decides when to pay it back.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Refund Pot</b><span>Here the operator fills a pot held by a trustee, sized by the estimated harm. A confirmed error pays the affected customers automatically.</span></button></div><dl class="pr-f"><div><dt>Who pays</dt><dd>Operators and regulators, a yearly trustee fee</dd></div><div><dt>First test</dt><dd>Size the pot for one operator from its past errors.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Refund%20Pot." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@farm;jar 0 0 n=.0>1 s=1.6 b=?>lock;judge -2.2 -2.2 c=purple v=.3>1;mast 2.1 -2.3 s=1.1 b=!>-;house -2.3 2.1 b=x>coin;hut -0.2 2.6 b=x>coin;house 2.1 2.1 c=teal b=x>coin;~2>0 coin w=b;~0>3 coin w=b;~0>4 coin w=b;~0>5 coin w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Faults and billing errors:</b> CSV or Excel, one row per event: name, area, start, end, sites down, people affected, wrong charges in RWF, people overcharged, complaints</li><li><b>People by area (optional):</b> CSV or Excel: area, group, share of the people there in percent</li><li><b>Your settings:</b> weight per group, points per 1,000 person-hours, points per rwf 1 million, points per 100 complaints, compensation per person-hour, hours before it is due</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Harm ranking (XLSX, CSV):</b> Every event with its person-hours, group factor, points, both rankings and the money due.</li><li><b>Consumer harm brief (PDF, DOCX):</b> The ranking, the picture, the areas and the weights used, for a regulator or a board.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="straight grid fall" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

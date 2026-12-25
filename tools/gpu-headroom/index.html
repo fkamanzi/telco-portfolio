@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#4B5BB5;--ad:#A6B4FF}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO GPU Headroom","url":"https://saano-io.pages.dev/tools/gpu-headroom/","description":"See the room left on every accelerator card, the date each one fills at present growth, and a packing plan that frees cards. Runs on your use log.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="gpu-headroom" data-code="AIR-04" data-name="GPU Headroom" data-accent="#4B5BB5" data-layout="cockpit" data-tiles="boxed" data-type="plain">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-air">Network automation</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">AIR-04 · Network automation</p>
 <h1><span>SAANO</span> GPU Headroom</h1><p class="val">Reads the use log of your accelerator cards and shows the room left on each, the date it fills up, and how the same work packs onto fewer cards.</p><p class="who">For platform owners who are asked to buy more cards.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Night Shift for Our Languages</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load an hourly use log of a week or more. Set the ceilings you are willing to run at; the packing respects them in every hour of the log.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the log</b><span></span></li><li><b>Measure the peaks</b><span></span></li><li><b>Carry the growth forward</b><span></span></li><li><b>Pack the services</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Fewer than seven days, or a log without memory and compute columns, stops the run.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="arch" data-in="hold" aria-labelledby="prod-h"><div class="pr-in" data-ar="1"><div class="pr-head"><p class="pr-top">Product built on GPU Headroom <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Night Shift for Our Languages</h2><p class="pr-p">Telecom AI chips that are idle at night help build speech tools for local languages.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: Powerful chips sit idle at night while speech tools ignore the local language. With Night Shift for Our Languages: Their safe spare hours go to universities, and stop at once if the network needs them."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><div class="pr-ctl"><button type="button">Press and hold to see today</button></div><div class="pr-st" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>Powerful chips sit idle at night while speech tools ignore the local language.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Night Shift for Our Languages</b><span>The service measures the safe spare room and lends it to universities working on Kinyarwanda and other languages. Work stops at once if the network needs it.</span></button></div><dl class="pr-f"><div><dt>Who pays</dt><dd>Universities and donors, a low hourly price</dd></div><div><dt>First test</dt><dd>Measure idle hours for one month and run one small training job in a test system.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Night%20Shift%20for%20Our%20Languages." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@hex;chip -2.3 2.1 s=1.4 on=.2>1 b=moon>bolt;clock -2.2 -2.2 n=.1 c=night s=1.1;school 2.1 -2.3 s=1.1 on=.2>1;phone 0 0 k=chat>txt:Muraho n=1 s=1.5 b=?>v;speaker 2.1 2.1 on=0>1 c=ac s=1.1;man -0.2 2.6 c=roof;~0>2 bolt w=b;~2>3 sms w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Accelerator use log:</b> CSV or Excel: time, card, service, memory used, memory total, compute %, requests; host if present</li><li><b>Your settings:</b> memory ceiling, compute ceiling, idle below, growth to keep room for, warn this far ahead</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Card capacity report (PDF, DOCX):</b> Verdict, tanks before and after, the moves and the fill dates, for the buying decision.</li><li><b>Packing plan (XLSX, CSV):</b> The moves, with a sheet for room and growth in the workbook.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="step page bunch" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

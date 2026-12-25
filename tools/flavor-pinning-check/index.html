@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#0B6E5E;--ad:#4FE0C4}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Flavor Pinning Check","url":"https://saano-io.pages.dev/tools/flavor-pinning-check/","description":"Compare OpenStack flavour extra specs with what each network function needs: CPU pinning, huge pages, NUMA nodes, thread policy and host aggregates.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="flavor-pinning-check" data-code="CLD-02" data-name="Flavor Pinning Check" data-accent="#0B6E5E" data-layout="hero" data-tiles="cap" data-type="cond">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cld">Telco cloud</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <div class="stage"><header class="head"><p class="code">CLD-02 · Telco cloud</p>
 <h1><span>SAANO</span> Flavor Pinning Check</h1><p class="val">Holds OpenStack flavours against what each network function asks for: pinned cores, page size, NUMA nodes, threads. It also finds flavours that contradict themselves and hosts that take both kinds.</p><p class="who">For cloud teams who host packet core and voice functions on OpenStack.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Two Baskets Proof</a></nav></header>
 <div id="lead"></div></div>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the long flavour list and one line per function with its needs. Host aggregates are optional and show where each flavour can land.</p>
@@ -37,6 +37,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the lists</b><span></span></li><li><b>Look inside each flavour</b><span></span></li><li><b>Compare with the needs</b><span></span></li><li><b>See where flavours land</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> An empty cell in the needs means any value is fine. Without aggregates the host part is marked as not checked.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="disc" data-in="hold" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: The bank pays for two copies, and both may sit on the same machine. With Two Baskets Proof: Placement is checked, and a dated proof says the two copies are apart."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><p class="pr-top">Product built on Flavor Pinning Check <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Two Baskets Proof</h2><p class="pr-p">Proves that your main system and its backup do not sit on the same machine.</p><div class="pr-ctl"><button type="button">Press and hold to see today</button></div><div class="pr-st" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>The bank pays for two copies, and both may sit on the same machine.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Two Baskets Proof</b><span>The service checks the placement rules and shows a dated proof that the copies are apart, and warns if they come together.</span></button></div></div><div class="pr-foot"><dl class="pr-f"><div><dt>Who pays</dt><dd>Banks and public offices using local cloud, a monthly fee</dd></div><div><dt>First test</dt><dd>Check ten paired systems and count pairs sharing one machine.</dd></div><div><dt>To settle first</dt><dd>Separate servers can still share storage, power, rack or switch; proof must not imply full independence.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Two%20Baskets%20Proof." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@two;basket -2.3 2.1 s=1.5 n=1>.5 c=gold b=?>v;basket 2.1 -2.3 s=1.5 n=0>.5 c=gold b=->v;rack -2.6 -0.2 s=1;rack 1 -2.3 s=1 on=.1>1;bank 0.2 -1.8 s=.8;cert 1.7 2.3 v=0>1 k=sign:v c=good;~2>0 dash;~3>1 dash w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Flavour list:</b> CSV or Excel: Name, RAM, VCPUs, Properties</li><li><b>Function needs:</b> CSV or Excel: function, flavor, pinned, page_size, numa_nodes, thread_policy, emulator_threads</li><li><b>Host aggregates (optional):</b> CSV or Excel: host, aggregate, metadata such as pinned=true</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Flavor change list (CSV, XLSX):</b> Function, flavour, difference and the properties to set; faults and hosts are extra sheets in the workbook.</li><li><b>Flavor check report (PDF, DOCX):</b> The fit picture, the changes and the faults, for the change request.</li></ul></div>
@@ -54,5 +55,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="arc bolt burst" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

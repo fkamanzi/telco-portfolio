@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#0B6E5E;--ad:#4FE0C4}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Leak Seismograph","url":"https://saano-io.pages.dev/tools/leak-seismograph/","description":"Hourly CDR totals from switch, mediation, rating and billing turned into a leak detector: which hand-over broke, at what hour, records and value lost.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="leak-seismograph" data-code="CDR-05" data-name="Leak Seismograph" data-accent="#0B6E5E" data-layout="board" data-tiles="cap" data-type="cond">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-cdr">Call record analysis</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">CDR-05 · Call record analysis</p>
 <h1><span>SAANO</span> Leak Seismograph</h1><p class="val">Watches the hourly totals of records and money as they pass from switch to bill, and marks the hour and the hand-over where they start to go missing.</p><p class="who">For revenue assurance, mediation and billing operations.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Savings Group Seismograph</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load one row per hour and stage. Every hand-over has a normal loss, and it differs by day of the week; the needle swings when an hour leaves that normal.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the hours</b><span></span></li><li><b>Learn each weekday</b><span></span></li><li><b>Find the quakes</b><span></span></li><li><b>Net off what came back</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Hours that one of two neighbouring stages did not report are skipped for that pair. Where no stage gives a value, the loss is counted in records only.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="lines" data-in="scrub" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on Leak Seismograph <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Savings Group Seismograph</h2><p class="pr-p">Feels small money leaks in a savings group before they become a scandal.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: Small sums leave the savings group for months before anyone sees it. With Savings Group Seismograph: A break in the normal rhythm warns the committee, and accuses no one."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><dl class="pr-f"><div><dt>Who pays</dt><dd>Savings groups, microfinance and donors, a small monthly fee</dd></div><div><dt>First test</dt><dd>Run it on two years of one group’s records, with permission.</dd></div><div><dt>To settle first</dt><dd>Financial data of members: group consent needed.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Savings%20Group%20Seismograph." target="_blank" rel="noopener">Ask for the first test</a></p></div><div class="pr-foot"><label class="pr-ctl">Today <input type="range" min="0" max="100" value="100" aria-label="Move from today to the product"> With it</label><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>Small sums leave the savings group for months before anyone sees it.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Savings Group Seismograph</b><span>The service learns the normal rhythm of payments and warns the committee when small differences begin to repeat. It shows the pattern and never accuses a person.</span></button></div></div></div><script type="application/json">{"s": "@table;jar 0 0 s=1.7 n=.9>.75 b=->bell;doc 2.1 -2.3 k=pulse n=.3>1 s=1.4;crowd 2.1 2.1 n=.8 s=.9;coins -0.2 2.6 n=.15>.05;book -2.3 2.1 n=0 s=1 c=roof;bell -0.2 -2.6 on=0>1 s=.9;~0>3 coin w=a q=1 sp=.5;~0>1 dot w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Hourly totals per stage:</b> CSV or Excel: hour, stage, records, value (blank where a stage has none). Four weeks or more works best.</li><li><b>Your settings:</b> stages in order, alarm level, smallest shift, currency</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Leak report (PDF, DOCX):</b> The trace, a close-up of the costliest quake and the list, for the owner of the hand-over.</li><li><b>Quakes and hours (CSV, XLSX):</b> The quakes; the workbook also has every hour with its loss, its normal and its distance from normal.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="beat dash drift" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

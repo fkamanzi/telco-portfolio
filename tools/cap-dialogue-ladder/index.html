@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#8A3D7C;--ad:#F09BE0}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO CAP Dialogue Ladder","url":"https://saano-io.pages.dev/tools/cap-dialogue-ladder/","description":"Turn a table of CAP operations into call ladders. Spot missing reports, late instructions and talk time that prepaid charging never saw.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="cap-dialogue-ladder" data-code="IN-03" data-name="CAP Dialogue Ladder" data-accent="#8A3D7C" data-layout="band" data-tiles="dot" data-type="plain">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-in">Prepaid voice and CAMEL</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">IN-03 · Prepaid voice and CAMEL</p>
 <h1><span>SAANO</span> CAP Dialogue Ladder</h1><p class="val">Draws each prepaid call dialogue between the switch and the control point, and flags the answers that never came, operations in the wrong order, and talk time that was not charged.</p><p class="who">For prepaid, switching and signalling engineers.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Airtime Replay</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Export the CAP operations from your signalling probe as a table. Each dialogue is checked against the order a prepaid call must follow.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the operations</b><span></span></li><li><b>Time the first answer</b><span></span></li><li><b>Check order and answers</b><span></span></li><li><b>Talk against charged</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> A dialogue that runs past the end of the file is left without a verdict. Operation names the tool does not know are counted and named.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="frame" data-in="pair" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig pr-pair"><div><canvas role="img" aria-label="Drawing. Today: Your credit disappeared, and the call centre cannot show you how."></canvas><div class="pr-s"><b>Today</b><span>Your credit disappeared, and the call centre cannot show you how.</span></div></div><div><canvas role="img" aria-label="Drawing. With Airtime Replay: The call’s charging is replayed step by step, and a broken step refunds itself."></canvas><div class="pr-s"><b>With Airtime Replay</b><span>The service rebuilds the charging conversation for one call: start, price, minutes counted and end. If a step is broken, the refund is automatic.</span></div></div></div><div class="pr-head"><p class="pr-top">Product built on CAP Dialogue Ladder <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Airtime Replay</h2><p class="pr-p">Ask where your airtime went, and see that call’s charging replayed step by step.</p></div><div class="pr-side"><dl class="pr-f"><div><dt>Who pays</dt><dd>Operators, paid by fewer disputes</dd></div><div><dt>First test</dt><dd>Replay 50 disputed calls and count how many were charged wrongly.</dd></div><div><dt>To settle first</dt><dd>Call details are private: verify the requester is the actual user, not only the phone holder.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Airtime%20Replay." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@table;phone 0 0 k=sign:call s=1.6 b=?>back;coins -2.3 2.1 n=.8>.6 b=?>-;screen 2.1 -2.3 k=lines>list n=.9 s=1.2;clock 2.1 2.1 n=.1>.7 s=1;receipt -0.2 2.6 n=.2>1 c=ac v=0>1;man 2.6 -0.2 c=roof b=!>v;~1>0 coin w=a;~2>0 back w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>CAP operations:</b> CSV or Excel: time with milliseconds, dialogue, operation, detail (event name), value (granted or reported time)</li><li><b>Your settings:</b> unit of the value column, longest wait for an instruction, difference you accept, price of one minute</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Dialogue faults (CSV, XLSX):</b> Each faulty dialogue with its times and fault, and the count by kind.</li><li><b>CAP dialogue report (PDF, DOCX):</b> The finding with up to three ladders, for the platform vendor or the switch team.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="straight grid fall" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#0E7490;--ad:#35D3EC}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Empty Field Reader","url":"https://saano-io.pages.dev/tools/empty-field-reader/","description":"Check a subscriber register for blanks, filler words, impossible dates, wrong lengths and one ID on many lines, and see which of your duties fail.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="empty-field-reader" data-code="LC-03" data-name="Empty Field Reader" data-accent="#0E7490" data-layout="ledger" data-tiles="rules" data-type="cond">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-lc">SIM and subscriber life</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">LC-03 · SIM and subscriber life</p>
 <h1><span>SAANO</span> Empty Field Reader</h1><p class="val">Reads a subscriber register field by field and separates what is filled from what is usable: blanks, filler words, impossible dates, wrong lengths, copied numbers and one identity on many lines.</p><p class="who">For registration, compliance and data quality teams.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: What You Did Not Choose</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load an extract of the register and, if you have one, a small rule file that says what each field must hold and which of your duties needs it.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the register</b><span></span></li><li><b>Read the rules</b><span></span></li><li><b>Judge every cell</b><span></span></li><li><b>Work out which duties hold</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without a rule file only empty and filler values are found, and no duty is judged. A rule that names an unknown field stops the run.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="lines" data-in="flip" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on Empty Field Reader <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">What You Did Not Choose</h2><p class="pr-p">After buying a SIM, you see the choices made for you without your knowledge.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: You buy a SIM, and the form fills its empty boxes by itself. With What You Did Not Choose: A slip lists each value you did not choose, and one reply changes any of them."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><dl class="pr-f"><div><dt>Who pays</dt><dd>Operators and consumer bodies, a trust feature</dd></div><div><dt>First test</dt><dd>Read 100 new orders and count values that nobody chose.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20What%20You%20Did%20Not%20Choose." target="_blank" rel="noopener">Ask for the first test</a></p></div><div class="pr-foot"><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>You buy a SIM, and the form fills its empty boxes by itself.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With What You Did Not Choose</b><span>The slip lists each value you did not choose, in plain words, such as roaming on or voicemail on. You can change any of them with one reply.</span></button></div></div></div><script type="application/json">{"s": "@table;doc 0 0 k=lines s=1.7 b=?>eye;sim -2.3 2.1 s=1.2;tag 2.1 -2.3 k=txt:Roaming s=1.2 v=0>1 b=->?;tag 2.6 -0.2 k=txt:Voicemail s=1.2 v=0>1 b=->? c=blue;switch 2.1 2.1 on=1>0 s=1.1 b=?>v;man -0.2 2.6 c=roof b=v>sms;shop -2.2 -2.2 s=.8;~5>4 sms w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Subscriber register:</b> CSV or Excel, one row per line, any columns, with a header row</li><li><b>Field rules (optional):</b> field, rule, value, needed_for. Rules: not empty, length, digits, date, one of, most lines per value, different from. Several duties go in one cell with | between.</li><li><b>Your settings:</b> filler values, column to compare by</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Lines to correct (CSV, XLSX):</b> Every line with a fault: its row in your file and the fault per field, worst lines first. No personal value is copied.</li><li><b>Register quality report (PDF, DOCX):</b> The form picture, the duties that cannot be met and the comparison of registration points.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="zig ring fall" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

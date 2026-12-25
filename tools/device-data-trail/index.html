@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#8A3D7C;--ad:#F09BE0}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Device Data Trail","url":"https://saano-io.pages.dev/tools/device-data-trail/","description":"Check IMEI lists in your browser: length, Luhn check digit, unknown TAC, filler values, one IMEI on many SIMs and SIMs that change phone too often.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="device-data-trail" data-code="LC-09" data-name="Device Data Trail" data-accent="#8A3D7C" data-layout="band" data-tiles="rules" data-type="black">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-lc">SIM and subscriber life</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">LC-09 · SIM and subscriber life</p>
 <h1><span>SAANO</span> Device Data Trail</h1><p class="val">Checks the quality of IMEI records: length, check digit, filler values and type codes that are not in your list. It then finds one device on many SIMs and one SIM in many devices.</p><p class="who">For device blocking, fraud and data quality teams.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Clean Start Slip</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load sightings of IMEI and IMSI from your network, and your list of type codes if you have one. A zero in the place of the check digit is recognised as the way networks send it, not as an error.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the sightings</b><span></span></li><li><b>Check each number</b><span></span></li><li><b>Look up the type code</b><span></span></li><li><b>Follow devices and SIMs</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> Without a type code list that check is left out and the picture says so. Rows without a SIM or a time are left out and counted.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="tray" data-in="hold" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: You sell your phone, and the records still tie it to you. With Clean Start Slip: Both people confirm, the old link is closed, and the buyer gets a dated slip."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><p class="pr-top">Product built on Device Data Trail <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Clean Start Slip</h2><p class="pr-p">Sell your old phone and the operator closes your link to it. The buyer receives a dated slip.</p></div><div class="pr-foot"><div class="pr-ctl"><button type="button">Press and hold to see today</button></div><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>You sell your phone, and the records still tie it to you.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Clean Start Slip</b><span>At the sale both people confirm. A phone reported stolen is refused. Otherwise the old link is closed where the law allows. The slip does not certify the phone itself.</span></button></div><dl class="pr-f"><div><dt>Who pays</dt><dd>Phone shops and buyers, a small fee per phone</dd></div><div><dt>First test</dt><dd>Follow one test phone through a sale and list every place that remembers it.</dd></div><div><dt>To settle first</dt><dd>Theft records must never be erased by a sale.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Clean%20Start%20Slip." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@two;phone -0.6 0.5 k=sign:heart>sign:v s=1.5 b=lock>v;man -2.3 2.1 c=roof;man 2.1 -1.1 c=blue b=?>v;rack -2.6 -0.2 s=1 b=sim>-;receipt 1.8 2.4 v=0>1 n=.7 c=ac k=sign:v;coins 2.6 -0.2 n=.6;~3>0 dash w=a c=bad;~5>1 coin w=ab;~0>2 v w=b"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Device sightings:</b> CSV or Excel: time, imei, imsi (or line). Use CSV if your spreadsheet drops leading zeros.</li><li><b>Type code list (optional):</b> tac (8 digits), maker, model</li><li><b>Your settings:</b> most sims per device, most devices per sim</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Device findings (XLSX, CSV):</b> Shared devices, SIMs with many devices and unknown type codes. Serial numbers and SIMs are masked, type codes are not.</li><li><b>IMEI quality report (PDF, DOCX):</b> The picture of the fifteen digits, the first shared device followed over time, and the list to look into.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="straight clock fall" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>

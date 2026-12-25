@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/tools/kit/kit.css"><link rel="stylesheet" href="/ep/ep.css">
 <style>:root{--ac:#4B5BB5;--ad:#A6B4FF}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SAANO Asset Hunt","url":"https://saano-io.pages.dev/tools/asset-hunt/","description":"Compare the asset register with network inventory and field scans: ghost assets, unbooked units, wrong sites, serial typos and the book value at stake.","applicationCategory":"BusinessApplication","operatingSystem":"Any browser","isAccessibleForFree":true,"provider":{"@type":"Organization","name":"SAANO AI NETWORKS","url":"https://saano-io.pages.dev/"}}</script>
-</head>
+<link rel="stylesheet" href="/tools/kit/product.css"></head>
 <body data-slug="asset-hunt" data-code="AU-07" data-name="Asset Hunt" data-accent="#4B5BB5" data-layout="ledger" data-tiles="boxed" data-type="plain">
 <main class="wrap">
 <nav class="crumb answer" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/">All tools</a> / <a href="/tools/#fam-au">Network audit</a><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button></nav>
 <header class="head"><p class="code">AU-07 · Network audit</p>
 <h1><span>SAANO</span> Asset Hunt</h1><p class="val">Puts the asset register, the network's own inventory and a field scan side by side: assets in the books that nobody finds, working units that were never booked, units on the wrong site, and the book value at stake.</p><p class="who">For fixed asset accountants, internal audit and field operations.</p>
-<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a></nav></header>
+<nav class="jump" aria-label="On this page"><a href="#report">Result</a><a href="#intake">Your files</a><a href="#deliver">Downloads</a><a href="#how">How it works</a><a href="#product">Product: Rack to School</a></nav></header>
 <div class="work">
 <section class="zone intake" id="intake"><h2>Try it on your files</h2><p class="lead">Load the register with either of the two counts, or both. Units are matched by serial number; capitals, dashes and spaces do not matter.</p>
 <div id="inputs"></div>
@@ -36,6 +36,7 @@
 <section class="zone" id="how"><h2>How it works</h2><ol class="pipe" id="pipe"><li><b>Read the three lists</b><span></span></li><li><b>Match the serials</b><span></span></li><li><b>Pair the typing errors</b><span></span></li><li><b>Add up the value</b><span></span></li></ol><p class="miss"><b>If something is missing:</b> An asset on a site nobody scanned, of a type the network does not report, counts as not checked and never as a ghost.</p><div class="log" id="log">No run yet.</div></section>
 </div>
 <section class="gate" id="gate" hidden></section>
+<!--product--><section class="prod" id="product" data-ly="wide" data-in="flip" aria-labelledby="prod-h"><div class="pr-in"><div class="pr-head"><p class="pr-top">Product built on Asset Hunt <span>Concept, not built yet. Open for a first test.</span></p><h2 id="prod-h">Rack to School</h2><p class="pr-p">Forgotten network equipment is found, cleaned and given to technical schools with proper papers.</p></div><div class="pr-fig"><canvas role="img" aria-label="Drawing. Today: Old equipment sits in racks that no list mentions. With Rack to School: It is found, wiped and valued, and a technical school gets it with proper papers."></canvas><button class="pr-stop" type="button" aria-label="Pause the moving picture">Pause</button></div><div class="pr-side"><div class="pr-st two" role="group" aria-label="Compare today with the product"><button class="pr-s" type="button" data-s="0" aria-pressed="false"><b>Today</b><span>Old equipment sits in racks that no list mentions.</span></button><button class="pr-s" type="button" data-s="1" aria-pressed="true"><b>With Rack to School</b><span>The service matches the lists with the racks. Unused equipment is wiped, valued and donated, and finance gets a clean record.</span></button></div><dl class="pr-f"><div><dt>Who pays</dt><dd>Operators and education donors, a fee per tonne</dd></div><div><dt>First test</dt><dd>Match one equipment room and count items worth donating.</dd></div><div><dt>To settle first</dt><dd>Old radio and power equipment can be unsafe, and software licences may not transfer.</dd></div></dl><p class="pr-go"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20would%20like%20to%20run%20the%20first%20test%20of%20SAANO%20Rack%20to%20School." target="_blank" rel="noopener">Ask for the first test</a></p></div></div><script type="application/json">{"s": "@farm;rack -2.3 2.1 on=0 s=1.1 b=?>- v=1>1;server -2.6 -0.2 on=0 b=?>-;truck 0 0 v=0>1 c=gold;school 2.1 -2.3 s=1.15 on=.3>1;kid 2.1 2.1;kid 2.8 1.6 c=pink;doc -0.2 2.6 k=list n=0>1;~0>3 truck w=b q=1"}</script></section><!--/product-->
 <section class="about" aria-label="About this tool">
 <div><h2>What it reads</h2><ul><li><b>Asset register:</b> CSV or Excel: asset_tag, serial, type, site, book_value</li><li><b>Network inventory (optional):</b> CSV or Excel: serial, type, site</li><li><b>Field scan (optional):</b> CSV or Excel: serial, type, site</li><li><b>Your settings:</b> currency of the books</li></ul></div>
 <div><h2>What you can take away</h2><ul><li><b>Asset corrections (XLSX, CSV):</b> Each finding with tag, serial, both sites, value and the action, plus a sheet by site in Excel.</li><li><b>Recount sheet (CSV):</b> The ghosts by site, with empty columns for the second search in the field.</li><li><b>Asset audit note (PDF, DOCX):</b> The rings, the value at stake and the largest ghosts, for finance and audit.</li></ul></div>
@@ -53,5 +54,6 @@
 <script src="tool.js" defer></script>
 <script src="/line.js" data-l="zig ring fall" defer></script>
 <script src="/visits.js" defer></script>
+<script src="/tools/kit/product.js" defer></script>
 </body>
 </html>
