@@ -90,7 +90,7 @@
   var GX = 48, GY = 36, goal = new Float32Array(GX * GY), now = new Float32Array(GX * GY), bytes = new Uint8Array(GX * GY), rects = [], vw = 1, vh = 1, docH = 0, dirty = 0;
   function solid(c) { var m = /rgba?\(([^)]+)\)/.exec(c); if (!m) return c !== "transparent" && c.indexOf("color") === 0 && !/\/ *0(\.\d+)?\)/.test(c); var p = m[1].split(/[ ,/]+/); return p.length < 4 || +p[3] > .7; }
   function scan() {
-    vw = R.clientWidth; vh = innerHeight; docH = R.scrollHeight; rects = []; var sx = scrollX, sy = scrollY, left = 1500, rg = D.createRange();
+    vw = R.clientWidth; vh = innerHeight; docH = R.scrollHeight; rects = []; var sx = scrollX, sy = scrollY, left = 3200, rg = D.createRange();
     function put(r, tight) { if (r.width > 3 && r.height > 3) rects.push(r.left + sx - 4, r.top + sy - (tight ? 2 : 4), r.right + sx + 4, r.bottom + sy + (tight ? 2 : 4)); }
     function walk(e) {
       if (--left < 0 || e === cv) return; var t = e.tagName; if (t === "SCRIPT" || t === "STYLE" || t === "NOSCRIPT" || t === "TEMPLATE") return;
@@ -116,7 +116,7 @@
     var w = vw < 700 ? 24 : 36, rx = Math.ceil(w / cx), ry = Math.ceil(w / cy); /* scraps too small to read as wall go flat */
     keep.set(goal); pass(keep, rx, 1, GX, GY, 1); pass(keep, ry, GX, GY, GX, 1); pass(keep, rx, 1, GX, GY, 0); pass(keep, ry, GX, GY, GX, 0); for (n = 0; n < goal.length; n++) if (keep[n] < goal[n]) goal[n] = keep[n];
   }
-  function ease(f) { for (var n = 0, d; n < goal.length; n++) { d = goal[n] - now[n]; now[n] += d * (f ? 1 : d < 0 ? .34 : .07); bytes[n] = now[n] * 255; } }
+  function ease(f, dt) { var sink = 1 - Math.exp(-(dt || 33) / 75), rise = 1 - Math.exp(-(dt || 33) / 460); for (var n = 0, d; n < goal.length; n++) { d = goal[n] - now[n]; now[n] += d * (f ? 1 : d < 0 ? sink : rise); bytes[n] = now[n] * 255; } }
 
   /* ---------- the light, the lamp under the pointer, the ripples ---------- */
   var ptr = { x: -999, y: -999, a: 0, on: 0 }, rip = [], clock = 0, seen = 0, lastY = scrollY, idle = 0, dark = 0, bg = [1, 1, 1];
@@ -216,7 +216,7 @@
     if (P.soft ? 0 : dt > 62 && idle < 14) { if (++slow > 24) { slow = 0; if (!P.slower()) { still = true; on = false; paint(); return; } } } else if (slow) slow -= .5;
     clock += Math.min(dt, 120) / 1000; idle += dt / 1000; var dy = scrollY - lastY; lastY = scrollY; if (dy) idle = 0;
     ptr.a += ((ptr.on && idle < 9 ? 1 : 0) - ptr.a) * .08; if (++cnt % 20 === 0 && (R.scrollHeight !== docH || dirty)) { dirty = 0; scan(); }
-    aim(Math.max(-60, Math.min(60, dy))); ease(false); var t0 = performance.now(); P.draw();
+    aim(Math.max(-60, Math.min(60, dy))); ease(false, dt); var t0 = performance.now(); P.draw();
     if (P.soft) { var cost = performance.now() - t0; if (cost > 45 || (dt > 170 && idle < 14)) { if (++slow > 6) { slow = 0; if (!P.slower()) { still = true; on = false; paint(); } } } else if (slow) slow -= .25; }
   }
   function go() { var w = !D.hidden && !still; if (w && !on) { on = true; last = performance.now(); requestAnimationFrame(frame); } else if (!w) on = false; }
