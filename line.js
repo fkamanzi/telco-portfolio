@@ -15,7 +15,7 @@
   function measure() {
     var main = q("main .answer") || intake || q(".head") || q("main h1") || q("#rail") || q("main"); if (!main) return;
     var left = main.getBoundingClientRect().left, wide = left > 46; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-    c.hidden = !wide; c.style.visibility = wide ? "" : "hidden"; X = wide ? left - 30 : Math.max(6, left / 2); A = wide ? 11 : 2.6; S = wide ? 1 : .62;
+    X = wide ? left - 30 : Math.max(6, left / 2); A = wide ? 11 : 2.6; S = wide ? 1 : .62;
     c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px"; c.style.left = (X - W / 2) + "px";
     var list = [], f = q("#fest");
     list.push(f ? top(f) + f.offsetHeight / 2 : top(q("h1") || main) + 14);
@@ -78,8 +78,8 @@
       var ink = bad ? "#C62828" : blue;
       if (shape === "twin") { g.lineWidth = 1.8; g.strokeStyle = dark ? "#BFA74B" : "#AA922E"; trace(a, end, -1); g.stroke(); }
       g.lineWidth = 2.6; g.strokeStyle = ink; trace(a, end); g.stroke();
-      if (false) for (y = Math.ceil(a / 64) * 64; y < end; y += 64) { i = y / 64; var gl = still ? 1 : .62 + .38 * Math.sin(t * 2 + i * 1.7); g.fillStyle = ["#D0B027", "#D2412E", "#1F9F61", "#1794C9"][i % 4]; g.globalAlpha = gl; g.beginPath(); g.arc(W / 2 + off(y) + 5 * S, y - scrollY + 4, 3.1 * S + .4, 0, 7); g.fill(); g.globalAlpha = gl * .22; g.beginPath(); g.arc(W / 2 + off(y) + 5 * S, y - scrollY + 4, 8 * S, 0, 7); g.fill(); g.globalAlpha = 1; }
-      var n = move === "burst" ? 3 : 1, from = Math.max(y0, scrollY - 120), to = Math.min(lit, scrollY + H + 120);
+      if (fest) for (y = Math.ceil(a / 64) * 64; y < end; y += 64) { i = y / 64; var gl = still ? 1 : .62 + .38 * Math.sin(t * 2 + i * 1.7); g.fillStyle = ["#D0B027", "#D2412E", "#1F9F61", "#1794C9"][i % 4]; g.globalAlpha = gl; g.beginPath(); g.arc(W / 2 + off(y) + 5 * S, y - scrollY + 4, 3.1 * S + .4, 0, 7); g.fill(); g.globalAlpha = gl * .22; g.beginPath(); g.arc(W / 2 + off(y) + 5 * S, y - scrollY + 4, 8 * S, 0, 7); g.fill(); g.globalAlpha = 1; }
+      var n = move === "burst" ? 6 : move === "bunch" ? 5 : 3, from = Math.max(y0, scrollY - 120), to = Math.min(lit, scrollY + H + 120);
       if (!bad) for (i = 0; i < n; i++) { y = where(i, n, t, from, to); if (y == null || near(y) < .3) continue; g.save(); g.translate(W / 2 + off(y), y - scrollY); g.scale(S, S); g.fillStyle = g.strokeStyle = i % 2 ? (dark ? "#5BD08E" : "#20603D") : (dark ? "#B0E2FF" : "#035272"); DRAW[glyph](t + i * .7); g.restore(); }
     }
     for (i = 0; i < stops.length; i++) { y = stops[i]; if (y < a - 20 || y > b + 20) continue; var hit = y <= lit + 1, r = 5.4 * S + .6;
