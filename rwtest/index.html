@@ -4,10 +4,11 @@
 <script>
 (async()=>{await new Promise(r=>setTimeout(r,2500));const q=new URLSearchParams(location.search),ps=(q.get('p')||'/').split(','),ws=(q.get('w')||'1280').split(',').map(Number),H=+(q.get('h')||800),s=+(q.get('s')||.5),ys=(q.get('y')||'0').split(','),th=q.get('t')||'light',out=[];
 try{localStorage.setItem('saano_theme',th)}catch(e){}
+if(q.get('show')){document.body.style.background='#E9EEEC';document.getElementById('o').style.display='none';document.getElementById('g').style.cssText='gap:36px;padding:28px 40px;justify-content:center;flex-wrap:nowrap'}
 const g=document.getElementById('g'),o=document.getElementById('o');
-for(const p of ps)for(const w of ws)for(const y of ys){const c=document.createElement('div');c.className='c';c.style.cssText=`width:${w*s}px;height:${H*s}px`;const f=document.createElement('iframe');f.tabIndex=-1;f.style.cssText=`width:${w}px;height:${H}px;transform:scale(${s})`;c.append(f);g.append(c);
+for(const p of ps)for(const w of ws)for(const y of ys){const c=document.createElement('div');c.className='c';c.style.cssText=(q.get('show')?'border-radius:22px;box-shadow:0 2px 14px #0002;':'')+`width:${w*s}px;height:${H*s}px`;const f=document.createElement('iframe');f.tabIndex=-1;f.style.cssText=`width:${w}px;height:${H}px;transform:scale(${s})`;c.append(f);g.append(c);
  f.src=p;await new Promise(r=>{f.onload=r;setTimeout(r,15000)});
- let line=p;try{const d=f.contentDocument,W=f.contentWindow,e=d.documentElement;await new Promise(r=>setTimeout(r,400));let Y=y;if(/^[.#]/.test(y)){const el=d.querySelector(y);Y=el?el.getBoundingClientRect().top+W.scrollY-70:0}else if(y=='end')Y=1e7;e.style.scrollBehavior='auto';W.scrollTo(0,+Y);await new Promise(r=>setTimeout(r,1800));
+ let line=p;try{const d=f.contentDocument,W=f.contentWindow,e=d.documentElement;await new Promise(r=>setTimeout(r,400));if(q.get('show')){const k=d.createElement('style');k.textContent='html{scrollbar-width:none}';d.head.append(k)}let Y=y;if(/^[.#]/.test(y)){const el=d.querySelector(y);Y=el?el.getBoundingClientRect().top+W.scrollY-70:0}else if(y=='end')Y=1e7;e.style.scrollBehavior='auto';W.scrollTo(0,+Y);await new Promise(r=>setTimeout(r,1800));
  line=`${p} w${w} y${y}: docW=${e.scrollWidth}/${e.clientWidth} docH=${e.scrollHeight}`;if(q.get('c'))line+=' '+audit(d,W);if(!q.get('live'))W.requestAnimationFrame=()=>0}catch(x){line+=' '+(x.message||'').slice(0,40)}
  out.push(line);o.textContent=out.join('\n')}
 o.textContent+='\nDONE';
