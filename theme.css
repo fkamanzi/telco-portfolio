@@ -5,7 +5,7 @@ html{background:var(--bg,#FFFDF6)}
 html body{background-color:transparent!important;background-image:none!important;position:relative}
 /* sky: strongest above the page's first line, gone before the text gets dense */
 html body::before{content:"";position:absolute;z-index:-1;inset:0 0 auto 0;height:min(620px,90vh);pointer-events:none;
- background:radial-gradient(60% 80% at 88% 0,rgba(250,210,1,.16),rgba(250,210,1,0) 70%),linear-gradient(#DDF2FB,rgba(221,242,251,0))}
+ background:radial-gradient(42% 78% at 100% 0,rgba(255,232,120,.42),rgba(255,240,170,0) 100%),linear-gradient(90deg,rgba(255,253,246,0) 55%,#FFFDF6 92%),linear-gradient(#D9F0FB,rgba(217,240,251,0))}
 :root[data-theme="dark"] body::before{background:radial-gradient(55% 75% at 88% 0,rgba(76,200,245,.13),rgba(76,200,245,0) 70%),linear-gradient(#0B2F3C,rgba(11,47,60,0))}
 ::selection{background:#FAD201;color:#0C2018}
 
