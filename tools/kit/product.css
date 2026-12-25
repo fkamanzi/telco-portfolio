@@ -12,7 +12,7 @@ body[data-layout="band"] .prod{max-width:1120px;margin-inline:auto;width:calc(10
 .pr-fig canvas{display:block;width:100%;aspect-ratio:5/4;height:auto}
 .pr-stop{position:absolute;right:8px;bottom:8px;min-width:44px;min-height:44px;border:0;background:none;color:var(--pm);cursor:pointer;font:600 12.5px/1 var(--font-ui,"Archivo",system-ui,sans-serif);padding:0 8px;text-decoration:underline;text-underline-offset:3px}
 .pr-st{display:grid;gap:8px}
-.pr-s{display:block;width:100%;text-align:left;font:inherit;color:var(--pi);background:var(--panel);border:1.5px solid var(--pl);border-radius:10px;padding:10px 13px;min-height:44px}
+.pr-s{display:flex;flex-direction:column;justify-content:flex-start;width:100%;text-align:left;font:inherit;color:var(--pi);background:var(--panel);border:1.5px solid var(--pl);border-radius:10px;padding:10px 13px;min-height:44px}
 button.pr-s{cursor:pointer}
 .pr-s b{display:block;font-size:13.5px;line-height:1.3;margin:0 0 2px;color:var(--pm)}
 .pr-s span{display:block;font-size:15.5px;line-height:1.42}
@@ -23,8 +23,9 @@ button.pr-s{cursor:pointer}
 .pr-ctl button{flex:1 1 auto;min-height:48px;border:1.5px solid var(--pa);background:var(--panel);color:var(--pi);border-radius:10px;font:650 15px/1.2 var(--font-ui,"Archivo",system-ui,sans-serif);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pr-ctl button:active{background:var(--pa);color:var(--on,var(--bg))}
 .pr-bar{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--pa);pointer-events:none}
-.pr-bar::before,.pr-bar::after{position:absolute;top:6px;font:650 12.5px/1 var(--font-ui,"Archivo",system-ui,sans-serif);color:var(--pi);white-space:nowrap;background:var(--panel);padding:5px 7px;border-radius:6px}
-.pr-bar::before{content:"Today";right:8px}.pr-bar::after{content:"With it";left:8px}
+.pr-tag{position:absolute;top:10px;font:650 13px/1 var(--font-ui,"Archivo",system-ui,sans-serif);color:var(--pi);white-space:nowrap;background:var(--panel);padding:7px 9px;border-radius:7px;transition:opacity .2s;pointer-events:none}
+.pr-tag.l{left:10px}.pr-tag.r{right:10px}
+[data-ly="arch"] .pr-tag{top:auto;bottom:12px}[data-ly="arch"] .pr-tag.r{right:64px}
 .pr-f{margin:0;display:grid;gap:10px}
 .pr-f div{min-width:0}
 .pr-f dt{font-size:13.5px;font-weight:650;color:var(--pm);margin:0}
@@ -34,7 +35,8 @@ button.pr-s{cursor:pointer}
 .pr-go a:hover{background:var(--pi);color:var(--bg)}
 .pr-foot,.pr-side,.pr-stub,.pr-head,.pr-half{display:grid;gap:14px;align-content:start}
 .pr-pair{display:grid;gap:12px}
-.pr-pair>div{display:grid;gap:8px;align-content:start}
+.pr-pair>div{display:grid;gap:8px;grid-template-rows:auto 1fr}
+.pr-cv{position:relative}
 
 /* 1 tray: the scene stands on a tinted tray that runs past the text */
 [data-ly="tray"] .pr-fig{background:var(--ps);border-radius:26px;padding:8px}
@@ -83,6 +85,15 @@ button.pr-s{cursor:pointer}
 [data-ly="track"] .pr-s[aria-pressed="true"]::before{background:var(--pa)}
 [data-ly="track"] .pr-fig{background:radial-gradient(closest-side,var(--ps),transparent)}
 
+/* on a phone the comparison comes straight after the picture, and the name before a pair of pictures */
+@container prod (max-width:779.9px){
+ [data-ly="post"] .pr-side{display:contents}
+ [data-ly="post"] .pr-foot{order:1}
+ [data-ly="post"] .pr-side>.pr-f,[data-ly="post"] .pr-side>.pr-go{order:2}
+ [data-ly="lines"] .pr-foot{order:1}
+ [data-ly="lines"] .pr-side{order:2}
+ [data-ly="frame"] .pr-head{order:-1}
+}
 @container prod (min-width:560px){
  .pr-st.two{grid-template-columns:1fr 1fr}
  .pr-f{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 22px}
@@ -116,6 +127,7 @@ button.pr-s{cursor:pointer}
  [data-ly="lines"] .pr-head{grid-column:1/-1;display:grid;gap:10px}
  [data-ly="lines"] .pr-side{align-content:start;order:-1}
  [data-ly="lines"] .pr-head{order:-2}
+ [data-ly="lines"] .pr-fig canvas{aspect-ratio:3/2}
  [data-ly="frame"] .pr-in{justify-items:center;text-align:center}
  [data-ly="frame"] .pr-fig{width:min(100%,820px)}
  [data-ly="frame"] .pr-fig canvas{aspect-ratio:16/9}

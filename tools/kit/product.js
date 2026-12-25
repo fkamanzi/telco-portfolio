@@ -88,7 +88,7 @@ var ART = {
   txt: function (g, w, h, c, o) { var s = o.k.slice(o.k.indexOf(":") + 1).replace(/_/g, " "), z = Math.min(h * .62, w * 1.45 / Math.max(2, s.length)); text(g, s, w / 2, h / 2, z, c); },
   plain: function () {}
 };
-function art(g, w, h, o, c) { var k = (o.k || "lines").split(":")[0]; (ART[k] || ART.lines)(g, w, h, c || col(o.c, "ac"), o); }
+function art(g, w, h, o, c) { var k = (o.k || "lines").split(":")[0]; c = c || col(o.c, "ac"); if (E.p.dark) c = mix(c, "#04100C", .55); (ART[k] || ART.lines)(g, w, h, c, o); }
 function slab(k, w, h, t, c, z, fn) { /* a standing sheet facing L or R */
   if (k === "R") { box(0, 0, z, t, w, h, c); face("R", t / 2, 0, z + h, function (g) { g.translate(-w / 2, 0); fn(g, w, h); }); }
   else { box(0, 0, z, w, t, h, c); face("L", 0, t / 2, z + h, function (g) { g.translate(-w / 2, 0); fn(g, w, h); }); } }
@@ -289,8 +289,9 @@ var MOVER = { car: 1, van: 1, bus: 1, truck: 1, ambulance: 1, man: 1, kid: 1, en
 function draw(g, W, H, S, e, t, pal, font) {
   var X = EXT[S.g] || EXT.round, up = X[1];
   if (!S.up) { S.o.forEach(function (o) { [0, 1].forEach(function (i) { if (o.v[i] > .1 || o.v[1 - i] > .1) up = Math.max(up, gz(S.g, o.x[i], o.y[i]) + o.z[i] + (HT[o.t] || 1.2) * o.s[i] + (o.b[i] ? 1.15 : .15) - (o.x[i] + o.y[i]) / 2); }); }); S.f.forEach(function (f) { var a = S.o[f.a], b = S.o[f.b]; if (a && b && !MOVER[f.k] && f.k !== "line" && f.k !== "cut") up = Math.max(up, ((HT[a.t] || 1) * a.s[0] + (HT[b.t] || 1) * b.s[0]) * .41 + f.h + .3 - (a.x[0] + a.y[0] + b.x[0] + b.y[0]) / 4); }); S.up = up; }
-  var tall = S.up + X[2] + X[3] + .25, u = Math.min(W / (2 * X[0] + .3), H / tall);
-  E = { g: g, u: u, ox: W / 2, oy: (H - tall * u) / 2 + (S.up + .1) * u, t: t, p: pal, font: font || "Archivo,system-ui,sans-serif" };
+  var m = S.u, hw = m ? m[1] : X[0], upTo = m ? m[0] : S.up, tall = upTo + (m ? m[2] : X[2] + X[3]) + .3, u = Math.min(W / (2 * hw + .3), H / tall); /* S.u: measured room for this drawing */
+  E = { g: g, u: u, ox: W / 2, oy: (H - tall * u) / 2 + (upTo + .12) * u, t: t, p: pal, font: font || "Archivo,system-ui,sans-serif" };
+  if (S.fix) { u = E.u = S.fix.u; E.oy = S.fix.oy; }
   g.clearRect(0, 0, W, H); g.lineJoin = "round";
   (GR[S.g] || GR.round)();
   var k = ease(Math.max(0, Math.min(1, e))), L = [], base = E.u;
@@ -319,9 +320,9 @@ G.SAANO_SCENE = { draw: draw, parse: parse, palette: palette, things: A, grounds
 /* ---------- the section on the page ---------- */
 function page() {
   var D = document, R = D.documentElement, sec = D.getElementById("product"), src = sec && sec.querySelector("script[type='application/json']"); if (!src) return;
-  var cfg = JSON.parse(src.textContent), S = parse(cfg.s), mode = sec.getAttribute("data-in"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var cfg = JSON.parse(src.textContent), S = parse(cfg.s); S.u = cfg.u; var mode = sec.getAttribute("data-in"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var list = [].slice.call(sec.querySelectorAll("canvas")).map(function (c, i) { return { c: c, g: c.getContext && c.getContext("2d"), w: 0, h: 0, i: i }; }); if (!list.length || !list[0].g) return;
-  var range = sec.querySelector(".pr-ctl input"), hold = sec.querySelector(".pr-ctl button"), bar = sec.querySelector(".pr-bar"), stop = sec.querySelector(".pr-stop"), caps = [].slice.call(sec.querySelectorAll("button.pr-s"));
+  var range = sec.querySelector(".pr-ctl input"), hold = sec.querySelector(".pr-ctl button"), bar = sec.querySelector(".pr-bar"), tags = sec.querySelectorAll(".pr-tag"), stop = sec.querySelector(".pr-stop"), caps = [].slice.call(sec.querySelectorAll("button.pr-s"));
   var auto = !still && (mode === "flip" || mode === "scrub"), goal = auto ? 0 : 1, e = goal, cut = .5, clock = 2.3, seen = false, paused = still, raf = 0, last = 0, timer = 0, pal, font;
   function look() { var cs = getComputedStyle(sec), v = function (n, d) { return (cs.getPropertyValue(n) || "").trim() || d; }; pal = palette(R.getAttribute("data-theme") === "dark", v("--accent", "#0E7490"), v("--ink", "#102018"), v("--panel", "#FFFFFF")); font = cs.fontFamily; }
   function paint() {
@@ -331,13 +332,14 @@ function page() {
   }
   function busy() { return e !== goal || !paused; }
   function frame(now) { raf = 0; if (!seen) return; var dt = Math.min(.1, (now - last) / 1000); if (now - last >= 28) { last = now; if (!paused) clock += dt; if (e !== goal) { e = still ? goal : e < goal ? Math.min(goal, e + dt * 1.1) : Math.max(goal, e - dt * 1.1); if (range && mode === "scrub" && D.activeElement !== range) range.value = Math.round(e * 100); } paint(); } if (busy()) raf = requestAnimationFrame(frame); }
+  function side() { bar.style.left = cut * 100 + "%"; if (tags.length > 1) { tags[0].style.opacity = cut < .22 ? 0 : 1; tags[1].style.opacity = cut > .78 ? 0 : 1; } }
   function kick() { if (!raf && seen) { last = performance.now() - 40; raf = requestAnimationFrame(frame); } }
   function mark(k) { caps.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-s") === k)); }); }
   function go(k) { clearTimeout(timer); goal = k; mark(k); kick(); }
   function fit() { var ch = false; list.forEach(function (q) { var w = q.c.clientWidth, h = q.c.clientHeight, d = Math.min(2, window.devicePixelRatio || 1); if (w === q.w && h === q.h && d === q.d) return; q.w = w; q.h = h; q.d = d; q.c.width = Math.round(w * d); q.c.height = Math.round(h * d); ch = true; }); if (ch) { paint(); kick(); } }
   look(); mark(goal);
-  caps.forEach(function (b) { b.addEventListener("click", function () { var k = +b.getAttribute("data-s"); if (mode === "wipe") { cut = k ? 0 : 1; range.value = cut * 100; bar.style.left = cut * 100 + "%"; mark(k); paint(); } else go(k); }); });
-  if (range) { range.value = mode === "wipe" ? 50 : e * 100; range.addEventListener("input", function () { clearTimeout(timer); var v = range.value / 100; if (mode === "wipe") { cut = v; bar.style.left = v * 100 + "%"; mark(v < .15 ? 1 : v > .85 ? 0 : 2); } else { e = goal = v; mark(v < .5 ? 0 : 1); } paint(); }); if (mode === "wipe") mark(2); }
+  caps.forEach(function (b) { b.addEventListener("click", function () { var k = +b.getAttribute("data-s"); if (mode === "wipe") { cut = k ? 0 : 1; range.value = cut * 100; side(); mark(k); paint(); } else go(k); }); });
+  if (range) { range.value = mode === "wipe" ? 50 : e * 100; range.addEventListener("input", function () { clearTimeout(timer); var v = range.value / 100; if (mode === "wipe") { cut = v; side(); mark(v < .15 ? 1 : v > .85 ? 0 : 2); } else { e = goal = v; mark(v < .5 ? 0 : 1); } paint(); }); if (mode === "wipe") mark(2); }
   if (hold) { hold.addEventListener("pointerdown", function () { go(0); }); ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (n) { hold.addEventListener(n, function () { if (goal !== 1) go(1); }); }); hold.addEventListener("contextmenu", function (ev) { ev.preventDefault(); }); hold.addEventListener("keydown", function (ev) { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); if (goal) go(0); } }); hold.addEventListener("keyup", function () { go(1); }); }
   if (stop) { stop.hidden = still; stop.addEventListener("click", function () { paused = !paused; stop.textContent = paused ? "Play" : "Pause"; stop.setAttribute("aria-label", paused ? "Play the moving picture" : "Pause the moving picture"); kick(); }); }
   if ("ResizeObserver" in window) { var ro = new ResizeObserver(fit); list.forEach(function (q) { ro.observe(q.c); }); } else addEventListener("resize", fit);
