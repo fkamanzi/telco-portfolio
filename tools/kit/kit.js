@@ -1692,7 +1692,7 @@ V.heat = (rows, cols, vals, txt, o) => {
   const T = flat ? 40 : Math.max(40, Math.ceil(Math.sin(rad) * Math.max(...heads.map((c) => V.tw(c, 12)))) + 24);
   const padR = flat ? 6 : Math.max(6, Math.ceil(Math.cos(rad) * V.tw(heads[heads.length - 1], 12) - cw / 2 + 12));
   const w = lw + cols.length * cw + padR, h = T + rows.length * rh + 4;
-  const col = (v) => { if (!Number.isFinite(v)) return V.C.soft; return v < 0.33 ? `color-mix(in srgb, var(--green) ${Math.round(55 + v * 60)}%, var(--surface))` : v < 0.66 ? `color-mix(in srgb, var(--amber) ${Math.round(60 + (v - 0.33) * 80)}%, var(--surface))` : `color-mix(in srgb, var(--red) ${Math.round(65 + (v - 0.66) * 90)}%, var(--surface))`; };
+  const col = (v) => { if (!Number.isFinite(v)) return V.C.soft; return v < 0.33 ? `color-mix(in srgb, var(--green) ${Math.round(82 + v * 50)}%, var(--surface))` : v < 0.66 ? `color-mix(in srgb, var(--amber) ${Math.round(86 + (v - 0.33) * 40)}%, var(--surface))` : `color-mix(in srgb, var(--red) ${Math.round(88 + (v - 0.66) * 35)}%, var(--surface))`; };
   let s = "";
   cols.forEach((c, j) => { const cx = lw + j * cw + cw / 2; s += flat ? `<text x="${cx}" y="${T - 12}" text-anchor="middle" class="vs">${V.e(heads[j])}</text>` : `<text x="${cx - 6}" y="${T - 10}" class="vs" transform="rotate(-32 ${cx - 6} ${T - 10})">${V.e(heads[j])}</text>`; });
   rows.forEach((r, i) => {

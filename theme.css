@@ -21,6 +21,9 @@ html .btn.ghost,html .btn.small,html input:not([type=range]):not([type=file]):no
 
 html .sev.serious i{color:#0b0b0b} html .dirtag.UL{background:#00648B} html .dirtag.DL{background:#A33F16}
 
+html .btn.btn.btn.btn:disabled{opacity:1;background:#E6ECE8;color:#40524A;border-color:#8FA398;box-shadow:none}
+html[data-theme=dark] .btn.btn.btn.btn:disabled{background:#1C383C;color:#BFD0C9;border-color:#55706B}
+
 /* the hills that close each page; land.js draws them */
 #land{display:block;position:relative;width:100%;height:clamp(150px,20vw,270px);margin-top:clamp(40px,7vw,96px);overflow:hidden;pointer-events:none}
 #land svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
