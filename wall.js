@@ -106,7 +106,7 @@
   }
   var PAR = still ? 1 : .62, ramp, near;
   function aim(dy) { /* how high the ridges should stand in each cell of a coarse grid */
-    ramp = vw < 700 ? 40 : 92; near = vw < 700 ? 9 : 16; var cx = vw / GX, cy = vh / GY, sy = scrollY, i, j, k, n = 0, live = [];
+    ramp = vw < 700 ? 38 : 84; near = vw < 700 ? 8 : 18; var cx = vw / GX, cy = vh / GY, sy = scrollY, i, j, k, n = 0, live = [];
     for (k = 0; k < rects.length; k += 4) if (rects[k + 3] - sy > -140 && rects[k + 1] - sy < vh + 140) live.push(rects[k], rects[k + 1] - sy + Math.min(0, -dy * 3), rects[k + 2], rects[k + 3] - sy + Math.max(0, -dy * 3));
     for (j = 0; j < GY; j++) for (i = 0; i < GX; i++, n++) { var x = (i + .5) * cx, y = (j + .5) * cy, m = 1e6;
       for (k = 0; k < live.length; k += 4) { var a = Math.max(live[k] - x, x - live[k + 2], 0), b = Math.max(live[k + 1] - y, y - live[k + 3], 0), d = a * a + b * b; if (d < m) { m = d; if (!d) break; } }
@@ -154,7 +154,7 @@
     " vec3 lit=col*mix(.52+.62*d,.2+.42*d,dark)*ed*gr*vec3(1.02,1.,.97)+pow(d,18.)*mix(.14,.1,dark);",
     " lit+=(col*.55+vec3(.16,.13,.04))*lamp*mix(.5,1.5,dark)+wv*vec3(.16,.14,.04)*h;",
     " lit=mix(lit,mix(vec3(1.,.97,.72),vec3(1.,.9,.45),dark),clamp(call*1.5,0.,.95));",
-    " gl_FragColor=vec4(mix(bg,lit,smoothstep(0.,.75,up)),1.);}"].join("\n");
+    " float rag=up+(hash(vec2(n*1.7,floor(c)+3.))-.5)*.34*step(up,.98);gl_FragColor=vec4(mix(bg,lit,smoothstep(.34,.6,rag)),1.);}"].join("\n");
 
   function pack(S, u) { return { a: [S.m, S.P, S.N, S.bw], b: [S.turn, S.R1, S.R2, S.m2], c: [S.N2, S.ox, S.oy, S.seq.length], q: S.seq.concat([0, 0, 0, 0, 0]).slice(0, 5) }; }
   function which() { /* the one or two walls in view */
@@ -190,7 +190,7 @@
         var wh = which(), A = walls[wh[0]], B = walls[wh[1]], L = sun(), oy = scrollY * PAR, x, y, n, q = 0, bgr = bg[0] * 255, bgg = bg[1] * 255, bgb = bg[2] * 255, base = dark ? .2 : .52, gain = dark ? .42 : .62, spec = dark ? 26 : 36, ch = (cv.clientHeight || innerHeight);
         for (y = 0; y < h; y++) { var Y = (y + .5) / s, gy = Math.max(0, Math.min(GY - 1.001, Y / ch * GY - .5)), j = F(gy), fy = gy - j;
           for (x = 0; x < w; x++, q += 4) { var X = (x + .5) / s, gx = Math.max(0, Math.min(GX - 1.001, X / vw * GX - .5)), i = F(gx), fx = gx - i, c = j * GX + i, up = (now[c] * (1 - fx) + now[c + 1] * fx) * (1 - fy) + (now[c + GX] * (1 - fx) + now[c + GX + 1] * fx) * fy;
-            if (up < .012) { d[q] = bgr; d[q + 1] = bgg; d[q + 2] = bgb; continue; }
+            if (up < .16) { d[q] = bgr; d[q + 1] = bgg; d[q + 2] = bgb; continue; }
             var py = Y + oy, S = py > wh[2] + Math.abs(X % 72 - 36) * .9 ? B : A; W0.field(S, X + S.ox, py + S.oy);
             var f = o[0]; n = F(f); var k = 2 * (f - n) - 1, col = PAL[W0.tone(S, n, o[4])], wv = 0;
             for (var r = 0; r < rip.length; r++) { var a = clock - rip[r][2]; if (a < 2.2) { var dd = (Math.sqrt((X - rip[r][0]) * (X - rip[r][0]) + (Y - rip[r][1]) * (Y - rip[r][1])) - a * 620) / 70; wv += Math.exp(-dd * dd) * (1 - a / 2.2); } }
@@ -198,7 +198,7 @@
             var lum = (base + gain * df) * (1 - k8 * .5 * Math.min(hh, 1)), sp = Math.pow(df, 18) * spec, lm = 0;
             if (ptr.a > .02) { var lx = ptr.x - X, ly = ptr.y - Y, pd = lx * lx + ly * ly + 9025; if (pd < 220000) { var pq = Math.sqrt(pd); lm = ptr.a * Math.max(0, (nx * lx + ny * ly + nz * 95) / pq) * Math.exp(-pd / 52000) * (dark ? 1.5 : .5); } }
             var id = W0.hash(n + o[4] * 3, F(o[4]) + 7), call = 0; if (id > .72 && !still) { var u = o[1] / (520 + id * 260) - clock * (.1 + .16 * id) + id * 5; u -= F(u); if (u > .8) call = Math.min(.95, 1.5 * Math.pow(u, 26) * Math.min(1, (1 - u) / .03) * (1 - k2) * hh); }
-            var m = Math.min(1, up / .75); m = m * m * (3 - 2 * m);
+            var m = up + (up < .98 ? (W0.hash(n * 1.7, F(o[4]) + 3) - .5) * .34 : 0); m = Math.max(0, Math.min(1, (m - .34) / .26)); m = m * m * (3 - 2 * m);
             var cr = col[0] * lum * 1.02 + sp + (col[0] * .55 + 41) * lm + wv * 41 * hh, cg = col[1] * lum + sp + (col[1] * .55 + 33) * lm + wv * 36 * hh, cb = col[2] * lum * .97 + sp + (col[2] * .55 + 10) * lm + wv * 10 * hh;
             if (call) { cr += (255 - cr) * call; cg += ((dark ? 230 : 247) - cg) * call; cb += ((dark ? 115 : 184) - cb) * call; }
             d[q] = bgr + (cr - bgr) * m; d[q + 1] = bgg + (cg - bgg) * m; d[q + 2] = bgb + (cb - bgb) * m; } }
