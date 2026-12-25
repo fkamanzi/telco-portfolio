@@ -10,6 +10,11 @@ html body{background-color:transparent;background-image:none}
 body>main,body>.wrap:not(.top){position:relative}
 body::after{content:"";display:block;height:clamp(150px,24vw,330px)}
 
+/* on a phone the words fill the width, so the catalogue tools open on a band of wall and leave a strip between their parts */
+@media (max-width:760px){body[data-slug]::before{content:"";display:block;height:clamp(84px,24vw,150px)}
+ body[data-slug]:not([data-layout="paper"]) .work{gap:86px}body[data-slug] .about,body[data-slug] .offer,body[data-slug] .next{margin-top:86px}}
+@media print{body[data-slug]::before{display:none}}
+
 /* main buttons: flag yellow, dark words */
 html .btn:not(.ghost):not(.small):not(.wa),html .ep .ep-b{background:var(--cta);color:var(--cta-ink);border:1.5px solid var(--cta-edge)}
 html .btn:not(.ghost):not(.small):not(.wa):hover,html .ep .ep-b:hover{background:#00A1DE;color:#04161A;border-color:#04161A;filter:none}
