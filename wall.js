@@ -213,7 +213,7 @@
     clock += Math.min(dt, 120) / 1000; idle += dt / 1000; var dy = scrollY - lastY; lastY = scrollY; if (dy) idle = 0;
     ptr.a += ((ptr.on && idle < 9 ? 1 : 0) - ptr.a) * .08; if (++cnt % 20 === 0 && (R.scrollHeight !== docH || dirty)) { dirty = 0; scan(); }
     aim(Math.max(-60, Math.min(60, dy))); ease(false); var t0 = performance.now(); P.draw();
-    if (P.soft) { var cost = performance.now() - t0; if (cost > 60) { if (++slow > 6) { slow = 0; P.slower(); } } }
+    if (P.soft) { var cost = performance.now() - t0; if (cost > 45 || (dt > 170 && idle < 14)) { if (++slow > 6) { slow = 0; if (!P.slower()) { still = true; on = false; paint(); } } } else if (slow) slow -= .25; }
   }
   function go() { var w = !D.hidden && !still; if (w && !on) { on = true; last = performance.now(); requestAnimationFrame(frame); } else if (!w) on = false; }
   function redo() { small = innerWidth < 700; P.size(); scan(); if (still || !on) paint(); }
