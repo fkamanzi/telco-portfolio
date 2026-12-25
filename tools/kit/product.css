@@ -63,8 +63,9 @@ button.pr-s{cursor:pointer}
 [data-ly="lines"] .pr-in{border:2px solid var(--pi);padding:16px;background:var(--panel)}
 [data-ly="lines"] .pr-f div{border-top:1px solid var(--pi);padding:9px 0 0}
 [data-ly="lines"] .pr-fig{border-block:1px solid var(--pi)}
+[data-ly="lines"] .pr-fig{background:var(--pt)}
 /* 8 plaque: framed picture, plaque below */
-[data-ly="frame"] .pr-fig{border:10px solid var(--ps);outline:1.5px solid var(--pa);background:var(--panel)}
+[data-ly="frame"] .pr-fig{border:10px solid var(--ps);outline:1.5px solid var(--pa);background:var(--pt)}
 /* 9 slope: a slanted field behind the scene */
 [data-ly="slope"] .pr-fig::before{content:"";position:absolute;inset:14% 0 0;background:var(--ps);clip-path:polygon(0 18%,100% 0,100% 82%,0 100%)}
 [data-ly="slope"] .pr-fig canvas{position:relative}
