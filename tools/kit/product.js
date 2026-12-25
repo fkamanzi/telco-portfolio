@@ -344,6 +344,11 @@ function page() {
   new MutationObserver(function () { look(); paint(); }).observe(R, { attributes: true, attributeFilter: ["data-theme"] });
   if (D.fonts && D.fonts.ready) D.fonts.ready.then(function () { paint(); });
   var first = true; if ("IntersectionObserver" in window) new IntersectionObserver(function (a) { a.forEach(function (x) { seen = x.isIntersecting; }); if (seen) { fit(); kick(); if (first && auto) { first = false; timer = setTimeout(function () { go(1); }, 1900); } } }, { threshold: .25 }).observe(sec.querySelector(".pr-fig")); else { seen = true; fit(); kick(); }
+  // A link straight to #product: the tool's sample above it fills in after the page opens, so hold the section in place until it has, or until the reader moves.
+  if (location.hash === "#product" && "ResizeObserver" in window) {
+    var hold2 = new ResizeObserver(function () { try { sec.scrollIntoView({ behavior: "instant", block: "start" }); } catch (e) { sec.scrollIntoView(); } }), away = function () { hold2.disconnect(); };
+    hold2.observe(D.body); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (n) { addEventListener(n, away, { once: true, passive: true }); }); setTimeout(away, 6000);
+  }
 }
 if (typeof document !== "undefined" && document.getElementById) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", page); else page(); }
 })(typeof window === "undefined" ? globalThis : window);
