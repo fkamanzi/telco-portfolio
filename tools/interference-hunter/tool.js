@@ -167,7 +167,7 @@ TK.ran.cid = (s) => { const t = String(s == null ? "" : s).trim(); const last = 
 /* OP-05 Interference Hunter */
 (function () {
   const Q = 900000, DAY = 86400000;
-  const SIG = { ext: { t: "Outside source", c: "var(--red)", hex: "#C8322C" }, pim: { t: "PIM suspect", c: "var(--purple)", hex: "#6941C6" }, int: { t: "Inside your network", c: "var(--amber)", hex: "#C97A08" }, unclear: { t: "Raised, signature unclear", c: "var(--navy)", hex: "#0E2A47" }, clean: { t: "Clean", c: "var(--green)", hex: "#1A7F37" } };
+  const SIG = { ext: { t: "Outside source", c: "var(--red)", hex: "#C8322C" }, pim: { t: "PIM suspect", c: "var(--purple)", hex: "#027172" }, int: { t: "Inside your network", c: "var(--amber)", hex: "#B0890A" }, unclear: { t: "Raised, signature unclear", c: "var(--navy)", hex: "#002D42" }, clean: { t: "Clean", c: "var(--green)", hex: "#0B7F4B" } };
 
   /* ---------- sample: 10 sites, 30 cells, 14 days of 15-minute PM, illustrative ---------- */
   function sample() {

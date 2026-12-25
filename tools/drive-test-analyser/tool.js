@@ -114,7 +114,7 @@
 
   /* ---------- visuals ---------- */
   const RC = (v) => (!Number.isFinite(v) ? "var(--muted)" : v >= -90 ? "var(--green)" : v >= -100 ? "var(--blue)" : v >= -110 ? "var(--amber)" : "var(--red)");
-  const RH = (v) => (!Number.isFinite(v) ? "#8A94A3" : v >= -90 ? "#1A7F37" : v >= -100 ? "#2E6FD8" : v >= -110 ? "#C97A08" : "#C8322C");
+  const RH = (v) => (!Number.isFinite(v) ? "#8A94A3" : v >= -90 ? "#0B7F4B" : v >= -100 ? "#0B7EAC" : v >= -110 ? "#B0890A" : "#C8322C");
   const SC = (v) => (!Number.isFinite(v) ? "var(--muted)" : v >= 13 ? "var(--green)" : v >= 5 ? "var(--blue)" : v >= 0 ? "var(--amber)" : "var(--red)");
   const halo = (svg) => svg.replace(/<text (?=[^>]*class="v[ls]")/g, '<text paint-order="stroke" stroke="var(--mapbg)" stroke-width="4" stroke-linejoin="round" ');
   function siteMarks(res, hi) { return Array.from(TK.groupBy(res.plan, (c) => c.site || c.cell)).map(([id, cs]) => ({ lat: cs[0].lat, lon: cs[0].lon, r: 3.5, color: "var(--navy)", label: `Site ${id}`, sectors: cs.filter((c) => Number.isFinite(c.az)).map((c) => ({ az: c.az, bw: 50, r: 14, color: hi && hi.includes(c.cell) ? "var(--red)" : "var(--navy)", op: hi && hi.includes(c.cell) ? 0.95 : 0.55 })) })); }
@@ -149,7 +149,7 @@
   }
 
   /* ---------- deliverables ---------- */
-  function kml(res) { return TK.geo.kml("Drive maps", { styles: ["#1A7F37", "#2E6FD8", "#C97A08", "#C8322C", "#8A94A3"].map((c, i) => ({ id: "r" + i, color: c, scale: 0.5 })), points: res.B.map((b) => ({ name: `${TK.fmt(b.rsrp, 1)} dBm`, desc: `SINR ${TK.fmt(b.sinr, 1)} dB · RSRQ ${TK.fmt(b.rsrq, 1)} dB · ${TK.fmt(b.thp, 1)} Mbit/s · PCI ${b.pci} · ${b.n} samples`, lat: b.la, lon: b.lo, style: "r" + (["#1A7F37", "#2E6FD8", "#C97A08", "#C8322C", "#8A94A3"].indexOf(RH(b.rsrp))) })) }); }
+  function kml(res) { return TK.geo.kml("Drive maps", { styles: ["#0B7F4B", "#0B7EAC", "#B0890A", "#C8322C", "#8A94A3"].map((c, i) => ({ id: "r" + i, color: c, scale: 0.5 })), points: res.B.map((b) => ({ name: `${TK.fmt(b.rsrp, 1)} dBm`, desc: `SINR ${TK.fmt(b.sinr, 1)} dB · RSRQ ${TK.fmt(b.rsrq, 1)} dB · ${TK.fmt(b.thp, 1)} Mbit/s · PCI ${b.pci} · ${b.n} samples`, lat: b.la, lon: b.lo, style: "r" + (["#0B7F4B", "#0B7EAC", "#B0890A", "#C8322C", "#8A94A3"].indexOf(RH(b.rsrp))) })) }); }
   async function swapPdf(res) {
     const blocks = [{ h: "Swapped sectors" }, { p: res.sw.length ? `${res.sw.length} swap${nS(res.sw.length)} confirmed with ${res.conf} or more bins in both directions.` : `No swap confirmed with ${res.conf} or more bins in both directions.` }];
     res.sw.forEach((s) => blocks.push({ h: `Site ${s.site}: ${s.a} and ${s.c}`, level: 2 }, { kv: [["Bins served by " + s.a + " where " + s.c + " is planned", String(s.ab)], ["Bins served by " + s.c + " where " + s.a + " is planned", String(s.ba)], ["Action", "Check and correct the feeders or jumpers of both sectors, then rerun this stretch"]] }, { svg: swapSvg(res, s), caption: "Bins around the site, coloured by the sector that served them" }, { table: { headers: ["Bin centre", "Served by", "Planned sector there", "RSRP (dBm)"], rows: s.bins.slice(0, 25).map((b) => [`${b.la.toFixed(5)}, ${b.lo.toFixed(5)}`, b.served.cell, b.expected.cell, TK.fmt(b.rsrp, 1)]) } }));
