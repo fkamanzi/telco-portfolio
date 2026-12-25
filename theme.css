@@ -3,7 +3,7 @@
 :root{--rw-blue:#00A1DE;--rw-yellow:#FAD201;--rw-green:#20603D;--cta:#FAD201;--cta-ink:#0C2018;--cta-edge:#0C2018}
 :root[data-theme="dark"]{--cta-edge:#FAD201}
 html{background:var(--bg,#FFFDF3)}
-html body{background-color:transparent;background-image:none}
+html body{background-color:transparent!important;background-image:none!important}
 ::selection{background:#FAD201;color:#0C2018}
 
 /* openings where nothing covers the wall: above the page and at its foot */
