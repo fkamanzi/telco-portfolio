@@ -223,7 +223,7 @@
   }
 
   /* ---------- visuals ---------- */
-  const COLS = ["var(--green)", "var(--blue)", "var(--amber)", "var(--red)"], HEX = ["#0B7F4B", "#0B7EAC", "#B0890A", "#C8322C"];
+  const COLS = ["var(--green)", "var(--blue)", "var(--amber)", "var(--red)"], HEX = ["#1A7F37", "#2E6FD8", "#C97A08", "#C8322C"];
   const clsOf = (v, th) => (!Number.isFinite(v) ? 3 : v >= th[0] ? 0 : v >= th[1] ? 1 : v >= th[2] ? 2 : 3);
   const halo = (svg) => svg.replace(/<text (?=[^>]*class="v[ls]")/g, '<text paint-order="stroke" stroke="var(--mapbg)" stroke-width="4" stroke-linejoin="round" ');
   function mapSvg(res, b, h) {
@@ -266,7 +266,7 @@
     const m = res.maps[b]; const half = res.step / 2; const rowsPoly = []; const byJ = TK.groupBy(m.map((x, q) => ({ q, c: clsOf(x.cal, res.cls) })), (x) => res.sq[x.q].j);
     for (const [, xs] of byJ) { xs.sort((a, c) => res.sq[a.q].i - res.sq[c.q].i); let run = null; const flush = () => { if (!run) return; const A = res.sq[run.a], B = res.sq[run.b]; const P2 = TK.geo.proj(A.la, A.lo); const [ax, ay] = P2.xy(A.la, A.lo), [bx] = P2.xy(B.la, B.lo); rowsPoly.push({ c: run.c, coords: [P2.ll(ax - half, ay - half), P2.ll(bx + half, ay - half), P2.ll(bx + half, ay + half), P2.ll(ax - half, ay + half)] }); run = null; }; for (const x of xs) { if (run && run.c === x.c && res.sq[x.q].i === res.sq[run.b].i + 1) run.b = x.q; else { flush(); run = { a: x.q, b: x.q, c: x.c }; } } flush(); }
     const names = [`RSRP ≥ ${res.cls[0]} dBm`, `RSRP ${res.cls[1]} to ${res.cls[0]} dBm`, `RSRP ${res.cls[2]} to ${res.cls[1]} dBm`, `RSRP below ${res.cls[2]} dBm`];
-    return TK.geo.kml(`Coverage ${b}`, { styles: HEX.map((h, i) => ({ id: "c" + i, color: h })).concat([{ id: "site", color: "#002D42" }, { id: "gap", color: "#C8322C", width: 3 }]), polys: rowsPoly.map((p) => ({ name: names[p.c], style: "c" + p.c, coords: p.coords })), points: TK.uniq(res.cells.filter((c) => c.bandK === b).map((c) => c.site)).map((s) => { const c = res.cells.find((x) => x.site === s); return { name: `Site ${s}`, lat: c.lat, lon: c.lon, style: "site" }; }).concat((res.gaps[b] || []).map((g, i) => ({ name: `Gap ${i + 1}`, desc: `${TK.fmt(g.area, 2)} km², ${Number.isFinite(g.users) ? `${TK.fmt(g.users)} users, ` : ""}${g.real ? `real gap, core ${TK.fmt(g.core, 2)} km²` : "marginal"}`, lat: g.la, lon: g.lo, style: "gap" }))) });
+    return TK.geo.kml(`Coverage ${b}`, { styles: HEX.map((h, i) => ({ id: "c" + i, color: h })).concat([{ id: "site", color: "#0E2A47" }, { id: "gap", color: "#C8322C", width: 3 }]), polys: rowsPoly.map((p) => ({ name: names[p.c], style: "c" + p.c, coords: p.coords })), points: TK.uniq(res.cells.filter((c) => c.bandK === b).map((c) => c.site)).map((s) => { const c = res.cells.find((x) => x.site === s); return { name: `Site ${s}`, lat: c.lat, lon: c.lon, style: "site" }; }).concat((res.gaps[b] || []).map((g, i) => ({ name: `Gap ${i + 1}`, desc: `${TK.fmt(g.area, 2)} km², ${Number.isFinite(g.users) ? `${TK.fmt(g.users)} users, ` : ""}${g.real ? `real gap, core ${TK.fmt(g.core, 2)} km²` : "marginal"}`, lat: g.la, lon: g.lo, style: "gap" }))) });
   }
   async function calReport(res) {
     const blocks = [];

@@ -106,7 +106,7 @@
   }
 
   /* ---------- visuals ---------- */
-  const COLS = ["var(--green)", "var(--blue)", "var(--amber)", "var(--red)"], HEX = ["#0B7F4B", "#0B7EAC", "#B0890A", "#C8322C"];
+  const COLS = ["var(--green)", "var(--blue)", "var(--amber)", "var(--red)"], HEX = ["#1A7F37", "#2E6FD8", "#C97A08", "#C8322C"];
   const clsOf = (v, th) => (v >= th[0] ? 0 : v >= th[1] ? 1 : v >= th[2] ? 2 : 3);
   const halo = (svg) => svg.replace(/<text (?=[^>]*class="v[ls]")/g, '<text paint-order="stroke" stroke="var(--mapbg)" stroke-width="4" stroke-linejoin="round" ');
   function mapSvg(res, h) {
@@ -138,7 +138,7 @@
   function kml(res) {
     const half = res.sz / 2; const P = TK.geo.proj(res.P0[0], res.P0[1]);
     const polys = res.sqs.map((q) => { const [x, y] = P.xy(q.la, q.lo); const c = q.n >= res.minN ? clsOf(q.med, res.cls) : 4; return { name: q.n >= res.minN ? `${TK.fmt(q.med, 0)} dBm · ${q.n} samples · ${q.users.size} users` : `unknown · ${q.n} samples`, style: "c" + c, coords: [P.ll(x - half, y - half), P.ll(x + half, y - half), P.ll(x + half, y + half), P.ll(x - half, y + half)] }; });
-    return TK.geo.kml("User coverage map", { styles: HEX.map((h, i) => ({ id: "c" + i, color: h })).concat([{ id: "c4", color: "#8A94A3" }, { id: "weak", color: "#C8322C" }, { id: "ovl", color: "#027172" }]), polys, points: res.weak.map((a, i) => ({ name: `Weak area ${i + 1}`, desc: `${TK.fmt(a.users)} users, median ${TK.fmt(a.med, 0)} dBm`, lat: a.la, lon: a.lo, style: "weak" })).concat(res.ovl.map((a, i) => ({ name: `Overlap ${i + 1}`, desc: `${a.cells.length} cells: ${a.cells.slice(0, 5).map((c) => c[0]).join(", ")}`, lat: a.la, lon: a.lo, style: "ovl" }))) });
+    return TK.geo.kml("User coverage map", { styles: HEX.map((h, i) => ({ id: "c" + i, color: h })).concat([{ id: "c4", color: "#8A94A3" }, { id: "weak", color: "#C8322C" }, { id: "ovl", color: "#6941C6" }]), polys, points: res.weak.map((a, i) => ({ name: `Weak area ${i + 1}`, desc: `${TK.fmt(a.users)} users, median ${TK.fmt(a.med, 0)} dBm`, lat: a.la, lon: a.lo, style: "weak" })).concat(res.ovl.map((a, i) => ({ name: `Overlap ${i + 1}`, desc: `${a.cells.length} cells: ${a.cells.slice(0, 5).map((c) => c[0]).join(", ")}`, lat: a.la, lon: a.lo, style: "ovl" }))) });
   }
 
   TK.tool({

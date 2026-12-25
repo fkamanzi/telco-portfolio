@@ -58,7 +58,7 @@
     return TK.viz.svg(w, h, g);
   }
   const row = (x) => [x.id, x.la, x.lo, Math.round(x.v * 1e4) / 1e4, Math.round(x.own * 100) / 100, x.nb.length - 1, Number.isFinite(x.nm) ? Math.round(x.nm * 1e4) / 1e4 : "", Math.round(x.z * 100) / 100, Number(x.p.toPrecision(3)), x.c === "hot" ? "hot cluster " + x.h : x.lone ? "bad on its own" : x.c === "good" ? "good cluster" : ""], head = ["site", "latitude", "longitude", "value", "own_score", "neighbours", "neighbour_mean", "gi_star", "p_value", "finding"];
-  const kml = (res) => TK.geo.kml("Hot spots", { styles: [{ id: "hot", color: "#C8322C" }, { id: "lone", color: "#027172" }, { id: "good", color: "#0B7F4B", scale: 0.7 }], points: res.xs.filter((x) => x.c !== "none" || x.lone).map((x) => ({ name: x.id, desc: `${res.kpi} ${nv(x.v)}, Gi* ${TK.fmt(x.z, 1)}`, style: x.lone ? "lone" : x.c, lat: x.la, lon: x.lo })), polys: [] });
+  const kml = (res) => TK.geo.kml("Hot spots", { styles: [{ id: "hot", color: "#C8322C" }, { id: "lone", color: "#6941C6" }, { id: "good", color: "#1A7F37", scale: 0.7 }], points: res.xs.filter((x) => x.c !== "none" || x.lone).map((x) => ({ name: x.id, desc: `${res.kpi} ${nv(x.v)}, Gi* ${TK.fmt(x.z, 1)}`, style: x.lone ? "lone" : x.c, lat: x.la, lon: x.lo })), polys: [] });
   TK.tool({
     code: "PT-07", name: "Hot Spot Lens", cat: "Daily patrol",
     value: "Tells areas where a KPI is bad together from single bad sites, with the Getis-Ord Gi* statistic, and draws both on a map.",

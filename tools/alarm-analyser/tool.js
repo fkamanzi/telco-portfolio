@@ -205,7 +205,7 @@
     const pts = [], polys = [];
     res.hot.forEach((h) => { const s = res.inv.get(h.site); if (!s || !Number.isFinite(s.lat)) return; const az = Number.isFinite(h.sector) && s.az[h.sector - 1] !== undefined ? s.az[h.sector - 1] : 0; polys.push({ name: `${h.site} sector ${Number.isFinite(h.sector) ? h.sector : "?"} · ${h.kind}`, desc: `${h.n} alarms, ${TK.fmtTime(h.first)} to ${TK.fmtTime(h.last)}`, style: h.kind === "PIM" ? "pim" : "vswr", coords: TK.geo.sector(s.lat, s.lon, az, 60, 0.6) }); });
     res.sites.slice(0, 40).forEach((o) => { const s = res.inv.get(o.site); if (s && Number.isFinite(s.lat)) pts.push({ name: `${o.site} · ${Math.round(o.minutes)} min`, desc: `${o.events} outage events · ${o.tag}`, style: o.minutes >= 60 ? "out" : "minor", lat: s.lat, lon: s.lon }); });
-    return TK.geo.kml("RF hotspots and outage sites", { styles: [{ id: "vswr", color: "#B0890A" }, { id: "pim", color: "#077677" }, { id: "out", color: "#C8322C", scale: 1 }, { id: "minor", color: "#B0890A", scale: 0.7 }], points: pts, polys });
+    return TK.geo.kml("RF hotspots and outage sites", { styles: [{ id: "vswr", color: "#C97A08" }, { id: "pim", color: "#6B4FBB" }, { id: "out", color: "#C8322C", scale: 1 }, { id: "minor", color: "#C97A08", scale: 0.7 }], points: pts, polys });
   }
 
   TK.tool({
