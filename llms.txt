@@ -19,6 +19,7 @@
 - [Site Energy Baseline](https://saano-io.pages.dev/tools/site-energy/): measured energy and emissions baseline per site
 
 ## Learn
+- [Introduction video, 95 seconds](https://saano-io.pages.dev/watch/): the front page, the Cause Decoder and other tools running on their samples
 - [The Evidence-Locked Telecom RCA Field Guide](https://leanpub.com/telecom-rca-field-guide): the book on Leanpub; join the list for its release
 - [SAANO Season 2 teaser on YouTube](https://www.youtube.com/watch?v=2EOKXFVzFeQ): the SAANO AI NETWORKS channel's network-operations drama series
 

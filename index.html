@@ -281,7 +281,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 main section{position:relative}
 .nav a{padding:6px 8px}
 
-section[id],.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip}
+section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip} .tour{scroll-margin-top:55px}
 /* the question */
 .guide{padding-top:44px}
 .asks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 14px; margin-top:20px}
@@ -325,6 +325,27 @@ section[id],.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip}
   #career .tl li{animation:hop linear both; animation-timeline:view(); animation-range:entry 0% cover 26%} .tl li:nth-child(2){--n:1}.tl li:nth-child(3){--n:2}.tl li:nth-child(4){--n:3}.tl li:nth-child(5){--n:4}.tl li:nth-child(6){--n:5}
 }}
 @media print{#line,.leg,.dock,.way,.guide{display:none!important}}
+/* the introduction video: a picture and one line first; the film opens in the same place when Play is pressed */
+.tour{position:relative; padding:0; background:var(--panel); border-bottom:1px solid var(--line)}
+.tour .wrap{display:grid; grid-template:auto auto/auto minmax(0,1fr); gap:0 28px; align-items:end; padding-top:14px; padding-bottom:14px}
+.tour-v{grid-row:1/3; position:relative; display:block; width:160px; aspect-ratio:4/5; border-radius:12px; overflow:hidden; background:#0A1A33}
+.tour-v img,.tour-v video{display:block; width:100%; height:100%; object-fit:cover}
+.tour-v b{position:absolute; left:50%; top:42%; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; background:#fff; box-shadow:0 3px 14px rgba(5,13,26,.5); transition:transform .18s}
+.tour-v b::after{content:""; position:absolute; left:20px; top:15px; border:12px solid transparent; border-left:19px solid #0B75B1; border-right:0}
+.tour-v:hover b{transform:scale(1.08)}
+.tour strong{display:block; font-stretch:125%; font-weight:800; font-size:clamp(20px,2.5vw,29px); line-height:1.1; letter-spacing:-.012em; text-wrap:balance}
+.tour p{margin:8px 0 0; font-size:16px; line-height:1.45; color:var(--dim); max-width:62ch}
+.tour-go{display:flex; flex-wrap:wrap; gap:4px 18px; align-items:center; align-self:start; margin-top:14px}
+.tour-go .btn{min-height:44px; padding:10px 16px} .tour-go a:not(.btn){font-size:15px; color:var(--accent); text-underline-offset:3px; padding:10px 0}
+.tour.on .wrap{justify-content:center; grid-template-columns:auto minmax(0,400px)}
+.tour.on .tour-v{width:min(540px,calc((100svh - 100px)*.8))} .tour.on .tour-v video{object-fit:contain} .tour.on [data-tour].btn{display:none}
+@media (min-width:921px){ .stage>.wrap{min-height:max(600px,min(860px,calc(100svh - 283px)))} }
+@media (max-width:620px){
+  .tour .wrap{gap:0 14px; align-items:start} .tour-v{grid-row:1; width:116px} .tour p{font-size:14.5px; margin-top:6px} .tour-go{grid-column:1/-1} .tour-go .btn{flex:1 0 auto; justify-content:center}
+  .tour.on .wrap{grid-template-columns:minmax(0,1fr); gap:10px} .tour.on .tour-v{width:min(100%,calc((100svh - 80px)*.8)); margin:0 auto}
+}
+@media print{.tour{display:none!important}}
+@media (prefers-reduced-motion:reduce){.tour-v b{transition:none}}
 </style>
 <script type="application/ld+json">
 {
@@ -631,13 +652,19 @@ section[id],.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="mark" href="#top">SAANO <b>AI Networks</b></a>
+  <a class="mark" href="#tour">SAANO <b>AI Networks</b></a>
   <nav class="nav" aria-label="Sections">
     <a href="#guide">Start here</a><a href="#for">For you</a><a href="#now">Building now</a><a href="#ai">AI skills</a><a href="#proof">Proof</a><a href="#career">Career</a><a href="answers/">Answers</a><a href="#work">Work with me</a>
   </nav>
   <a class="star" href="https://github.com/saano-io/SectorMap" target="_blank" rel="noopener" aria-label="Star SectorMap on GitHub, opens in a new tab"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 .75l2.16 4.38 4.84.7-3.5 3.41.83 4.82L8 11.78l-4.33 2.28.83-4.82L1 5.83l4.84-.7z"/></svg><span>Star on GitHub</span></a>
   <button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button>
 </div><div class="way" aria-hidden="true"><b></b><i style="left:10%"></i><i style="left:30%"></i><i style="left:50%"></i><i style="left:70%"></i><i style="left:90%"></i></div></header>
+
+<section class="tour" id="tour" aria-label="Introduction video"><div class="wrap">
+  <a class="tour-v" href="/watch/" data-tour aria-label="Play the introduction video, 1 minute 35 seconds"><img src="/watch/tour-small.webp" width="432" height="540" alt="" fetchpriority="high"><b></b></a>
+  <div><strong>Watch this first, then browse with ease</strong><p>95 seconds round the site: break the network, get a first check for your problem, and run a tool on its sample.</p></div>
+  <div class="tour-go"><a class="btn" href="/watch/" data-tour>Play the video</a><a href="/watch/">Open it on its own page</a></div>
+</div></section>
 
 <canvas id="line" aria-hidden="true"></canvas>
 <div class="open"><section class="stage" id="top" aria-labelledby="h1">
@@ -1201,7 +1228,7 @@ section[id],.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip}
   var J=window.SJ, cv=document.getElementById("line"), g=cv&&cv.getContext&&cv.getContext("2d"); if(!J||!g) return;
   var root=document.documentElement, still=J.still, legs=[].slice.call(document.querySelectorAll(".leg")), open=document.querySelector(".open"), end=document.querySelector(".contact"), wrap=document.querySelector("main.wrap"), way=[].slice.call(document.querySelectorAll(".way i")), bar=document.querySelector(".way b");
   var TXT=legs.map(function(l){ return {now:l.querySelector(".leg-s"),b:l.querySelector("button"),base:l.querySelector(".leg-s").textContent}; });
-  var X=[],Y=[],U=[],A=[],NX=[],NY=[],d,v,st=[],vw=0,vh=0,D=1,small=false,DAY=true,C,H=0,clock=0,last=0,sv=0,psc=0,docH=0,pin=0;
+  var X=[],Y=[],U=[],A=[],NX=[],NY=[],d,v,st=[],vw=0,vh=0,D=1,small=false,DAY=true,C,H=0,clock=0,last=0,sv=0,psc=0,docH=0,pin=0,up=0;
   var px=-1e4,py=-1e4,ox=-1e4,oy=-1e4,touchT=0,on=[0,0,0,0,0],aim=1.2,mark=-2,said="";
   function theme(){ DAY=root.getAttribute("data-theme")!=="dark";
     C=DAY?{ink:"#262E47",mid:"#8C8468",paper:"#FFFFFF",gold:"#E0B75A",acc:"#0A6CA4",deep:"#053E73",ok:"#0F7A45",hot:"#C5301F",pale:"#D9C998",ground:"rgba(224,196,118,",navy:"#1F3650",side:"#E9DDBD",wire:"#fff"}
@@ -1211,7 +1238,7 @@ section[id],.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip}
     theme(); var sc=window.pageYOffset, r, w=wrap.getBoundingClientRect(), pad=16, k; vw=root.clientWidth; vh=window.innerHeight; small=vw<700; docH=root.scrollHeight;
     D=Math.min(window.devicePixelRatio||1,small?1.75:1.6); cv.width=Math.round(vw*D); cv.height=Math.round(vh*D); cv.style.width=vw+"px"; cv.style.height=vh+"px";
     var L=w.left+pad,R=w.right-pad, gl=small?7:Math.max(9,L-34), gr=small?vw-7:Math.min(vw-9,R+34);
-    X=[];Y=[];U=[];A=[];st=[]; var y0=open.getBoundingClientRect().bottom+sc, p=[J.x||vw*.2,y0-2]; var l0=legs[0].getBoundingClientRect().top+sc; bez(p,[p[0],y0+26],[gl,y0+4],[gl,y0+46],p[1],y0+46); bez([gl,y0+46],[gl,y0+120],[gl,l0-60],[gl,l0+8],y0+46,l0+8); p=[gl,l0+8]; pin=Math.max(0,open.offsetHeight-open.firstElementChild.offsetHeight);
+    X=[];Y=[];U=[];A=[];st=[]; var y0=open.getBoundingClientRect().bottom+sc, p=[J.x||vw*.2,y0-2]; var l0=legs[0].getBoundingClientRect().top+sc; bez(p,[p[0],y0+26],[gl,y0+4],[gl,y0+46],p[1],y0+46); bez([gl,y0+46],[gl,y0+120],[gl,l0-60],[gl,l0+8],y0+46,l0+8); p=[gl,l0+8]; pin=Math.max(0,open.offsetHeight-open.firstElementChild.offsetHeight); up=document.getElementById("tour").offsetHeight;
     legs.forEach(function(el,i){ r=el.getBoundingClientRect(); var t=r.top+sc,h=r.height,b=t+h, out=i%2?gr:gl, wide=i===2||i===4, sx, sy, dir=i%2?1:-1;
       var hs=small?Math.min(h*.6,230):h; /* height of the drawing */
       sx=wide?vw/2:small?vw*(i%2?.66:.34):L+(R-L)*(i%2?.74:.24); if(i===3&&!small) sx=L+(R-L)*.72;
@@ -1294,14 +1321,14 @@ section[id],.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip}
   function string(dt){ var sc=window.pageYOffset,a=Math.max(1,find(Y,sc-60)),z=Math.min(X.length-2,find(Y,sc+vh+60)),k,i,mx=px,my=py; 
     if(clock-touchT<.25&&mx>-1e3){ for(k=a;k<z;k++){ var dx=mx-X[k],dy=my-Y[k]; if(dx*dx+dy*dy<900){ var o=dx*NX[k]+dy*NY[k]; if(Math.abs(o)<24){ d[k]+=(o-d[k])*.5; v[k]=0; } } } }
     for(i=0;i<3;i++) for(k=a;k<z;k++){ v[k]+=(d[k-1]+d[k+1]-2*d[k])*.32-d[k]*.012; v[k]*=.965; } for(k=a;k<z;k++) d[k]=Math.max(-26,Math.min(26,d[k]+v[k])); d[0]=d[X.length-1]=0; }
-  function light(){ var sc=window.pageYOffset; J.light(Math.max(0,Math.min(1,pin>20?sc/pin:sc/(small?380:460)))); }
+  function light(){ var sc=Math.max(0,window.pageYOffset-up); J.light(Math.max(0,Math.min(1,pin>20?sc/pin:sc/(small?380:460)))); }
   function loop(ts){ requestAnimationFrame(loop); if(document.hidden){ last=ts; return; } var dt=(ts-last)/1000; if(dt<(small?.03:.015)) return; last=ts; dt=Math.min(dt,.05); clock+=dt; var sc=window.pageYOffset; sv+=((sc-psc)-sv)*.12; if(Math.abs(sv)<.01) sv=0; psc=sc; string(dt); draw(); tell(); }
   var rz; function again(){ clearTimeout(rz); rz=setTimeout(function(){ layout(); draw(); },90); }
   addEventListener("scroll",function(){ light(); if(py>-1e3) py=oy+window.pageYOffset; if(still){ draw(); tell(); } },{passive:true});
   function move(e){ ox=e.clientX; oy=e.clientY; px=ox; py=oy+window.pageYOffset; touchT=clock; }
   addEventListener("pointermove",move,{passive:true}); addEventListener("touchmove",function(e){ if(e.touches[0]) move(e.touches[0]); },{passive:true});
   legs.forEach(function(l,i){ TXT[i].b.addEventListener("click",function(){ J.touched=true; J.hit(i); tell(); TXT[i].now.setAttribute("aria-live","polite"); if(still) draw(); }); });
-  if(window.ResizeObserver){ var ro=new ResizeObserver(again); ro.observe(document.querySelector("main")); ro.observe(open); } addEventListener("resize",again); addEventListener("load",again);
+  if(window.ResizeObserver){ var ro=new ResizeObserver(again); ro.observe(document.querySelector("main")); ro.observe(open); ro.observe(document.getElementById("tour")); } addEventListener("resize",again); addEventListener("load",again);
   new MutationObserver(function(){ theme(); if(still) draw(); }).observe(root,{attributes:true,attributeFilter:["data-theme"]});
   J.redraw=function(){ said=""; draw(); tell(); };
   layout(); light(); psc=window.pageYOffset; H=psc+vh*.64; if(still){ draw(); tell(); } else requestAnimationFrame(function(t){ last=t; loop(t); });
@@ -1387,6 +1414,24 @@ section[id],.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip}
 </script>
 
 
+<script>
+/* Introduction video: nothing of the film is loaded before Play. The first source is cut in short pieces at two sizes, because this
+   host sends whole files only and iPhones refuse a whole MP4; the second is for browsers that cannot read the first. */
+(function(){
+  var t=document.getElementById("tour"), c=navigator.connection||{}, a=t.querySelectorAll("[data-tour]");
+  function play(e){
+    if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
+    var v=document.createElement("video"), box=document.createElement("div"); if(!v.canPlayType||!v.canPlayType("video/mp4")) return;
+    e.preventDefault();
+    v.controls=true; v.playsInline=true; v.setAttribute("playsinline",""); v.poster="/watch/tour.webp"; v.preload="auto"; v.setAttribute("aria-label","Introduction video");
+    [["/watch/film/tour.m3u8","application/vnd.apple.mpegurl"],["/watch/saano-tour-720.mp4","video/mp4"]].slice(c.saveData?1:0).forEach(function(x){ var s=document.createElement("source"); s.src=x[0]; s.type=x[1]; v.appendChild(s); });
+    box.className="tour-v"; box.appendChild(v); a[0].replaceWith(box); t.classList.add("on");
+    var p=v.play(); if(p&&p.catch) p.catch(function(){}); v.focus({preventScroll:true}); t.scrollIntoView({block:"start"});
+    try{ document.dispatchEvent(new CustomEvent("saano-step",{detail:"tour-play"})); }catch(x){}
+  }
+  [].forEach.call(a,function(x){ x.addEventListener("click",play); });
+})();
+</script>
 <script src="/ep/ep.js" defer></script>
 <script src="/visits.js" defer></script>
 </body>
