@@ -1692,7 +1692,7 @@ V.heat = (rows, cols, vals, txt, o) => {
   const T = flat ? 40 : Math.max(40, Math.ceil(Math.sin(rad) * Math.max(...heads.map((c) => V.tw(c, 12)))) + 24);
   const padR = flat ? 6 : Math.max(6, Math.ceil(Math.cos(rad) * V.tw(heads[heads.length - 1], 12) - cw / 2 + 12));
   const w = lw + cols.length * cw + padR, h = T + rows.length * rh + 4;
-  const col = (v) => { if (!Number.isFinite(v)) return V.C.soft; return v < 0.33 ? `color-mix(in srgb, var(--green) ${Math.round(55 + v * 60)}%, var(--surface))` : v < 0.66 ? `color-mix(in srgb, var(--amber) ${Math.round(60 + (v - 0.33) * 80)}%, var(--surface))` : `color-mix(in srgb, var(--red) ${Math.round(65 + (v - 0.66) * 90)}%, var(--surface))`; };
+  const col = (v) => { if (!Number.isFinite(v)) return V.C.soft; return v < 0.33 ? `color-mix(in srgb, var(--green) ${Math.round(55 + v * 60)}%, var(--mix))` : v < 0.66 ? `color-mix(in srgb, var(--amber) ${Math.round(60 + (v - 0.33) * 80)}%, var(--mix))` : `color-mix(in srgb, var(--red) ${Math.round(65 + (v - 0.66) * 90)}%, var(--mix))`; };
   let s = "";
   cols.forEach((c, j) => { const cx = lw + j * cw + cw / 2; s += flat ? `<text x="${cx}" y="${T - 12}" text-anchor="middle" class="vs">${V.e(heads[j])}</text>` : `<text x="${cx - 6}" y="${T - 10}" class="vs" transform="rotate(-32 ${cx - 6} ${T - 10})">${V.e(heads[j])}</text>`; });
   rows.forEach((r, i) => {
@@ -1839,7 +1839,7 @@ V.tree = (root, groups, o) => {
 };
 
 /* ---------- export helpers: SVG -> PNG/JPEG with resolved tokens ---------- */
-TK.EXPORT_TOKENS = { "--navy": "#1B3A2B", "--teal": "#05878C", "--red": "#C8322C", "--amber": "#C97A08", "--green": "#1A7F37", "--purple": "#6941C6", "--blue": "#2E6FD8", "--muted": "#5B6573", "--ink": "#1A1F26", "--line": "#D9DDE3", "--soft": "#ECEEF1", "--surface": "#FFFFFF", "--focus": "#FDECEC", "--bandfill": "#E7F4F4", "--mapbg": "#F3F5F7", "--bg": "#FFFFFF", "--panel": "#FFFFFF", "--panel2": "#FAFAF7", "--chip": "#ECEEF1", "--on": "#FFFFFF", "--accent": "#0E7490", "--font-display": "Arial, Helvetica, sans-serif", "--font-mono": "Arial, Helvetica, sans-serif", "--font-ui": "Arial, Helvetica, sans-serif" };
+TK.EXPORT_TOKENS = { "--navy": "#1B3A2B", "--teal": "#05878C", "--red": "#C8322C", "--amber": "#C97A08", "--green": "#1A7F37", "--purple": "#6941C6", "--blue": "#2E6FD8", "--muted": "#5B6573", "--ink": "#1A1F26", "--line": "#D9DDE3", "--soft": "#ECEEF1", "--surface": "#FFFFFF", "--mix": "#FFFFFF", "--lo": "#1A1F26", "--focus": "#FDECEC", "--bandfill": "#E7F4F4", "--mapbg": "#F3F5F7", "--bg": "#FFFFFF", "--panel": "#FFFFFF", "--panel2": "#FAFAF7", "--chip": "#ECEEF1", "--on": "#FFFFFF", "--accent": "#0E7490", "--font-display": "Arial, Helvetica, sans-serif", "--font-mono": "Arial, Helvetica, sans-serif", "--font-ui": "Arial, Helvetica, sans-serif" };
 TK.resolveSvg = (svg) => {
   let s = svg.replace(/var\((--[\w-]+)\)/g, (m, k) => TK.EXPORT_TOKENS[k] || "#555");
   s = s.replace(/color-mix\(in srgb,\s*(#[0-9A-Fa-f]{6})\s+(\d+)%,\s*(#[0-9A-Fa-f]{6})\)/g, (m, a, p, b) => {
