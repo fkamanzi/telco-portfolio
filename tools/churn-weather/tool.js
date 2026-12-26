@@ -77,8 +77,8 @@
       if (st) s += cloud(cx + 8, y + 84, 1.05, st === 2 ? "var(--ink)" : "var(--muted)");
       if (st) { const drops = Math.min(11, Math.max(2, Math.round(p / 3))); for (let q = 0; q < drops; q++) { const X = cx - 34 + (q % 6) * 15 + (q > 5 ? 7 : 0), Y = y + 106 + (q > 5 ? 11 : 0); s += `<line x1="${X}" y1="${Y}" x2="${X - 3}" y2="${Y + 8}" stroke="var(--blue)" stroke-width="3" stroke-linecap="round"/>`; } }
       if (st === 2) s += `<path d="M${cx + 12},${y + 92} l-11,17 h9 l-6,15 l17,-21 h-9 l7,-11z" fill="var(--amber)" stroke="var(--surface)" stroke-width="1"/>`;
-      s += `<text x="${cx}" y="${y + 158}" text-anchor="middle" style="font:800 25px var(--font-ui);fill:var(--ink)">${TK.fmt(p, 1)} %</text><text x="${cx}" y="${y + 177}" text-anchor="middle" class="vs">${g.exp < res.k ? `under ${res.k}` : `about ${TK.fmt(g.exp)}`} of ${TK.fmt(g.n)} leaving</text>`;
-      (g.why.length ? g.why : [{ name: "no reason stands out" }]).forEach((q, j) => { s += `<text x="${cx}" y="${y + 206 + j * 34}" text-anchor="middle" class="vs" fill="var(--ink)">${TK.esc(TK.viz.fit(words(q.name), 12, false, cw - 22))}</text>`; if (q.up !== undefined) s += `<text x="${cx}" y="${y + 220 + j * 34}" text-anchor="middle" class="vs">${q.up ? "higher" : "lower"} than others</text>`; });
+      s += `<text x="${cx}" y="${y + 158}" text-anchor="middle" style="font:800 25px var(--font-ui);fill:var(--ink)">${TK.fmt(p, 1)} %</text><text x="${cx}" y="${y + 177}" text-anchor="middle" class="vs" fill="var(--ink)">${g.exp < res.k ? `under ${res.k}` : `about ${TK.fmt(g.exp)}`} of ${TK.fmt(g.n)} leaving</text>`;
+      (g.why.length ? g.why : [{ name: "no reason stands out" }]).forEach((q, j) => { s += `<text x="${cx}" y="${y + 206 + j * 34}" text-anchor="middle" class="vs" fill="var(--ink)">${TK.esc(TK.viz.fit(words(q.name), 12, false, cw - 22))}</text>`; if (q.up !== undefined) s += `<text x="${cx}" y="${y + 220 + j * 34}" text-anchor="middle" class="vs" fill="var(--ink)">${q.up ? "higher" : "lower"} than others</text>`; });
     });
     return TK.viz.svg(940, nR * rh, s);
   }
