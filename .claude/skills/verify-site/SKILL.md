@@ -15,7 +15,7 @@ Work from evidence: report what a command printed or a page showed, never what s
 python3 -I .claude/skills/verify-site/check_site.py SITE
 ```
 
-Covers internal links, short addresses, sitemap, titles and canonical addresses, structured data, script syntax, tool pages that could send data out, and files that look like they hold a key.
+Covers internal links, short addresses, sitemap, titles and canonical addresses, structured data, script syntax, tool pages that could send data out, pages that don't open in the dark theme, and files that look like they hold a key.
 
 ## 2. Tool samples (about 4 minutes for all 265; run them in parts)
 
@@ -32,7 +32,7 @@ These tools have no finding on record, so run their sample in a browser: deal-si
 
 Serve the folder with `python3 -m http.server 8000 --directory SITE` and open each changed page in a browser, if this session has one.
 
-- At 1280 and at 390 px wide, in light and in dark.
+- At 1280 and at 390 px wide, in dark (what visitors see first) and in light.
 - Tool page: run the sample, then try to break it with an empty file, a file with the wrong columns, and the sample button pressed twice. The page must say what is wrong and still work afterwards.
 - Changed text: read it once against `docs/DESIGN.md`, and search the site for the old figure or wording.
 

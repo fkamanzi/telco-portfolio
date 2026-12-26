@@ -115,6 +115,13 @@ def main():
                 wrong.append(p.relative_to(root).as_posix())
     report("files that look like they hold a key", texts, wrong)
 
+    # Every page opens dark unless the visitor chose light. Pages that only forward to another page have no theme.
+    themed = {rel: text for rel, text in pages.items() if "saano_theme" in text}
+    wrong = [rel for rel, text in themed.items() if '<html lang="en" data-theme="dark">' not in text[:300]
+             or 'if(localStorage.getItem("saano_theme")==="light")t="light"' not in text]
+    wrong += [rel for rel, text in pages.items() if rel not in themed and "data-theme" in text]
+    report("pages that open in the dark theme", len(themed), wrong)
+
     node = shutil.which("node")
     if not node:
         print("skip JavaScript syntax: Node.js is not installed, so this was NOT checked")

@@ -2,7 +2,9 @@
 
 ## Look
 
-- Light by default for everyone, on warm white. Dark is a choice the visitor makes, kept on their device under `saano_theme`.
+- Dark by default for everyone, whatever the device is set to (the owner's choice, 26 December 2026). Light, on warm white, is a choice the visitor makes with the Light / dark button, kept on their device under `saano_theme`. Prints come out light.
+- Every page carries `<html lang="en" data-theme="dark">` and the short theme script at the top of the head, so nothing flashes light while it loads. Copy both from a neighbouring page.
+- Text on a coloured chart area must be readable in both themes: use `--mix` as the second colour of a tint and `--lo` for the text on it.
 - Colours come from the variables at the top of each page (`--bg`, `--panel`, `--ink`, `--dim`, `--line`, `--accent`). Use those, not new hex values, and set both the light and the dark value.
 - Text is Archivo; labels and figures use the `--mono` stack.
 - Each tool and each subject page has its own layout and accent. Don't turn them into one template, and don't copy a neighbour's layout for a new page.
